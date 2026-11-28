@@ -6,148 +6,1085 @@
   <title>Geschiedenis — 3 HAVO</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --rood: #c0392b;
-      --geel: #f39c12;
-      --donker: #1a1a2e;
-      --grijs: #7f8c8d;
-      --bg: #f8f9fa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: #333; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bruin: #744210; --bruin-d: #4a2a0a; --bruin-l: #fdf2e3; --bruin-m: #e8c39e; --grijs: #64748b; }
+    body { font-family: Nunito, sans-serif; background: #faf8f5; color: #1e293b; }
+    a { color: inherit; text-decoration: none; }
     header {
+      background: linear-gradient(135deg, #744210, #4a2a0a);
+      color: white; padding: 1.2rem 1.5rem;
       position: sticky; top: 0; z-index: 100;
-      background: var(--donker); color: white;
-      padding: 0.9rem 1.5rem;
-      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    header a { color: var(--geel); text-decoration: none; font-size: 0.9rem; font-weight: 700; }
-    header h1 { font-size: 1.1rem; font-weight: 800; }
-
-    .hero {
-      background: linear-gradient(135deg, var(--rood), var(--geel));
-      color: white; padding: 2rem 1.5rem; text-align: center;
+    header h1 { font-size: 1.4rem; font-weight: 800; }
+    header p  { font-size: .9rem; opacity: .85; margin-top: .2rem; }
+    header a  { font-size: .85rem; opacity: .8; display: inline-block; margin-top: .3rem; }
+    header a:hover { opacity: 1; }
+    .hfst-nav { display:flex; gap:.5rem; padding:.8rem 1.5rem 0; background:#fff; flex-wrap:wrap; }
+    .hfst-btn { flex:1; max-width:320px; padding:.6rem 1rem; border:2px solid var(--bruin); border-radius:10px; background:#fff; color:var(--bruin); font-family:Nunito, sans-serif; font-size:1rem; font-weight:800; cursor:pointer; }
+    .hfst-btn.active { background:var(--bruin); color:#fff; }
+    .tab-nav { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem 1.5rem; background: #fff; border-bottom: 2px solid #e2e8f0; }
+    .tab-groep { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .tab-btn { padding: .5rem 1rem; border: none; border-radius: 8px; background: #e5e7eb; cursor: pointer; font-family: Nunito, sans-serif; font-size: .9rem; font-weight: 700; transition: background .2s, color .2s; }
+    .tab-btn.active { background: linear-gradient(135deg, #744210, #4a2a0a); color: #fff; }
+    .tab-btn:hover:not(.active) { background: #d1d5db; }
+    .tab-btn.extra { background: #fef3c7; }
+    .tab-btn.extra.active { background: linear-gradient(135deg, #b45309, #92400e); color:#fff; }
+    .tab-content { display: none; padding: 1.5rem; max-width: 820px; margin: 0 auto; }
+    .tab-content.active { display: block; }
+    .sub-tab-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .sub-tab-btn {
+      padding: .4rem .95rem; border: 2px solid var(--bruin); border-radius: 999px;
+      background: #fff; color: var(--bruin); cursor: pointer;
+      font-family: Nunito, sans-serif; font-size: .85rem; font-weight: 700;
     }
-    .hero h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.3rem; }
-    .hero p { opacity: 0.9; }
-
-    .tab-buttons {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-      padding: 0.8rem 1.5rem;
-      background: white; border-bottom: 2px solid #eee;
-      position: sticky; top: 52px; z-index: 90;
+    .sub-tab-btn.active { background: var(--bruin); color: #fff; }
+    .sub-tab-btn:hover:not(.active) { background: var(--bruin-l); }
+    .sub-tab-content { display: none; }
+    .sub-tab-content.active { display: block; }
+    .uitleg-card, .oefening-kaart {
+      background: #fff; border-radius: 12px; padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.07);
     }
-    .tab-btn {
-      padding: 0.45rem 1rem;
-      border: 2px solid var(--rood); border-radius: 2rem;
-      background: white; color: var(--rood);
-      font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem;
-      cursor: pointer; transition: all 0.2s;
+    .uitleg-card h2 { color: var(--bruin); margin-bottom: 1rem; font-size: 1.2rem; }
+    .uitleg-card h3 { color: var(--bruin-d); margin: 1rem 0 .5rem; font-size: 1rem; }
+    .uitleg-card p { line-height: 1.6; margin-bottom: .5rem; }
+    .uitleg-card ul, .uitleg-card ol { margin: .4rem 0 .6rem 1.3rem; line-height: 1.65; }
+    .oefening-kaart h3 { color: var(--bruin); margin-bottom: .5rem; font-size: 1.1rem; }
+    .oefening-kaart .intro { font-size: .92rem; color: #475569; margin-bottom: .4rem; line-height: 1.5; }
+    .regel-blok { border-radius: 8px; padding: .9rem 1.1rem; margin: .6rem 0; }
+    .regel-blok p { margin: .2rem 0; line-height: 1.5; }
+    .groen     { background: #dcfce7; border-left: 4px solid #16a34a; }
+    .oranje    { background: #fef3c7; border-left: 4px solid #f59e0b; }
+    .rood-blok { background: #fee2e2; border-left: 4px solid #ef4444; }
+    .blauw     { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .verhaal   { background: #f0fdf4; border: 2px solid #bbf7d0; }
+    .verhaal h2 { color: #15803d; }
+    .leerdoelen { background: #eff6ff; border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+    .leerdoelen h3 { color: #1d4ed8; font-size: 1rem; margin-bottom: .4rem; }
+    .leerdoelen ul { margin-left: 1.2rem; line-height: 1.65; font-weight: 600; }
+    .leerdoelen .ka { margin-top: .4rem; font-weight: 800; color: #1e3a8a; }
+    .samenvatting { background: #e0f2fe; border-radius: 10px; padding: 1rem 1.2rem; }
+    .samenvatting h2 { color: #0369a1; }
+    .voorbeeld-blok { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-top: .8rem; line-height: 1.7; }
+    .data-tabel { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .92rem; }
+    .data-tabel th, .data-tabel td { padding: .4rem .6rem; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; overflow-wrap: anywhere; }
+    .data-tabel th { color: var(--bruin); font-weight: 800; }
+    .score-balk  { font-size: .88rem; color: #6b7280; margin-bottom: .7rem; }
+    .vraag-tekst { font-size: 1.1rem; font-weight: 700; min-height: 2rem; margin: .75rem 0; line-height: 1.45; }
+    .mc-grid { display: flex; flex-direction: column; gap: .5rem; margin: .6rem 0 .8rem; }
+    .mc-btn {
+      padding: .7rem 1rem; border: 2px solid #e2e8f0; border-radius: 8px;
+      background: #fff; cursor: pointer; font-family: Nunito, sans-serif;
+      font-size: .98rem; font-weight: 600; text-align: left; color:#1e293b;
     }
-    .tab-btn.active, .tab-btn:hover { background: var(--rood); color: white; }
-
-    .tab-pane { display: none; padding: 1.5rem; max-width: 780px; margin: 0 auto; }
-    .tab-pane.active { display: block; }
-
-    .video-wrap {
-      position: relative; padding-bottom: 56.25%; height: 0;
-      border-radius: 12px; overflow: hidden;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    .mc-btn:hover:not(:disabled) { border-color: var(--bruin); background: var(--bruin-l); }
+    .feedback      { min-height: 1.5rem; font-weight: 700; margin: .4rem 0; font-size: .97rem; line-height: 1.45; }
+    .feedback.goed { color: #15803d; }
+    .feedback.fout { color: #dc2626; }
+    .knoppen-rij { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+    .knoppen-rij button {
+      padding: .5rem 1rem; border: none; border-radius: 8px;
+      background: var(--bruin); color: #fff; font-family: Nunito, sans-serif;
+      font-weight: 700; cursor: pointer; font-size: .9rem;
     }
-    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-
-    .sec-title {
-      font-size: 1rem; font-weight: 800; color: var(--donker);
-      margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.4rem;
+    .knoppen-rij button:hover { background: var(--bruin-d); }
+    .knoppen-rij button:disabled { background: #cbd5e1; cursor: default; }
+    .knoppen-rij button.licht { background:#e2e8f0; color:#334155; }
+    .knoppen-rij button.goedknop { background:#16a34a; }
+    .knoppen-rij button.halfknop { background:#f59e0b; }
+    .knoppen-rij button.foutknop { background:#dc2626; }
+    .fc-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; gap: .6rem; }
+    .fc-teller { font-size: .85rem; font-weight: 800; color: #6b7280; background: #f1f5f9; padding: .25rem .6rem; border-radius: 6px; white-space: nowrap; }
+    .flip-wrapper { width: 100%; perspective: 1000px; cursor: pointer; margin-bottom: .8rem; }
+    .flip-card { width: 100%; min-height: 170px; position: relative; transform-style: preserve-3d; transition: transform .45s; }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 12px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 1.2rem; text-align: center;
     }
-
-    .fc-box {
-      background: white; border-radius: 16px; padding: 1.2rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 1.8rem;
-    }
-    .fc-prog { text-align: center; font-size: 0.82rem; color: var(--grijs); margin-bottom: 0.8rem; }
-    .fc-card {
-      background: linear-gradient(135deg, var(--rood), #e74c3c);
-      color: white; border-radius: 12px; padding: 1.8rem 1.2rem;
-      min-height: 130px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      cursor: pointer; transition: background 0.3s; margin-bottom: 0.9rem;
-    }
-    .fc-card.flipped { background: linear-gradient(135deg, #27ae60, #2ecc71); }
-    .fc-label { font-size: 0.72rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
-    .fc-text { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
-    .fc-hint { font-size: 0.72rem; opacity: 0.7; margin-top: 0.7rem; }
-    .btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
-    .btn { padding: 0.45rem 0.9rem; border: none; border-radius: 2rem; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .btn-gray { background: #ecf0f1; color: #555; }
-    .btn-red { background: var(--rood); color: white; }
-    .btn-gold { background: var(--geel); color: white; }
-
-    .mcq-box {
-      background: white; border-radius: 16px; padding: 1.2rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 2rem;
-    }
-    .mcq-prog { text-align: center; font-size: 0.82rem; color: var(--grijs); margin-bottom: 0.8rem; }
-    .mcq-q { font-size: 0.98rem; font-weight: 700; color: var(--donker); margin-bottom: 0.9rem; line-height: 1.5; min-height: 2rem; }
-    .mcq-opts { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.8rem; }
-    .mcq-opt {
-      padding: 0.65rem 1rem; border: 2px solid #ddd; border-radius: 10px;
-      background: white; font-family: 'Nunito', sans-serif; font-size: 0.9rem;
-      cursor: pointer; text-align: left; transition: border-color 0.15s, background 0.15s;
-    }
-    .mcq-opt:hover:not(:disabled) { border-color: var(--rood); background: #fff5f5; }
-    .mcq-opt.correct { background: #d5f5e3; border-color: #27ae60; color: #1e8449; font-weight: 700; }
-    .mcq-opt.wrong { background: #fde8e8; border-color: #e74c3c; color: #c0392b; font-weight: 700; }
-    .mcq-opt:disabled { cursor: default; }
-    .mcq-fb { font-size: 0.88rem; font-weight: 700; min-height: 1.3rem; margin-bottom: 0.5rem; }
-    .mcq-fb.goed { color: #27ae60; }
-    .mcq-fb.fout { color: #e74c3c; }
-    .mcq-sc { text-align: center; font-size: 0.82rem; color: var(--grijs); margin-top: 0.5rem; }
-    .done-banner {
-      margin-top: 1rem; padding: 1.2rem; border-radius: 12px;
-      background: linear-gradient(135deg, #27ae60, #2ecc71);
-      color: white; text-align: center; font-weight: 700; font-size: 1rem;
+    .flip-front { background: linear-gradient(135deg, #fdf2e3, #fff); border: 2px solid #e8c39e; }
+    .flip-back { background: linear-gradient(135deg, #fffbeb, #fff); border: 2px solid #d6a46a; transform: rotateY(180deg); }
+    .flip-label { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--bruin); margin-bottom: .6rem; }
+    .flip-tekst { font-size: 1.05rem; font-weight: 700; color: #1e293b; line-height: 1.4; }
+    .flip-hint { font-size: .72rem; color: #94a3b8; font-weight: 600; margin-top: .8rem; }
+    /* Filmpjes */
+    .video-lijst { display:flex; flex-direction:column; gap:.6rem; }
+    .video-kaart { display:flex; gap:.8rem; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:.5rem; transition:border-color .15s, background .15s; }
+    .video-kaart:hover { border-color:var(--bruin); background:var(--bruin-l); }
+    .video-kaart img { width:120px; height:68px; object-fit:cover; border-radius:6px; flex-shrink:0; background:#e2e8f0; }
+    .video-kaart strong { display:block; font-size:.95rem; line-height:1.3; }
+    .video-kaart small { color:var(--grijs); font-weight:600; display:block; margin-top:.15rem; line-height:1.35; }
+    /* Koppelen */
+    .kop-grid { display:grid; grid-template-columns: 1fr 1fr; gap:.6rem; margin:.6rem 0; }
+    .kop-kol { display:flex; flex-direction:column; gap:.45rem; }
+    .kop-kol h4 { font-size:.78rem; text-transform:uppercase; letter-spacing:.5px; color:var(--grijs); }
+    .kop-btn { padding:.6rem .7rem; border:2px solid #e2e8f0; border-radius:8px; background:#fff; cursor:pointer; font-family:Nunito,sans-serif; font-size:.9rem; font-weight:600; text-align:left; color:#1e293b; line-height:1.35; transition: background .15s, border-color .15s; }
+    .kop-btn:hover:not(:disabled) { border-color:var(--bruin); }
+    .kop-btn.gekozen { border-color:var(--bruin); background:var(--bruin-l); box-shadow: 0 0 0 2px var(--bruin-m); }
+    .kop-btn.ok { border-color:#16a34a; background:#dcfce7; color:#166534; cursor:default; }
+    .kop-btn.nok { border-color:#ef4444; background:#fee2e2; }
+    /* Tijdlijn */
+    .tl-lijst { display:flex; flex-direction:column; gap:.45rem; margin:.6rem 0; }
+    .tl-btn { padding:.65rem .9rem; border:2px solid #e2e8f0; border-radius:8px; background:#fff; cursor:pointer; font-family:Nunito,sans-serif; font-size:.95rem; font-weight:600; text-align:left; color:#1e293b; }
+    .tl-btn:hover:not(:disabled) { border-color:var(--bruin); background:var(--bruin-l); }
+    .tl-btn.ok { border-color:#16a34a; background:#dcfce7; color:#166534; cursor:default; }
+    .tl-btn.nok { border-color:#ef4444; background:#fee2e2; }
+    .tl-nr { display:inline-block; min-width:4.6rem; font-weight:800; color:#15803d; }
+    /* Typen & open vragen */
+    .typ-rij { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+    .typ-in { padding:.55rem .7rem; border:2px solid #cbd5e1; border-radius:8px; font-family:Nunito,sans-serif; font-size:1.05rem; font-weight:700; width:150px; color:#1e293b; }
+    .typ-in:focus { outline:none; border-color:var(--bruin); }
+    .typ-in.ok { border-color:#16a34a; background:#dcfce7; }
+    .typ-in.nok { border-color:#ef4444; background:#fee2e2; }
+    .typ-rij button { padding:.55rem 1rem; border:none; border-radius:8px; background:var(--bruin); color:#fff; font-family:Nunito,sans-serif; font-weight:700; cursor:pointer; }
+    .open-in { width:100%; min-height:110px; padding:.7rem; border:2px solid #cbd5e1; border-radius:8px; font-family:Nunito,sans-serif; font-size:.98rem; line-height:1.5; color:#1e293b; resize:vertical; }
+    .open-in:focus { outline:none; border-color:var(--bruin); }
+    .model { background:#f0fdf4; border-left:4px solid #16a34a; border-radius:8px; padding:.9rem 1.1rem; margin:.8rem 0 .4rem; line-height:1.6; }
+    .model strong { color:#166534; }
+    .kern-lijst { list-style:none; margin:.5rem 0; display:flex; flex-wrap:wrap; gap:.4rem; }
+    .kern-lijst li { padding:.25rem .65rem; border-radius:999px; font-size:.85rem; font-weight:700; }
+    .kern-lijst li.ja { background:#dcfce7; color:#166534; }
+    .kern-lijst li.nee { background:#f1f5f9; color:#64748b; }
+    footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: .85rem; }
+    @media (max-width: 520px) {
+      .tab-content { padding: 1rem .75rem; }
+      .uitleg-card, .oefening-kaart { padding: 1rem; }
+      .tab-nav { padding: .8rem .75rem; }
+      .kop-grid { grid-template-columns: 1fr; }
+      .video-kaart img { width:96px; height:54px; }
+      .data-tabel { font-size: .82rem; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <a href="../index.html">← Terug</a>
-  <h1>📜 Geschiedenis</h1>
+  <h1>&#127963;&#65039; Geschiedenis</h1>
+  <p>3 HAVO &middot; SO &sect;1.4 De nieuwe kaart van Europa &amp; &sect;2.1 Welvaart en crisis in de VS</p>
+  <a href="../">&larr; Terug naar overzicht</a>
 </header>
 
-<div class="hero">
-  <h2>📜 Geschiedenis</h2>
-  <p>3 HAVO</p>
+<div class="hfst-nav">
+  <button class="hfst-btn active" onclick="showHfst('so1',this)">SO &sect;1.4 + &sect;2.1</button>
 </div>
 
-<div class="tab-buttons">
-  <button class="tab-btn active" data-tab="tab-binnenkort" onclick="showTab('tab-binnenkort')">🚧 Binnenkort</button>
-</div>
+<nav class="tab-nav">
+  <div class="tab-groep" id="groep-so1">
+    <button class="tab-btn active" onclick="showTab('p14',this)">&sect;1.4 De nieuwe kaart van Europa</button>
+    <button class="tab-btn" onclick="showTab('p21',this)">&sect;2.1 Welvaart en crisis in de VS</button>
+    <button class="tab-btn extra" onclick="showTab('so',this)">&#127919; SO-oefentoets</button>
+  </div>
+</nav>
 
-<div id="tab-binnenkort" class="tab-pane active">
-  <div class="fc-box">
-    <p>Hier komt de oefenstof voor Geschiedenis zodra het eerste proefwerk bekend is.</p>
+<!-- ===================== §1.4 ===================== -->
+<div id="tab-p14" class="tab-content active">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p14','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p14','film',this)">&#127916; Filmpjes</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p14','flashcards',this)">&#127183; Begrippen</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p14','oefenen',this)">&#9999;&#65039; Oefenen</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p14','tijdlijn',this)">&#128197; Tijdlijn</button>
+  </nav>
+
+  <div id="sub-p14-uitleg" class="sub-tab-content active">
+    <div class="leerdoelen">
+      <h3>In deze paragraaf leer je:</h3>
+      <ul>
+        <li>hoe na de Eerste Wereldoorlog vrede werd gesloten</li>
+        <li>welke invloed het nationalisme had</li>
+        <li>hoe de republiek Turkije ontstond</li>
+        <li>hoe nieuwe etnische spanningen ontstonden</li>
+      </ul>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>De Vrede van Versailles</h2>
+      <p>De Eerste Wereldoorlog werd afgesloten met een <strong>vredesconferentie in 1919 in Parijs</strong>. De beslissingen werden genomen door de geallieerde overwinnaars:</p>
+      <table class="data-tabel">
+        <tr><th>Leider</th><th>Functie</th></tr>
+        <tr><td><strong>Wilson</strong></td><td>Amerikaanse president</td></tr>
+        <tr><td><strong>Clemenceau</strong></td><td>Franse premier</td></tr>
+        <tr><td><strong>Lloyd George</strong></td><td>Britse premier</td></tr>
+      </table>
+      <p>Met Duitsland werd in <strong>juni 1919</strong> de <strong>Vrede van Versailles</strong> gesloten.</p>
+      <ul>
+        <li>Na de wapenstilstand van 1918 moest Duitsland al zijn zware wapens, vliegtuigen en oorlogsschepen inleveren. Die werden vernietigd.</li>
+        <li>Tot Duitsland het verdrag tekende, blokkeerden de geallieerden de Duitse buitenlandse handel.</li>
+      </ul>
+      <div class="regel-blok rood-blok">
+        <p><strong>In het verdrag stond dat alleen Duitsland en zijn bondgenoten schuldig waren aan de oorlog.</strong> Als hoofdschuldige moest Duitsland:</p>
+        <ul>
+          <li>tientallen jaren <strong>herstelbetalingen</strong> doen aan België en Frankrijk (schade vergoeden);</li>
+          <li><strong>Elzas-Lotharingen</strong> teruggeven aan Frankrijk;</li>
+          <li>delen van Pruisen aan <strong>Polen</strong> afstaan. <strong>Oost-Pruisen</strong> bleef Duits, maar werd door Polen van de rest van Duitsland afgesneden;</li>
+          <li><strong>al zijn koloniën</strong> afstaan;</li>
+          <li>militair machteloos worden: het leger mocht <strong>niet groter zijn dan 100.000 man</strong>, met alleen lichte wapens.</li>
+        </ul>
+      </div>
+      <h3>De Volkenbond</h3>
+      <p>In het verdrag stond ook dat er een organisatie van landen kwam om toekomstige oorlogen te voorkomen: de <strong>Volkenbond</strong>.</p>
+      <ul>
+        <li>Duitsland mocht geen lid worden.</li>
+        <li>De Sovjet-Unie werd ook geen lid.</li>
+        <li>In 1920 besloot het Amerikaanse Congres dat de VS geen lid werden, hoewel juist president Wilson de grootste voorstander was geweest.</li>
+      </ul>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>De invloed van het nationalisme</h2>
+      <p>Volgens Wilson hadden de VS gevochten voor <strong>vrede, recht en democratie</strong>.</p>
+      <div class="regel-blok groen"><p><strong>Zelfbeschikkingsrecht:</strong> elk volk heeft het recht om zelf te bepalen bij welke staat zijn gebied hoort en hoe die staat bestuurd wordt. Dit was een belangrijk principe bij de vredesconferentie.</p></div>
+      <p>De geallieerde leiders erkenden het <strong>nationalisme</strong> van volken in Europa. Door de oorlog kwam er in de verslagen landen een einde aan de monarchie, en door het nationalisme vielen de <strong>multi-etnische staten</strong> (staten met veel verschillende volken) uiteen.</p>
+      <h3>Nieuwe staten in Oost-Europa</h3>
+      <ul>
+        <li><strong>Finland, Estland, Letland, Litouwen en Polen</strong> maakten zich los van <strong>Rusland</strong>. Rusland praatte in Parijs niet mee.</li>
+        <li>Duitsland bleef ondanks alles een grote mogendheid.</li>
+      </ul>
+      <h3>Het Habsburgse rijk (Oostenrijk-Hongarije) valt uiteen</h3>
+      <p>Het Habsburgse rijk was zwak geweest in de oorlog. Alleen de Hongaarse en Duitstalige soldaten vochten met overtuiging. Soldaten van een andere etniciteit voelden zich niet verbonden met het rijk. In de laatste weken van de oorlog maakten ze zich los en vormden ze eigen staten:</p>
+      <table class="data-tabel">
+        <tr><th>Wie</th><th>Nieuwe staat</th></tr>
+        <tr><td>Tsjechen en Slowaken</td><td><strong>Tsjecho-Slowakije</strong> (republiek)</td></tr>
+        <tr><td>Polen uit Duitsland, Rusland en het Habsburgse rijk</td><td><strong>Polen</strong> (republiek)</td></tr>
+        <tr><td>Kroaten en Slovenen sloten zich aan bij Servië, ook Bosnië en andere Balkangebieden</td><td><strong>Joegoslavië</strong> (koninkrijk, een nieuwe multi-etnische staat)</td></tr>
+        <tr><td>Hongaren</td><td><strong>Hongarije</strong> (onafhankelijk)</td></tr>
+        <tr><td>Duitstalige Oostenrijkers</td><td><strong>Oostenrijk</strong>: een kleine staat, want het moest gebieden afstaan aan Italië, Joegoslavië en Tsjecho-Slowakije</td></tr>
+      </table>
+      <p>In vredesverdragen stelden de geallieerden de grenzen van de nieuwe staten vast.</p>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>De stichting van Turkije</h2>
+      <p>Ook het <strong>Ottomaanse rijk</strong> viel uiteen. Groot-Brittannië en Frankrijk hadden in <strong>1916</strong> in het geheim een groot deel ervan onderling verdeeld.</p>
+      <div class="regel-blok blauw"><p><strong>Mandaatgebied:</strong> officieel kwamen de Arabische gebieden onder beheer van de Volkenbond. Frankrijk en Groot-Brittannië bestuurden ze namens de Volkenbond als mandaatgebieden.</p></div>
+      <ul>
+        <li>De geallieerden wilden ook het Turkse deel onderling verdelen. Volgens een vredesverdrag uit <strong>1920</strong> zou de sultan alleen een deel van Anatolië overhouden. Griekenland kreeg een gebied rond <strong>Smyrna</strong> (West-Anatolië), waar sinds de oudheid veel etnische Grieken woonden.</li>
+        <li>Dat leidde tot grote verontwaardiging bij de Turken. <strong>Nationalisten onder leiding van generaal Mustafa Kemal</strong> weigerden het te accepteren.</li>
+        <li>Terwijl er nog werd onderhandeld, vielen Griekse troepen West-Anatolië binnen. Griekse soldaten vermoordden en verdreven Turkse bewoners tijdens hun opmars tot vlak bij Ankara.</li>
+      </ul>
+      <div class="regel-blok rood-blok"><p><strong>Etnische zuivering:</strong> acties om etnische groepen in een gebied in aantal te verminderen.</p></div>
+      <ul>
+        <li>In Ankara vormden de Turkse nationalisten een parlement en een leger. Daarmee verdreven ze de Grieken en kregen ze heel Anatolië in handen. De Griekse bewoners vluchtten met de terugtrekkende troepen mee; wie achterbleef werd vermoord of verdreven.</li>
+        <li>Na het afzetten van de sultan riepen de nationalisten de <strong>republiek Turkije</strong> uit (<strong>1923</strong>). Kemal werd president en kreeg van het parlement de erenaam <strong>Atatürk</strong> (‘vader van de Turken’).</li>
+        <li>Kemal wilde alle Grieken uit Anatolië verwijderen; de Griekse regering wilde hetzelfde met de Turken in Griekenland. In een vredesverdrag werd een <strong>volkenruil</strong> afgesproken: <strong>1,2 miljoen Grieken en 500.000 Turken</strong> moesten migreren naar hun land van afkomst.</li>
+      </ul>
+    </div>
+
+    <div class="uitleg-card verhaal">
+      <h2>Het verhaal van Smyrna</h2>
+      <p>In Smyrna woonden islamitische Turken, joden, christelijke Grieken en Armeniërs. In <strong>1919</strong> landde een Grieks veroveringsleger in de havenstad. Griekse soldaten richtten geweld aan in de Turkse wijken.</p>
+      <p>Nadat het Griekse leger uit Anatolië was verdreven, trok Kemal op <strong>9 september 1922</strong> met zijn leger Smyrna binnen. Nu richtten Turkse soldaten geweld aan in de Armeense en Griekse wijken en staken ze huizen in brand. Door het enorme vuur kwamen tienduizenden bewoners om. Tienduizenden mannen werden afgevoerd voor dwangarbeid; meer dan honderdduizend Armeniërs en Grieken werden per schip naar Griekenland gebracht.</p>
+      <p>Zo werd Smyrna een volledig Turkse stad met de Turkse naam <strong>Izmir</strong>.</p>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>Nieuwe etnische spanningen</h2>
+      <p>De etnische zuiveringen in Griekenland en Turkije waren een <strong>gevolg van het nationalisme</strong>. In de multi-etnische staten hadden bevolkingsgroepen door en naast elkaar gewoond, maar in de <strong>natiestaten</strong> (staten voor één volk) verdroegen ze elkaar niet meer.</p>
+      <div class="regel-blok oranje">
+        <p>Het zelfbeschikkingsrecht bevorderde de vorming van natiestaten, maar veroorzaakte ook spanningen, doordat dit recht <strong>niet overal werd toegepast</strong>:</p>
+        <ul>
+          <li>De geallieerden verhinderden de vorming van onafhankelijke <strong>Arabische staten</strong>.</li>
+          <li>Ze verboden de <strong>aansluiting van Oostenrijk bij Duitsland</strong>.</li>
+          <li>In de nieuwe staten waren weer etnische minderheden: <strong>drie miljoen Duitstalige bewoners van Tsjecho-Slowakije</strong> werden tegen hun wil inwoner van die staat.</li>
+        </ul>
+      </div>
+      <p>Zo loste de nieuwe kaart van Europa problemen op, maar veroorzaakte ze ook nieuwe etnische problemen en spanningen na 1919.</p>
+    </div>
+
+    <div class="uitleg-card samenvatting">
+      <h2>Samenvatting</h2>
+      <ul>
+        <li>Na de Eerste Wereldoorlog sloten de overwinnaars met Duitsland in 1919 het vredesverdrag van Versailles. Hierin stond dat Duitsland schuldig was en dat het een zware straf kreeg. Om toekomstige oorlogen te voorkomen werd de Volkenbond opgericht.</li>
+        <li>Door het nationalisme en de erkenning van het zelfbeschikkingsrecht vielen multi-etnische staten uiteen en ontstonden nieuwe staten in Europa.</li>
+        <li>Na het uiteenvallen van het Ottomaanse rijk stichtten Turken in 1923 de republiek Turkije.</li>
+        <li>Nieuwe spanningen ontstonden doordat het zelfbeschikkingsrecht niet overal werd toegepast.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="sub-p14-film" class="sub-tab-content">
+    <div class="uitleg-card">
+      <h2>&#127916; Filmpjes</h2>
+      <p>Tik op een filmpje om het op YouTube te openen.</p>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=vFLfKfqIQmg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/vFLfKfqIQmg/mqdefault.jpg" alt="" loading="lazy"><span><strong>&sect;1.4 De nieuwe kaart van Europa</strong><small>Uitleg bij precies deze paragraaf van Geschiedenis Werkplaats havo 3 &middot; YouTube</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=g2jp9lyES9I" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/g2jp9lyES9I/mqdefault.jpg" alt="" loading="lazy"><span><strong>Het Verdrag van Versailles</strong><small>Mr. Chadd Academy &middot; kort en duidelijk &middot; YouTube</small></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="sub-p14-flashcards" class="sub-tab-content"><div class="w-fc" data-id="p14fc" data-titel="Begrippen §1.4"></div></div>
+
+  <div id="sub-p14-oefenen" class="sub-tab-content">
+    <div class="w-mc" data-id="p14mc" data-titel="Meerkeuze §1.4" data-intro="Kies het juiste antwoord."></div>
+    <div class="w-mc" data-id="p14wie" data-titel="Wie was het?" data-intro="Welke persoon hoort bij de beschrijving?"></div>
+    <div class="w-kop" data-id="p14staat" data-titel="Wat gebeurde er met…?" data-intro="Tik links een land of gebied aan en daarna rechts wat ermee gebeurde."></div>
+    <div class="w-kop" data-id="p14og" data-titel="Oorzaak → gevolg" data-intro="Tik links een oorzaak aan en daarna rechts het gevolg dat erbij hoort."></div>
+    <div class="w-open" data-id="p14open" data-titel="Leg uit (open vragen)" data-intro="Schrijf je antwoord op en kijk het daarna zelf na met het modelantwoord."></div>
+  </div>
+
+  <div id="sub-p14-tijdlijn" class="sub-tab-content">
+    <div class="w-tl" data-id="p14tl" data-titel="Zet in de goede volgorde" data-intro="Tik de gebeurtenissen aan van vroeg naar laat."></div>
+    <div class="w-typ" data-id="p14typ" data-titel="Welk jaar?" data-intro="Typ het jaartal en druk op Enter."></div>
   </div>
 </div>
 
-<script>
-function shuffle(arr) {
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
+<!-- ===================== §2.1 ===================== -->
+<div id="tab-p21" class="tab-content">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p21','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p21','film',this)">&#127916; Filmpjes</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p21','flashcards',this)">&#127183; Begrippen</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p21','oefenen',this)">&#9999;&#65039; Oefenen</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p21','tijdlijn',this)">&#128197; Tijdlijn</button>
+  </nav>
 
-function showTab(id) {
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-  document.getElementById(id).classList.add('active');
-}
+  <div id="sub-p21-uitleg" class="sub-tab-content active">
+    <div class="leerdoelen">
+      <h3>In deze paragraaf leer je:</h3>
+      <ul>
+        <li>hoe de welvaart ontstond in de VS</li>
+        <li>hoe de economische wereldcrisis ontstond</li>
+        <li>hoe de crisis werd bestreden</li>
+      </ul>
+      <p class="ka">Kenmerkend aspect: de economische wereldcrisis</p>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>Welvaart in de jaren 1920</h2>
+      <p>In 1928 waren de Amerikanen tevreden en optimistisch. President <strong>Hoover</strong>, die in dat jaar werd gekozen, zei dat de armoede in de VS binnenkort helemaal zou verdwijnen.</p>
+      <p>Al vóór de Eerste Wereldoorlog waren de VS het rijkste land ter wereld. Die voorsprong werd alleen maar groter in de eerste tien jaar van het <strong>interbellum</strong>: de tijd tussen de wereldoorlogen.</p>
+      <p>In de <strong>roaring twenties</strong> (de roerige jaren 1920) bloeide het <strong>industrieel kapitalisme</strong>, bijvoorbeeld door de snelgroeiende auto- en elektrotechnische industrie. De productie nam toe doordat het werk steeds efficiënter werd georganiseerd. Auto’s werden bijvoorbeeld gemaakt door ze langs arbeiders te laten gaan, die er elk één onderdeel aan zetten. Zo’n <strong>lopende band</strong> werd ook in andere industrieën gebruikt.</p>
+    </div>
+
+    <div class="uitleg-card verhaal">
+      <h2>Het verhaal van Henry Ford</h2>
+      <table class="data-tabel">
+        <tr><th>Jaar</th><th>Gebeurtenis</th></tr>
+        <tr><td>1904</td><td>Ford rijdt met een zelfgebouwde auto 147 km per uur op een bevroren meer. Door dit snelheidsrecord vindt hij investeerders.</td></tr>
+        <tr><td>1908</td><td>De <strong>T-Ford</strong>: het eerste automodel dat betaalbaar was voor de gewone man. Kostte 850 dollar.</td></tr>
+        <tr><td>1913</td><td>Ford voert de <strong>lopende band</strong> in. Het in elkaar zetten van de motor (vroeger door één man) wordt verdeeld in 84 aparte bewerkingen. Er zijn veel minder arbeiders nodig.</td></tr>
+        <tr><td>1924</td><td>De T-Ford kost nog maar 290 dollar. De helft van alle auto’s in de VS is een T-Ford.</td></tr>
+      </table>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>De consumptiemaatschappij</h2>
+      <div class="voorbeeld-blok">sneller en goedkoper produceren &rarr; lonen omhoog en prijzen omlaag &rarr; meer vraag naar nieuwe producten</div>
+      <ul>
+        <li>Nieuwe producten: koelkasten, strijkijzers, broodroosters en stofzuigers. Amerikanen konden die kopen doordat de meeste huizen <strong>stopcontacten</strong> kregen.</li>
+        <li>Zo ontstond in de VS een <strong>consumptiemaatschappij</strong>: een samenleving waarin veel consumptiegoederen worden gekocht.</li>
+        <li>Ook de auto werd betaalbaar voor de middenklasse. In 1929 had <strong>60 procent</strong> van de Amerikaanse gezinnen een auto (in Europa onvoorstelbaar).</li>
+        <li>De autoverkoop versterkte de economische groei: er werden wegen en bruggen gebouwd en er kwamen garages, benzinestations en wegrestaurants.</li>
+      </ul>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>Crisis in de jaren 1930</h2>
+      <p>Door de groei en het optimisme werden <strong>aandelen</strong> steeds meer waard. Veel Amerikanen kochten met spaargeld of <strong>geleend geld</strong> aandelen op de <strong>beurs</strong>: het gebouw waar gehandeld wordt in aandelen.</p>
+      <div class="regel-blok rood-blok">
+        <p>Op <strong>24 oktober 1929</strong> (‘<strong>zwarte donderdag</strong>’) gingen de koersen op de belangrijkste beurs, op <strong>Wall Street</strong> in New York, ineens snel omlaag.</p>
+        <p>Deze <strong>beurskrach</strong> veroorzaakte een <strong>economische crisis (depressie)</strong>: een tijd van achteruitgang en werkloosheid, zoals nog nooit was voorgekomen.</p>
+      </div>
+      <ul>
+        <li>De koersen bleven dalen. In juni 1932 waren de belangrijkste aandelen minder dan een kwart waard van 1929.</li>
+        <li>Zwarte donderdag was een <strong>keerpunt</strong> in de geschiedenis: een belangrijke, snelle verandering. De crisis bleef de hele jaren 1930 duren en heette in de VS de <strong>Grote Depressie</strong>.</li>
+        <li>Duizenden banken en bedrijven en miljoenen boeren gingen failliet. In juli 1932 was het nationaal inkomen gehalveerd en waren er <strong>twaalf miljoen werklozen</strong>.</li>
+        <li>Arme mensen kregen brood en soep. Daklozen sliepen in parken of woonden in zelfgemaakte houten huisjes: spottend <strong>hoovervilles</strong> genoemd, naar president Hoover.</li>
+        <li>Door de <strong>handelscontacten</strong> in de wereldeconomie verspreidde de crisis zich over Europa en de koloniën. De wereldhandel daalde tot <strong>een derde</strong> van 1928.</li>
+      </ul>
+      <h3>Oorzaken van de crisis</h3>
+      <table class="data-tabel">
+        <tr><th>Oorzaak</th><th>Uitleg</th></tr>
+        <tr><td><strong>Directe oorzaak</strong></td><td>De beurskrach in New York</td></tr>
+        <tr><td><strong>Indirecte oorzaak</strong></td><td><strong>Overproductie</strong> in de VS: boeren hadden hun productie met machines sterk vergroot (landbouwoverschotten), en in de auto-industrie ontstonden overschotten toen de meeste mensen die een auto konden betalen er een hadden: de markt raakte verzadigd.</td></tr>
+        <tr><td><strong>Waarom erger?</strong></td><td>Veel Amerikanen hadden geld geleend om aandelen, auto’s en andere spullen te kopen. Dat kopen op <strong>krediet</strong> was normaal geworden. In de crisis konden veel mensen de rente niet meer betalen, doordat ze lagere lonen kregen of werkloos werden.</td></tr>
+      </table>
+    </div>
+
+    <div class="uitleg-card">
+      <h2>De overheid grijpt in</h2>
+      <table class="data-tabel">
+        <tr><th></th><th>Hoover (Republikein)</th><th>Roosevelt (Democraat)</th></tr>
+        <tr><td><strong>Idee</strong></td><td>De crisis gaat vanzelf voorbij; de overheid moet <strong>niet ingrijpen</strong>. Als de prijzen maar genoeg dalen, komt er vanzelf weer groei. <em>‘Prosperity is just around the corner’</em> (de welvaart ligt om de hoek).</td><td>Een nieuwe aanpak: de <strong>New Deal</strong>. De overheid gaat zich <strong>intensief met de economie bemoeien</strong> en geeft daarvoor meer geld uit dan ze binnenkrijgt.</td></tr>
+        <tr><td><strong>Resultaat</strong></td><td>De prijzen daalden wel, maar bedrijven en werknemers verdienden minder. Het herstel bleef uit, dus Hoover verloor de verkiezingen van <strong>1932</strong>.</td><td>Langzaam ging het beter, maar de crisis ging niet echt voorbij. In 1938 waren er nog <strong>negen miljoen werklozen</strong>.</td></tr>
+      </table>
+      <h3>Maatregelen van de New Deal (vanaf 1933)</h3>
+      <ul>
+        <li>Miljoenen mensen aan het werk met <strong>openbare werken</strong>: wegen, overheidsgebouwen, stuwdammen en parken.</li>
+        <li>Boeren die hun productie beperkten, kregen <strong>subsidie</strong> (financiële steun van de overheid). De overheid kocht graan, katoen en zuivel op voor prijzen boven de marktprijs.</li>
+        <li><strong>Toezicht op de banken</strong>, zodat mensen weer vertrouwen kregen in de banken. Ook toezicht op de industrie.</li>
+        <li>Vakbonden kregen meer rechten; lonen en arbeidstijden werden verbeterd.</li>
+      </ul>
+      <div class="regel-blok oranje"><p>De crisis eindigde pas echt door de <strong>Tweede Wereldoorlog</strong>.</p></div>
+    </div>
+
+    <div class="uitleg-card samenvatting">
+      <h2>Samenvatting</h2>
+      <ul>
+        <li>De VS waren in de jaren 1920 het rijkste land ter wereld. Door de bloeiende economie ontstond er een consumptiemaatschappij.</li>
+        <li>Eind 1929 begon in de VS een langdurige economische crisis die door de handelscontacten over de wereld werd verspreid.</li>
+        <li>Vanaf 1933 bestreed de Amerikaanse regering de crisis door zich intensief te bemoeien met de economie. De crisis eindigde door de Tweede Wereldoorlog.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="sub-p21-film" class="sub-tab-content">
+    <div class="uitleg-card">
+      <h2>&#127916; Filmpjes</h2>
+      <p>Tik op een filmpje om het op YouTube te openen.</p>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=Yf-a-Inbtrg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Yf-a-Inbtrg/mqdefault.jpg" alt="" loading="lazy"><span><strong>T-Ford: de eerste auto voor iedereen</strong><small>Henry Ford en de lopende band &middot; YouTube</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=aN4hxd6tB50" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/aN4hxd6tB50/mqdefault.jpg" alt="" loading="lazy"><span><strong>De Beurskrach van 1929</strong><small>Mr. Chadd Academy &middot; YouTube</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=lUTqmg9oGHA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/lUTqmg9oGHA/mqdefault.jpg" alt="" loading="lazy"><span><strong>De Grote Depressie</strong><small>Havo-uitleg: oorzaken en gevolgen van de crisis &middot; YouTube</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=ZUZUJhoPAv4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/ZUZUJhoPAv4/mqdefault.jpg" alt="" loading="lazy"><span><strong>De New Deal</strong><small>Havo-uitleg: hoe Roosevelt de crisis bestreed &middot; YouTube</small></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="sub-p21-flashcards" class="sub-tab-content"><div class="w-fc" data-id="p21fc" data-titel="Begrippen §2.1"></div></div>
+
+  <div id="sub-p21-oefenen" class="sub-tab-content">
+    <div class="w-mc" data-id="p21mc" data-titel="Meerkeuze §2.1" data-intro="Kies het juiste antwoord."></div>
+    <div class="w-mc" data-id="p21wie" data-titel="Wie was het?" data-intro="Welke persoon hoort bij de beschrijving?"></div>
+    <div class="w-kop" data-id="p21og" data-titel="Oorzaak → gevolg" data-intro="Tik links een oorzaak aan en daarna rechts het gevolg dat erbij hoort."></div>
+    <div class="w-open" data-id="p21open" data-titel="Leg uit (open vragen)" data-intro="Schrijf je antwoord op en kijk het daarna zelf na met het modelantwoord."></div>
+  </div>
+
+  <div id="sub-p21-tijdlijn" class="sub-tab-content">
+    <div class="w-tl" data-id="p21tl" data-titel="Zet in de goede volgorde" data-intro="Tik de gebeurtenissen aan van vroeg naar laat."></div>
+    <div class="w-typ" data-id="p21typ" data-titel="Welk jaar?" data-intro="Typ het jaartal en druk op Enter."></div>
+  </div>
+</div>
+
+<!-- ===================== SO-OEFENTOETS ===================== -->
+<div id="tab-so" class="tab-content">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('so','mc',this)">&#128221; Meerkeuze</button>
+    <button class="sub-tab-btn" onclick="showSubTab('so','open',this)">&#9997;&#65039; Leg uit</button>
+    <button class="sub-tab-btn" onclick="showSubTab('so','tijd',this)">&#128197; Tijdlijn</button>
+    <button class="sub-tab-btn" onclick="showSubTab('so','begrippen',this)">&#127183; Alle begrippen</button>
+  </nav>
+  <div id="sub-so-mc" class="sub-tab-content active">
+    <div class="w-mc" data-id="somc" data-titel="SO-oefentoets: 20 meerkeuzevragen" data-intro="Een mix van §1.4 en §2.1. Elke ronde krijg je andere vragen."></div>
+  </div>
+  <div id="sub-so-open" class="sub-tab-content">
+    <div class="w-open" data-id="soopen" data-titel="Leg uit: §1.4 en §2.1 door elkaar" data-intro="Zulke vragen kun je op het SO verwachten. Schrijf in hele zinnen en gebruik de begrippen."></div>
+  </div>
+  <div id="sub-so-tijd" class="sub-tab-content">
+    <div class="w-tl" data-id="sotl" data-titel="Tijdlijn 1904–1938" data-intro="Gebeurtenissen uit beide paragrafen door elkaar. Tik ze aan van vroeg naar laat."></div>
+    <div class="w-typ" data-id="sotyp" data-titel="Welk jaar?" data-intro="Typ het jaartal en druk op Enter."></div>
+  </div>
+  <div id="sub-so-begrippen" class="sub-tab-content"><div class="w-fc" data-id="sofc" data-titel="Alle begrippen §1.4 + §2.1"></div></div>
+</div>
+
+<footer>Gemaakt voor Sam &middot; 3 HAVO</footer>
+
+<script>
+  function showTab(id,btn){document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
+  function showSubTab(para,sub,btn){var container=document.getElementById('tab-'+para);container.querySelectorAll('.sub-tab-content').forEach(function(t){t.classList.remove('active');});container.querySelectorAll('.sub-tab-btn').forEach(function(b){b.classList.remove('active');});document.getElementById('sub-'+para+'-'+sub).classList.add('active');btn.classList.add('active');}
+  function showHfst(h, btn){
+    document.querySelectorAll('.hfst-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-groep').forEach(function(g){ g.style.display = g.id === 'groep-' + h ? '' : 'none'; });
+    var eerste = document.querySelector('#groep-' + h + ' .tab-btn');
+    var id = eerste.getAttribute('onclick').match(/showTab\('(\w+)'/)[1];
+    showTab(id, eerste);
+  }
+  function fisherYates(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');}
+  function normTekst(s){return ' ' + String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ') + ' ';}
+  /* vraag-helper: q(vraag, juist, [fout...], uitleg) */
+  function q(vraag, juist, fout, uitleg){ return {vraag: vraag, opties: [juist].concat(fout), antwoord: juist, uitleg: uitleg || ''}; }
+
+  var W = {};
+
+  /* ===== Widgets renderen ===== */
+  function knop(id, actie, tekst, klasse){ return '<button' + (klasse ? ' class="' + klasse + '"' : '') + ' onclick="W[\'' + id + '\'].' + actie + '">' + tekst + '</button>'; }
+  function kop(el){ return '<h3>' + esc(el.dataset.titel) + '</h3>' + (el.dataset.intro ? '<p class="intro">' + esc(el.dataset.intro) + '</p>' : ''); }
+
+  function renderFC(el){
+    var id = el.dataset.id;
+    el.innerHTML =
+      '<div class="uitleg-card">' +
+      '<h3 style="color:#744210;margin-bottom:.6rem">' + esc(el.dataset.titel) + '</h3>' +
+      '<div class="fc-topbar"><div class="score-balk" style="margin-bottom:0">Score: <span id="'+id+'-goed">0</span> / <span id="'+id+'-totaal">0</span></div><div class="fc-teller" id="'+id+'-teller">1 / 1</div></div>' +
+      '<div class="flip-wrapper" onclick="W[\''+id+'\'].flip()"><div class="flip-card" id="'+id+'-card">' +
+      '<div class="flip-face flip-front"><div class="flip-label">Begrip</div><div class="flip-tekst" id="'+id+'-voor"></div><div class="flip-hint">Tik om om te draaien</div></div>' +
+      '<div class="flip-face flip-back"><div class="flip-label">Betekenis</div><div class="flip-tekst" id="'+id+'-achter"></div></div>' +
+      '</div></div>' +
+      '<div class="knoppen-rij" id="'+id+'-oordeel" style="display:none">' + knop(id,'oordeel(false)','&#10007; Wist ik niet','foutknop') + knop(id,'oordeel(true)','&#10003; Wist ik','goedknop') + '</div>' +
+      '<div class="knoppen-rij">' + knop(id,'vorige()','&larr; Vorige') + knop(id,'volgende()','Volgende &rarr;') + knop(id,'opnieuw()','&#8635; Opnieuw') + knop(id,'schud()','&#128256; Shuffle') + '</div>' +
+      '</div>';
+  }
+  function renderMC(el){
+    var id = el.dataset.id;
+    el.innerHTML =
+      '<div class="oefening-kaart">' + kop(el) +
+      '<div class="score-balk">Score: <span id="'+id+'-goed">0</span> / <span id="'+id+'-totaal">0</span> &nbsp;·&nbsp; Vraag <span id="'+id+'-nr">1</span> van <span id="'+id+'-aantal">1</span></div>' +
+      '<div class="vraag-tekst" id="'+id+'-vraag"></div>' +
+      '<div class="mc-grid" id="'+id+'-opties"></div>' +
+      '<div class="feedback" id="'+id+'-feedback"></div>' +
+      '<div class="knoppen-rij">' + knop(id,'opnieuw()','&#8635; Opnieuw') + knop(id,'schud()','&#128256; Shuffle') + '</div>' +
+      '</div>';
+  }
+  function renderKOP(el){
+    var id = el.dataset.id;
+    el.innerHTML =
+      '<div class="oefening-kaart">' + kop(el) +
+      '<div class="score-balk">Rondes foutloos: <span id="'+id+'-perfect">0</span> / <span id="'+id+'-rondes">0</span> &nbsp;·&nbsp; Fouten deze ronde: <span id="'+id+'-fouten">0</span></div>' +
+      '<div class="kop-grid"><div class="kop-kol" id="'+id+'-links"></div><div class="kop-kol" id="'+id+'-rechts"></div></div>' +
+      '<div class="feedback" id="'+id+'-feedback"></div>' +
+      '<div class="knoppen-rij">' + knop(id,'nieuw()','&#128256; Nieuwe ronde') + knop(id,'opnieuw()','&#8635; Opnieuw','licht') + '</div>' +
+      '</div>';
+  }
+  function renderTL(el){
+    var id = el.dataset.id;
+    el.innerHTML =
+      '<div class="oefening-kaart">' + kop(el) +
+      '<div class="score-balk">Rondes foutloos: <span id="'+id+'-perfect">0</span> / <span id="'+id+'-rondes">0</span> &nbsp;·&nbsp; Fouten deze ronde: <span id="'+id+'-fouten">0</span></div>' +
+      '<div class="tl-lijst" id="'+id+'-lijst"></div>' +
+      '<div class="feedback" id="'+id+'-feedback"></div>' +
+      '<div class="knoppen-rij">' + knop(id,'nieuw()','&#128256; Nieuwe ronde') + knop(id,'opnieuw()','&#8635; Opnieuw','licht') + '</div>' +
+      '</div>';
+  }
+  function renderTYP(el){
+    var id = el.dataset.id;
+    el.innerHTML =
+      '<div class="oefening-kaart">' + kop(el) +
+      '<div class="score-balk">Score: <span id="'+id+'-goed">0</span> / <span id="'+id+'-totaal">0</span> &nbsp;·&nbsp; Vraag <span id="'+id+'-nr">1</span> van <span id="'+id+'-aantal">1</span></div>' +
+      '<div class="vraag-tekst" id="'+id+'-vraag"></div>' +
+      '<div class="typ-rij"><input class="typ-in" id="'+id+'-in" inputmode="numeric" autocomplete="off" placeholder="jaartal">' + '<button id="'+id+'-check" onclick="W[\''+id+'\'].controleer()">Controleer</button></div>' +
+      '<div class="feedback" id="'+id+'-feedback"></div>' +
+      '<div class="knoppen-rij">' + knop(id,'opnieuw()','&#8635; Opnieuw') + knop(id,'schud()','&#128256; Shuffle') + '</div>' +
+      '</div>';
+    document.getElementById(id + '-in').addEventListener('keydown', function(e){ if (e.key === 'Enter') W[id].controleer(); });
+  }
+  function renderOPEN(el){
+    var id = el.dataset.id;
+    el.innerHTML =
+      '<div class="oefening-kaart">' + kop(el) +
+      '<div class="score-balk">Punten: <span id="'+id+'-punten">0</span> / <span id="'+id+'-totaal">0</span> &nbsp;·&nbsp; Vraag <span id="'+id+'-nr">1</span> van <span id="'+id+'-aantal">1</span></div>' +
+      '<div class="vraag-tekst" id="'+id+'-vraag"></div>' +
+      '<textarea class="open-in" id="'+id+'-in" placeholder="Typ hier je antwoord…"></textarea>' +
+      '<div class="knoppen-rij" id="'+id+'-nakijkrij">' + knop(id,'nakijken()','&#128269; Nakijken') + '</div>' +
+      '<div id="'+id+'-resultaat" style="display:none">' +
+        '<div class="model"><strong>Modelantwoord:</strong> <span id="'+id+'-model"></span></div>' +
+        '<p class="intro" style="margin-top:.6rem"><strong>Kernpunten</strong> (groen = gevonden in jouw antwoord):</p>' +
+        '<ul class="kern-lijst" id="'+id+'-kern"></ul>' +
+        '<p class="intro">Hoe ging het? Kijk zelf eerlijk na.</p>' +
+        '<div class="knoppen-rij">' + knop(id,'oordeel(1)','&#10003; Goed','goedknop') + knop(id,'oordeel(0.5)','&#189; Half goed','halfknop') + knop(id,'oordeel(0)','&#10007; Fout','foutknop') + '</div>' +
+      '</div>' +
+      '<div class="knoppen-rij">' + knop(id,'opnieuw()','&#8635; Opnieuw','licht') + knop(id,'schud()','&#128256; Shuffle','licht') + '</div>' +
+      '</div>';
+  }
+
+  /* Meerkeuze. bank: [{vraag, opties, antwoord, uitleg}]; n: optioneel aantal vragen per ronde */
+  function maakMC(id, bank, n){
+    var s = {bank: [], i: 0, goed: 0, totaal: 0, klaar: false, bezig: false};
+    function el(x){ return document.getElementById(id + '-' + x); }
+    function nieuweBank(){ var b = fisherYates(bank.slice()); return n ? b.slice(0, n) : b; }
+    function score(){ el('goed').textContent = s.goed; el('totaal').textContent = s.totaal; el('aantal').textContent = s.bank.length; el('nr').textContent = Math.min(s.i + 1, s.bank.length); }
+    function toon(){
+      s.bezig = false;
+      var fb = el('feedback'); fb.className = 'feedback'; fb.textContent = '';
+      var box = el('opties'); box.innerHTML = '';
+      if (s.i >= s.bank.length){
+        s.klaar = true;
+        var pct = s.totaal ? Math.round(100 * s.goed / s.totaal) : 0;
+        el('vraag').textContent = '🎉 Klaar! Je had er ' + s.goed + ' van de ' + s.totaal + ' goed (' + pct + '%). Klik op Opnieuw voor een nieuwe ronde.';
+        score(); return;
+      }
+      s.klaar = false;
+      var item = s.bank[s.i];
+      el('vraag').textContent = item.vraag;
+      fisherYates(item.opties.slice()).forEach(function(o){
+        var b = document.createElement('button');
+        b.className = 'mc-btn'; b.textContent = o;
+        b.addEventListener('click', function(){ antwoord(o, b); });
+        box.appendChild(b);
+      });
+      score();
+    }
+    function antwoord(o, knopEl){
+      if (s.bezig) return; s.bezig = true;
+      var item = s.bank[s.i];
+      el('opties').querySelectorAll('button').forEach(function(b){
+        b.disabled = true;
+        if (b.textContent === item.antwoord){ b.style.borderColor = '#16a34a'; b.style.background = '#dcfce7'; }
+      });
+      s.totaal++;
+      var ok = o === item.antwoord;
+      if (ok) s.goed++;
+      if (!ok){ knopEl.style.borderColor = '#ef4444'; knopEl.style.background = '#fee2e2'; }
+      var fb = el('feedback');
+      fb.textContent = (ok ? '✓ Juist! ' : '✗ Fout — juist is: ' + item.antwoord + '. ') + (item.uitleg || '');
+      fb.className = 'feedback ' + (ok ? 'goed' : 'fout');
+      s.i++;
+      score();
+      el('nr').textContent = Math.min(s.i, s.bank.length);
+      s.timer = setTimeout(toon, ok ? 1400 : 3200);
+    }
+    s.opnieuw = function(){ clearTimeout(s.timer); s.i = 0; s.goed = 0; s.totaal = 0; s.bank = nieuweBank(); toon(); };
+    s.schud = function(){ clearTimeout(s.timer); if (s.klaar){ s.goed = 0; s.totaal = 0; s.i = 0; s.bank = nieuweBank(); } else { var rest = fisherYates(s.bank.slice(s.i)); s.bank = s.bank.slice(0, s.i).concat(rest); } toon(); };
+    s.start = function(){ s.bank = nieuweBank(); toon(); };
+    s._s = s;
+    return s;
+  }
+
+  /* Flashcards. data: [{voor, achter}] */
+  function maakFC(id, data){
+    var s = {kaarten: [], i: 0, goed: 0, totaal: 0, om: false};
+    function el(x){ return document.getElementById(id + '-' + x); }
+    function score(){ el('goed').textContent = s.goed; el('totaal').textContent = s.totaal; }
+    function toon(){
+      var k = s.kaarten[s.i];
+      el('card').classList.remove('flipped'); s.om = false;
+      el('voor').textContent = k.voor;
+      setTimeout(function(){ el('achter').textContent = k.achter; }, 150);
+      el('oordeel').style.display = 'none';
+      el('teller').textContent = (s.i + 1) + ' / ' + s.kaarten.length;
+      score();
+    }
+    s.flip = function(){ s.om = !s.om; el('card').classList.toggle('flipped', s.om); el('oordeel').style.display = s.om ? 'flex' : 'none'; };
+    s.oordeel = function(g){ s.totaal++; if (g) s.goed++; score(); s.volgende(); };
+    s.vorige = function(){ if (s.i > 0){ s.i--; toon(); } };
+    s.volgende = function(){ s.i = (s.i < s.kaarten.length - 1) ? s.i + 1 : 0; toon(); };
+    s.schud = function(){ if (s.totaal >= s.kaarten.length){ s.goed = 0; s.totaal = 0; } s.kaarten = fisherYates(s.kaarten); s.i = 0; toon(); };
+    s.opnieuw = function(){ s.kaarten = fisherYates(data.slice()); s.i = 0; s.goed = 0; s.totaal = 0; toon(); };
+    s.start = s.opnieuw;
+    return s;
+  }
+
+  /* Koppelen. data: [{l, r}]; n paren per ronde */
+  function maakKOP(id, data, n){
+    n = n || 5;
+    var s = {perfect: 0, rondes: 0, fouten: 0, paren: [], gekozen: null, gekoppeld: 0, bezig: false};
+    function el(x){ return document.getElementById(id + '-' + x); }
+    function score(){ el('perfect').textContent = s.perfect; el('rondes').textContent = s.rondes; el('fouten').textContent = s.fouten; }
+    function maakKnop(tekst, idx, kant){
+      var b = document.createElement('button');
+      b.className = 'kop-btn'; b.textContent = tekst; b.dataset.idx = idx; b.dataset.kant = kant;
+      b.addEventListener('click', function(){ klik(b); });
+      return b;
+    }
+    function klik(b){
+      if (s.bezig || b.disabled) return;
+      var fb = el('feedback');
+      if (b.dataset.kant === 'l'){
+        el('links').querySelectorAll('.kop-btn').forEach(function(x){ x.classList.remove('gekozen'); });
+        b.classList.add('gekozen'); s.gekozen = b; fb.textContent = ''; fb.className = 'feedback';
+        return;
+      }
+      if (!s.gekozen){ fb.textContent = 'Kies eerst links iets.'; fb.className = 'feedback fout'; return; }
+      var l = s.gekozen;
+      if (l.dataset.idx === b.dataset.idx){
+        l.classList.remove('gekozen'); l.classList.add('ok'); b.classList.add('ok');
+        l.disabled = true; b.disabled = true; s.gekozen = null; s.gekoppeld++;
+        fb.textContent = '✓ Goed!'; fb.className = 'feedback goed';
+        if (s.gekoppeld === s.paren.length){
+          s.rondes++; if (s.fouten === 0) s.perfect++;
+          fb.textContent = (s.fouten === 0 ? '🎉 Foutloos! ' : '✓ Klaar, met ' + s.fouten + ' fout' + (s.fouten === 1 ? '' : 'en') + '. ') + 'Klik op Nieuwe ronde.';
+        }
+      } else {
+        s.fouten++; s.bezig = true;
+        l.classList.add('nok'); b.classList.add('nok');
+        fb.textContent = '✗ Die horen niet bij elkaar.'; fb.className = 'feedback fout';
+        setTimeout(function(){ l.classList.remove('nok'); b.classList.remove('nok'); s.bezig = false; }, 700);
+      }
+      score();
+    }
+    s.nieuw = function(){
+      s.paren = fisherYates(data.slice()).slice(0, n);
+      s.gekozen = null; s.gekoppeld = 0; s.fouten = 0; s.bezig = false;
+      var L = el('links'), R = el('rechts');
+      L.innerHTML = '<h4>Kies</h4>'; R.innerHTML = '<h4>Hoort bij</h4>';
+      s.paren.forEach(function(p, i){ L.appendChild(maakKnop(p.l, i, 'l')); });
+      fisherYates(s.paren.map(function(p, i){ return {t: p.r, i: i}; })).forEach(function(x){ R.appendChild(maakKnop(x.t, x.i, 'r')); });
+      el('feedback').textContent = ''; el('feedback').className = 'feedback';
+      score();
+    };
+    s.opnieuw = function(){ s.perfect = 0; s.rondes = 0; s.nieuw(); };
+    s.start = s.nieuw;
+    return s;
+  }
+
+  /* Tijdlijn ordenen. data: [{jaar, t}]; n gebeurtenissen per ronde, elk jaar maar 1x per ronde */
+  function maakTL(id, data, n){
+    n = n || 5;
+    var s = {perfect: 0, rondes: 0, fouten: 0, items: [], volgorde: [], volgende: 0, bezig: false};
+    function el(x){ return document.getElementById(id + '-' + x); }
+    function score(){ el('perfect').textContent = s.perfect; el('rondes').textContent = s.rondes; el('fouten').textContent = s.fouten; }
+    function kies(){
+      var gezien = {}, out = [];
+      fisherYates(data.slice()).forEach(function(e){ if (out.length < n && !gezien[e.jaar]){ gezien[e.jaar] = 1; out.push(e); } });
+      return out;
+    }
+    function klik(b, e){
+      if (s.bezig || b.disabled) return;
+      var fb = el('feedback');
+      if (e.jaar === s.volgorde[s.volgende].jaar){
+        s.volgende++;
+        b.disabled = true; b.classList.add('ok');
+        b.innerHTML = '<span class="tl-nr">' + s.volgende + '. ' + esc(e.jaar) + '</span>' + esc(e.t);
+        fb.textContent = '✓ Goed!'; fb.className = 'feedback goed';
+        if (s.volgende === s.volgorde.length){
+          s.rondes++; if (s.fouten === 0) s.perfect++;
+          fb.textContent = (s.fouten === 0 ? '🎉 Foutloos! ' : '✓ Klaar, met ' + s.fouten + ' fout' + (s.fouten === 1 ? '' : 'en') + '. ') + 'Klik op Nieuwe ronde.';
+        }
+      } else {
+        s.fouten++; s.bezig = true; b.classList.add('nok');
+        fb.textContent = '✗ Nee, er is een gebeurtenis die eerder was.'; fb.className = 'feedback fout';
+        setTimeout(function(){ b.classList.remove('nok'); s.bezig = false; }, 700);
+      }
+      score();
+    }
+    s.nieuw = function(){
+      s.items = kies(); s.volgorde = s.items.slice().sort(function(a, b){ return a.jaar - b.jaar; });
+      s.volgende = 0; s.fouten = 0; s.bezig = false;
+      var box = el('lijst'); box.innerHTML = '';
+      s.items.forEach(function(e){
+        var b = document.createElement('button');
+        b.className = 'tl-btn'; b.textContent = e.t;
+        b.addEventListener('click', function(){ klik(b, e); });
+        box.appendChild(b);
+      });
+      el('feedback').textContent = ''; el('feedback').className = 'feedback';
+      score();
+    };
+    s.opnieuw = function(){ s.perfect = 0; s.rondes = 0; s.nieuw(); };
+    s.start = s.nieuw;
+    return s;
+  }
+
+  /* Jaartal typen. data: [{jaar, t}] -> vraag "In welk jaar …?" */
+  function maakTYP(id, data){
+    var s = {bank: [], i: 0, goed: 0, totaal: 0, klaar: false, bezig: false};
+    function el(x){ return document.getElementById(id + '-' + x); }
+    function score(){ el('goed').textContent = s.goed; el('totaal').textContent = s.totaal; el('aantal').textContent = s.bank.length; el('nr').textContent = Math.min(s.i + 1, s.bank.length); }
+    function toon(){
+      s.bezig = false;
+      var inp = el('in'); inp.value = ''; inp.className = 'typ-in'; inp.disabled = false;
+      el('check').disabled = false;
+      el('feedback').textContent = ''; el('feedback').className = 'feedback';
+      if (s.i >= s.bank.length){
+        s.klaar = true; inp.disabled = true; el('check').disabled = true;
+        el('vraag').textContent = '🎉 Klaar! Je had er ' + s.goed + ' van de ' + s.totaal + ' goed. Klik op Opnieuw voor een nieuwe ronde.';
+        score(); return;
+      }
+      s.klaar = false;
+      el('vraag').textContent = 'In welk jaar? ' + s.bank[s.i].t;
+      score();
+    }
+    s.controleer = function(){
+      if (s.bezig || s.klaar) return;
+      var inp = el('in'), item = s.bank[s.i];
+      var gegeven = norm(inp.value);
+      if (!gegeven){ el('feedback').textContent = 'Typ eerst een jaartal.'; el('feedback').className = 'feedback fout'; return; }
+      s.bezig = true;
+      var ok = gegeven === norm(item.jaar);
+      s.totaal++; if (ok) s.goed++;
+      inp.className = 'typ-in ' + (ok ? 'ok' : 'nok'); inp.disabled = true; el('check').disabled = true;
+      el('feedback').textContent = ok ? '✓ Juist!' : '✗ Fout — het juiste jaar is ' + item.jaar + '.';
+      el('feedback').className = 'feedback ' + (ok ? 'goed' : 'fout');
+      s.i++; score(); el('nr').textContent = Math.min(s.i, s.bank.length);
+      s.timer = setTimeout(toon, ok ? 1300 : 2800);
+    };
+    s.opnieuw = function(){ clearTimeout(s.timer); s.bank = fisherYates(data.slice()); s.i = 0; s.goed = 0; s.totaal = 0; toon(); };
+    s.schud = function(){ clearTimeout(s.timer); if (s.klaar){ s.opnieuw(); return; } var rest = fisherYates(s.bank.slice(s.i)); s.bank = s.bank.slice(0, s.i).concat(rest); toon(); };
+    s.start = s.opnieuw;
+    return s;
+  }
+
+  /* Open vragen. bank: [{vraag, model, kern:[{label, woorden:[…]}]}] */
+  function maakOPEN(id, bank){
+    var s = {bank: [], i: 0, punten: 0, totaal: 0, klaar: false, nagekeken: false};
+    function el(x){ return document.getElementById(id + '-' + x); }
+    function score(){ el('punten').textContent = String(s.punten).replace('.', ','); el('totaal').textContent = s.totaal; el('aantal').textContent = s.bank.length; el('nr').textContent = Math.min(s.i + 1, s.bank.length); }
+    function toon(){
+      s.nagekeken = false;
+      el('resultaat').style.display = 'none'; el('nakijkrij').style.display = 'flex';
+      var inp = el('in'); inp.value = ''; inp.disabled = false;
+      if (s.i >= s.bank.length){
+        s.klaar = true; inp.disabled = true; el('nakijkrij').style.display = 'none';
+        el('vraag').textContent = '🎉 Klaar! Je haalde ' + String(s.punten).replace('.', ',') + ' van de ' + s.totaal + ' punten. Klik op Opnieuw om nog een keer te oefenen.';
+        score(); return;
+      }
+      s.klaar = false;
+      el('vraag').textContent = s.bank[s.i].vraag;
+      score();
+    }
+    s.gevonden = function(tekst, k){ var t = normTekst(tekst); return k.woorden.some(function(w){ return t.indexOf(normTekst(w).trim()) !== -1; }); };
+    s.nakijken = function(){
+      if (s.klaar || s.nagekeken) return;
+      s.nagekeken = true;
+      var item = s.bank[s.i], tekst = el('in').value;
+      el('model').textContent = item.model;
+      el('kern').innerHTML = item.kern.map(function(k){ var ja = s.gevonden(tekst, k); return '<li class="' + (ja ? 'ja' : 'nee') + '">' + (ja ? '✓ ' : '○ ') + esc(k.label) + '</li>'; }).join('');
+      el('resultaat').style.display = 'block'; el('nakijkrij').style.display = 'none'; el('in').disabled = true;
+    };
+    s.oordeel = function(p){
+      if (!s.nagekeken) return;
+      s.punten += p; s.totaal++; s.i++; toon();
+    };
+    s.opnieuw = function(){ s.bank = fisherYates(bank.slice()); s.i = 0; s.punten = 0; s.totaal = 0; toon(); };
+    s.schud = function(){ if (s.klaar){ s.opnieuw(); return; } var rest = fisherYates(s.bank.slice(s.i)); s.bank = s.bank.slice(0, s.i).concat(rest); toon(); };
+    s.start = s.opnieuw;
+    return s;
+  }
+
+  /* ================= FLASHCARDS ================= */
+  var FC = {};
+  FC.p14fc = [
+    {voor:"Vrede van Versailles", achter:"Vredesverdrag dat de geallieerden in juni 1919 met Duitsland sloten na de Eerste Wereldoorlog"},
+    {voor:"Herstelbetalingen", achter:"Geld dat Duitsland tientallen jaren moest betalen aan België en Frankrijk om de oorlogsschade te vergoeden"},
+    {voor:"Volkenbond", achter:"Organisatie van landen die in 1919 werd opgericht om toekomstige oorlogen te voorkomen"},
+    {voor:"Zelfbeschikkingsrecht", achter:"Het recht van elk volk om zelf te bepalen bij welke staat zijn gebied hoort en hoe die staat bestuurd wordt"},
+    {voor:"Nationalisme", achter:"Sterk gevoel van verbondenheid met je eigen volk, met het streven naar een eigen staat voor dat volk"},
+    {voor:"Multi-etnische staat", achter:"Staat waarin veel verschillende volken (etnische groepen) wonen, zoals het Habsburgse rijk"},
+    {voor:"Natiestaat", achter:"Staat voor één volk"},
+    {voor:"Mandaatgebied", achter:"Arabisch gebied dat Frankrijk of Groot-Brittannië namens de Volkenbond bestuurde"},
+    {voor:"Etnische zuivering", achter:"Acties om etnische groepen in een gebied in aantal te verminderen"},
+    {voor:"Volkenruil", achter:"Afspraak waardoor 1,2 miljoen Grieken en 500.000 Turken moesten migreren naar hun land van afkomst"},
+    {voor:"Atatürk", achter:"‘Vader van de Turken’: erenaam van Mustafa Kemal, de eerste president van Turkije"},
+    {voor:"Geallieerden", achter:"De overwinnaars van de Eerste Wereldoorlog, zoals de VS, Frankrijk en Groot-Brittannië"},
+    {voor:"Elzas-Lotharingen", achter:"Gebied dat Duitsland na Versailles terug moest geven aan Frankrijk"},
+    {voor:"Oost-Pruisen", achter:"Bleef Duits, maar werd door Polen van de rest van Duitsland afgesneden"},
+    {voor:"Habsburgse rijk", achter:"Oostenrijk-Hongarije: een multi-etnische staat die na de Eerste Wereldoorlog uiteenviel"},
+    {voor:"Ottomaanse rijk", achter:"Turks rijk dat na de Eerste Wereldoorlog uiteenviel; daaruit ontstond in 1923 de republiek Turkije"}
+  ];
+  FC.p21fc = [
+    {voor:"Interbellum", achter:"De tijd tussen de twee wereldoorlogen (1918–1939)"},
+    {voor:"Roaring twenties", achter:"De roerige jaren 1920 in de VS: een tijd van welvaart en optimisme"},
+    {voor:"Industrieel kapitalisme", achter:"Economie waarin ondernemers met fabrieken (industrie) winst willen maken; bloeide in de VS in de jaren 1920"},
+    {voor:"Lopende band", achter:"Productie waarbij het product langs arbeiders gaat die er elk één onderdeel aan zetten"},
+    {voor:"Consumptiemaatschappij", achter:"Samenleving waarin veel consumptiegoederen worden gekocht"},
+    {voor:"Beurs", achter:"Het gebouw waar gehandeld wordt in aandelen"},
+    {voor:"Beurskrach", achter:"Plotselinge, sterke daling van de aandelenkoersen, zoals op 24 oktober 1929 op Wall Street"},
+    {voor:"Economische crisis (depressie)", achter:"Een tijd van economische achteruitgang en werkloosheid"},
+    {voor:"Zwarte donderdag", achter:"24 oktober 1929: de aandelenkoersen op Wall Street in New York gingen ineens snel omlaag"},
+    {voor:"Keerpunt", achter:"Een belangrijke, snelle verandering in de geschiedenis"},
+    {voor:"Grote Depressie", achter:"De naam in de VS voor de economische crisis van de jaren 1930"},
+    {voor:"Hoovervilles", achter:"Zelfgemaakte houten huisjes van daklozen, spottend genoemd naar president Hoover"},
+    {voor:"Overproductie", achter:"Er wordt meer gemaakt dan er verkocht kan worden: de indirecte oorzaak van de crisis"},
+    {voor:"Kopen op krediet", achter:"Iets kopen met geleend geld, waarover je rente moet betalen"},
+    {voor:"New Deal", achter:"De aanpak van president Roosevelt: de overheid bemoeide zich intensief met de economie om de crisis te bestrijden"},
+    {voor:"Openbare werken", achter:"Werk dat de overheid laat doen, zoals de aanleg van wegen, stuwdammen en parken"},
+    {voor:"Subsidie", achter:"Financiële steun van de overheid"},
+    {voor:"Kenmerkend aspect van §2.1", achter:"De economische wereldcrisis"}
+  ];
+
+  /* ================= MEERKEUZE ================= */
+  var MC = {};
+  MC.p14mc = [
+    q("In welke stad werd in 1919 de vredesconferentie gehouden?", "Parijs", ["Berlijn", "Londen", "Wenen"]),
+    q("In welke maand en welk jaar werd de Vrede van Versailles gesloten?", "Juni 1919", ["November 1918", "Juni 1920", "Januari 1923"]),
+    q("Wie waren volgens het verdrag schuldig aan de oorlog?", "Alleen Duitsland en zijn bondgenoten", ["Alle landen die meevochten", "Rusland en Oostenrijk-Hongarije", "Frankrijk en Groot-Brittannië"]),
+    q("Aan welke landen moest Duitsland herstelbetalingen doen?", "België en Frankrijk", ["Groot-Brittannië en de VS", "Polen en Rusland", "Italië en Oostenrijk"]),
+    q("Welk gebied moest Duitsland teruggeven aan Frankrijk?", "Elzas-Lotharingen", ["Oost-Pruisen", "Anatolië", "Bosnië"]),
+    q("Wat gebeurde er met Oost-Pruisen?", "Het bleef Duits, maar werd door Polen van de rest van Duitsland afgesneden", ["Het werd deel van Polen", "Het werd een onafhankelijke staat", "Het ging naar Rusland"]),
+    q("Hoe groot mocht het Duitse leger na Versailles nog zijn?", "Hooguit 100.000 man, met alleen lichte wapens", ["Hooguit 1 miljoen man", "Hooguit 10.000 man, zonder wapens", "Er waren geen regels voor het leger"]),
+    q("Wat gebeurde er met de Duitse koloniën?", "Duitsland verloor ze allemaal", ["Duitsland mocht ze houden", "Ze werden onafhankelijk", "Duitsland kreeg er nieuwe bij"]),
+    q("Waarom werd de Volkenbond opgericht?", "Om toekomstige oorlogen te voorkomen", ["Om Duitsland te besturen", "Om de herstelbetalingen te innen", "Om handel tussen landen te regelen"]),
+    q("Welk land was de grootste voorstander van de Volkenbond, maar werd zelf geen lid?", "De Verenigde Staten", ["Frankrijk", "Groot-Brittannië", "Duitsland"], "In 1920 besloot het Amerikaanse Congres dat de VS geen lid werden."),
+    q("Welke landen werden in 1919 géén lid van de Volkenbond?", "Duitsland, de Sovjet-Unie en de VS", ["Frankrijk, Italië en België", "Groot-Brittannië en Frankrijk", "Polen en Tsjecho-Slowakije"]),
+    q("Wat is het zelfbeschikkingsrecht?", "Het recht van elk volk om zelf te bepalen bij welke staat het hoort en hoe die bestuurd wordt", ["Het recht van de overwinnaars om grenzen vast te stellen", "Het recht om herstelbetalingen te eisen", "Het recht van een koning om zelf te regeren"]),
+    q("Wat gebeurde er door het nationalisme met de multi-etnische staten?", "Ze vielen uiteen", ["Ze werden groter", "Ze werden mandaatgebieden", "Ze sloten zich aan bij Duitsland"]),
+    q("Welke landen maakten zich na de oorlog los van Rusland?", "Finland, Estland, Letland, Litouwen en Polen", ["Hongarije, Oostenrijk en Tsjecho-Slowakije", "Griekenland en Turkije", "Joegoslavië en Bosnië"]),
+    q("Waarom was het Habsburgse rijk zwak in de oorlog?", "Alleen de Hongaarse en Duitstalige soldaten vochten met overtuiging", ["Het had geen leger", "Het werd door Rusland bezet", "Het vocht aan de kant van de geallieerden"]),
+    q("Welke nieuwe staat vormden de Tsjechen en Slowaken?", "Tsjecho-Slowakije", ["Joegoslavië", "Hongarije", "Polen"]),
+    q("Bij welk land sloten de Kroaten en Slovenen zich aan, in het nieuwe koninkrijk Joegoslavië?", "Servië", ["Hongarije", "Oostenrijk", "Griekenland"]),
+    q("Waarom bleef Oostenrijk maar een kleine staat over?", "Het moest gebieden afstaan aan Italië, Joegoslavië en Tsjecho-Slowakije", ["Het werd verdeeld tussen Duitsland en Rusland", "Het sloot zich aan bij Duitsland", "Het werd een mandaatgebied"]),
+    q("Wat is een mandaatgebied?", "Een gebied dat Frankrijk of Groot-Brittannië namens de Volkenbond bestuurde", ["Een gebied dat onafhankelijk werd", "Een gebied waar een volkenruil plaatsvond", "Een gebied dat Duitsland moest afstaan"]),
+    q("Welke landen hadden in 1916 het Ottomaanse rijk al in het geheim verdeeld?", "Groot-Brittannië en Frankrijk", ["De VS en Rusland", "Griekenland en Italië", "Duitsland en Oostenrijk"]),
+    q("Wie leidde de Turkse nationalisten die het vredesverdrag van 1920 weigerden?", "Generaal Mustafa Kemal", ["De sultan", "Lloyd George", "Clemenceau"]),
+    q("Wat is etnische zuivering?", "Acties om etnische groepen in een gebied in aantal te verminderen", ["Het vaststellen van nieuwe grenzen", "Het besturen van een gebied namens de Volkenbond", "Het vrijwillig verhuizen naar een ander land"]),
+    q("In welk jaar werd de republiek Turkije uitgeroepen?", "1923", ["1919", "1920", "1922"]),
+    q("Wat betekent de erenaam Atatürk?", "Vader van de Turken", ["Leider van het leger", "Sultan van Anatolië", "Vriend van Griekenland"]),
+    q("Wat werd er bij de volkenruil afgesproken?", "1,2 miljoen Grieken en 500.000 Turken moesten naar hun land van afkomst", ["Griekenland en Turkije ruilden Smyrna en Ankara", "Alle Armeniërs moesten naar Griekenland", "Turkije kreeg de Arabische gebieden"]),
+    q("Hoe heet Smyrna sinds 1922?", "Izmir", ["Ankara", "Istanbul", "Athene"]),
+    q("Welk voorbeeld van een nieuwe etnische spanning noemt het boek?", "Drie miljoen Duitstaligen werden tegen hun wil inwoner van Tsjecho-Slowakije", ["Frankrijk kreeg Elzas-Lotharingen terug", "Finland maakte zich los van Rusland", "De VS werden geen lid van de Volkenbond"]),
+    q("Wat verboden de geallieerden na de oorlog?", "De aansluiting van Oostenrijk bij Duitsland", ["De oprichting van Polen", "De republiek Turkije", "Handel met de VS"]),
+    q("Waardoor ontstonden er na 1919 nieuwe spanningen?", "Doordat het zelfbeschikkingsrecht niet overal werd toegepast", ["Doordat de Volkenbond te sterk was", "Doordat Duitsland zijn koloniën terugkreeg", "Doordat er geen nieuwe staten kwamen"])
+  ];
+  MC.p14wie = [
+    q("Amerikaanse president die vond dat elk volk zelfbeschikkingsrecht had en de grootste voorstander van de Volkenbond was.", "Wilson", ["Clemenceau", "Lloyd George", "Roosevelt"]),
+    q("Franse premier bij de vredesconferentie van 1919.", "Clemenceau", ["Wilson", "Lloyd George", "Mustafa Kemal"]),
+    q("Britse premier bij de vredesconferentie van 1919.", "Lloyd George", ["Clemenceau", "Wilson", "Hoover"]),
+    q("Turkse generaal die de Grieken verdreef en de eerste president van Turkije werd.", "Mustafa Kemal", ["De sultan", "Clemenceau", "Lloyd George"]),
+    q("Werd in 1923 afgezet, waarna de republiek Turkije werd uitgeroepen.", "De sultan", ["Mustafa Kemal", "Wilson", "Lloyd George"])
+  ];
+  MC.p21mc = [
+    q("Wat is het interbellum?", "De tijd tussen de wereldoorlogen", ["De tijd van de Eerste Wereldoorlog", "De crisis van de jaren 1930", "De tijd na de Tweede Wereldoorlog"]),
+    q("Welk land was al vóór de Eerste Wereldoorlog het rijkste land ter wereld?", "De Verenigde Staten", ["Groot-Brittannië", "Duitsland", "Frankrijk"]),
+    q("Welke industrieën groeiden snel in de roaring twenties?", "De auto- en elektrotechnische industrie", ["De textiel- en scheepsbouwindustrie", "De wapen- en vliegtuigindustrie", "De kolen- en staalindustrie"]),
+    q("Wat voerde Henry Ford in 1913 in zijn fabrieken in?", "De lopende band", ["De achturige werkdag", "De elektrische auto", "Kopen op krediet"]),
+    q("In hoeveel aparte bewerkingen werd het in elkaar zetten van de motor verdeeld?", "84", ["8", "147", "290"]),
+    q("Hoeveel kostte de T-Ford in 1924?", "290 dollar", ["850 dollar", "147 dollar", "1.000 dollar"], "In 1908 kostte hij nog 850 dollar."),
+    q("Wat was een gevolg van de lopende band?", "Er waren veel minder arbeiders nodig en er werd sneller en goedkoper geproduceerd", ["Er waren meer arbeiders nodig", "Auto’s werden duurder", "Fabrieken gingen failliet"]),
+    q("Waardoor konden Amerikanen koelkasten, strijkijzers en stofzuigers gaan gebruiken?", "De meeste huizen kregen stopcontacten", ["De overheid gaf ze gratis weg", "Ze werden in Europa gemaakt", "Door de New Deal"]),
+    q("Wat is een consumptiemaatschappij?", "Een samenleving waarin veel consumptiegoederen worden gekocht", ["Een samenleving waarin de overheid alles bepaalt", "Een samenleving zonder fabrieken", "Een samenleving waarin iedereen boer is"]),
+    q("Hoeveel procent van de Amerikaanse gezinnen had in 1929 een auto?", "60 procent", ["10 procent", "25 procent", "90 procent"]),
+    q("Wat is de beurs?", "Het gebouw waar gehandeld wordt in aandelen", ["Een bank waar je geld leent", "Een fabriek van Ford", "Een overheidsgebouw in Washington"]),
+    q("Waarmee kochten veel Amerikanen aandelen?", "Met spaargeld of geleend geld", ["Alleen met geld van de overheid", "Met hun auto", "Met goud uit Europa"]),
+    q("Op welke datum was ‘zwarte donderdag’?", "24 oktober 1929", ["11 november 1918", "28 juni 1919", "24 oktober 1932"]),
+    q("Waar stond de belangrijkste beurs?", "Op Wall Street in New York", ["In Washington", "In Londen", "In Detroit"]),
+    q("Wat is een economische crisis (depressie)?", "Een tijd van achteruitgang en werkloosheid", ["Een tijd van snelle groei", "Een oorlog om grondstoffen", "Een daling van de prijzen in één winkel"]),
+    q("Wat is een keerpunt?", "Een belangrijke, snelle verandering", ["Een langzame ontwikkeling", "Een herhaling van iets uit het verleden", "Het einde van een oorlog"]),
+    q("Hoeveel werklozen waren er in de VS in juli 1932?", "Twaalf miljoen", ["Negen miljoen", "Eén miljoen", "Zestig miljoen"]),
+    q("Wat waren hoovervilles?", "Zelfgemaakte houten huisjes van daklozen", ["Nieuwe wijken voor arbeiders van Ford", "Plekken waar brood werd uitgedeeld", "Fabrieken van de overheid"]),
+    q("Hoe verspreidde de crisis zich over de wereld?", "Door de handelscontacten in de wereldeconomie", ["Door de Volkenbond", "Door de Tweede Wereldoorlog", "Door Amerikaanse soldaten"]),
+    q("Wat was de directe oorzaak van de economische wereldcrisis?", "De beurskrach in New York", ["Overproductie", "Kopen op krediet", "De New Deal"]),
+    q("Wat was de indirecte oorzaak van de economische wereldcrisis?", "Overproductie in de VS", ["De beurskrach", "De verkiezing van Roosevelt", "De lopende band van Ford"]),
+    q("Waarom werd de crisis erger door het kopen op krediet?", "Veel mensen konden de rente niet meer betalen", ["De banken gaven gratis geld", "Mensen kochten nog meer auto’s", "De prijzen gingen omhoog"]),
+    q("Wat vond president Hoover van de crisis?", "Die zou vanzelf voorbijgaan; de overheid moest niet ingrijpen", ["De overheid moest veel geld uitgeven", "De VS moesten oorlog voeren", "Boeren moesten subsidie krijgen"]),
+    q("Wat betekent ‘Prosperity is just around the corner’?", "De welvaart ligt om de hoek", ["De crisis duurt nog lang", "Koop nu aandelen", "Iedereen krijgt een auto"]),
+    q("Wat was de New Deal?", "De aanpak van Roosevelt waarbij de overheid zich intensief met de economie bemoeide", ["Een vredesverdrag na de Eerste Wereldoorlog", "Een nieuw automodel van Ford", "Een afspraak tussen banken om de beurs te sluiten"]),
+    q("Wat is subsidie?", "Financiële steun van de overheid", ["Een lening van de bank", "Belasting op aandelen", "Een boete voor boeren"]),
+    q("Welke boeren kregen subsidie onder de New Deal?", "Boeren die hun productie beperkten", ["Boeren die meer gingen produceren", "Alle boeren in Europa", "Boeren die een auto kochten"]),
+    q("Waarom ging de overheid toezicht houden op de banken?", "Zodat mensen weer vertrouwen kregen in de banken", ["Om de banken te sluiten", "Om aandelen duurder te maken", "Om Hoover te helpen"]),
+    q("Waardoor eindigde de crisis pas echt?", "Door de Tweede Wereldoorlog", ["Door de New Deal", "Door de beurskrach", "Door de verkiezing van Hoover"]),
+    q("Hoeveel werklozen waren er in 1938 nog?", "Negen miljoen", ["Twaalf miljoen", "Geen", "Eén miljoen"])
+  ];
+  MC.p21wie = [
+    q("Ondernemer die in 1908 de betaalbare T-Ford bouwde en in 1913 de lopende band invoerde.", "Henry Ford", ["Hoover", "Roosevelt", "Wilson"]),
+    q("Republikeinse president, gekozen in 1928, die vond dat de overheid niet moest ingrijpen in de crisis.", "Hoover", ["Roosevelt", "Henry Ford", "Wilson"]),
+    q("Democratische president, gekozen in 1932, die de crisis bestreed met de New Deal.", "Roosevelt", ["Hoover", "Wilson", "Henry Ford"]),
+    q("Naar deze president werden de houten huisjes van daklozen spottend genoemd.", "Hoover", ["Roosevelt", "Wilson", "Lloyd George"]),
+    q("Zei: ‘Prosperity is just around the corner’.", "Hoover", ["Roosevelt", "Henry Ford", "Wilson"])
+  ];
+
+  /* ================= KOPPELEN ================= */
+  var KOP = {};
+  KOP.p14staat = [
+    {l:"Elzas-Lotharingen", r:"Terug naar Frankrijk"},
+    {l:"Oost-Pruisen", r:"Bleef Duits, maar afgesneden door Polen"},
+    {l:"Duitse koloniën", r:"Duitsland verloor ze allemaal"},
+    {l:"Finland, Estland, Letland en Litouwen", r:"Maakten zich los van Rusland"},
+    {l:"Tsjechen en Slowaken", r:"Vormden de republiek Tsjecho-Slowakije"},
+    {l:"Kroaten en Slovenen", r:"Sloten zich aan bij Servië in Joegoslavië"},
+    {l:"Hongarije", r:"Werd een onafhankelijke staat"},
+    {l:"Oostenrijk", r:"Bleef over als kleine staat"},
+    {l:"Arabische gebieden", r:"Werden mandaatgebieden van Frankrijk en Groot-Brittannië"},
+    {l:"Anatolië", r:"Werd de republiek Turkije"},
+    {l:"Smyrna", r:"Werd de Turkse stad Izmir"}
+  ];
+  KOP.p14og = [
+    {l:"Duitsland werd gezien als hoofdschuldige", r:"Herstelbetalingen aan België en Frankrijk"},
+    {l:"De wens om nieuwe oorlogen te voorkomen", r:"Oprichting van de Volkenbond"},
+    {l:"Nationalisme en zelfbeschikkingsrecht", r:"Multi-etnische staten vielen uiteen"},
+    {l:"Volken in het Habsburgse rijk voelden zich niet verbonden", r:"Oostenrijk-Hongarije viel uiteen in nieuwe staten"},
+    {l:"Het vredesverdrag van 1920 gaf Smyrna aan Griekenland", r:"Verzet van Turkse nationalisten onder Kemal"},
+    {l:"De sultan werd afgezet", r:"De republiek Turkije werd uitgeroepen (1923)"},
+    {l:"De volkenruil", r:"1,2 miljoen Grieken en 500.000 Turken moesten migreren"},
+    {l:"Het zelfbeschikkingsrecht werd niet overal toegepast", r:"Nieuwe etnische spanningen na 1919"}
+  ];
+  KOP.p21og = [
+    {l:"De lopende band", r:"Sneller en goedkoper produceren"},
+    {l:"Lonen omhoog en prijzen omlaag", r:"Meer vraag naar nieuwe producten"},
+    {l:"De meeste huizen kregen stopcontacten", r:"Amerikanen kochten elektrische apparaten"},
+    {l:"De autoverkoop groeide", r:"Wegen, garages en benzinestations werden gebouwd"},
+    {l:"De beurskrach van 24 oktober 1929", r:"Een economische crisis: de Grote Depressie"},
+    {l:"Overproductie en een verzadigde markt", r:"De indirecte oorzaak van de crisis"},
+    {l:"Kopen op krediet", r:"Mensen konden de rente niet betalen; de crisis werd erger"},
+    {l:"Handelscontacten in de wereldeconomie", r:"De crisis verspreidde zich over de wereld"},
+    {l:"Het herstel onder Hoover bleef uit", r:"Hoover verloor de verkiezingen van 1932"},
+    {l:"Toezicht op de banken", r:"Mensen kregen weer vertrouwen in de banken"},
+    {l:"Boeren beperkten hun productie", r:"Ze kregen subsidie van de overheid"},
+    {l:"Openbare werken van de New Deal", r:"Miljoenen mensen kregen werk"}
+  ];
+
+  /* ================= TIJDLIJN ================= */
+  var TL = {};
+  TL.p14tl = [
+    {jaar:"1916", t:"Groot-Brittannië en Frankrijk verdelen het Ottomaanse rijk in het geheim"},
+    {jaar:"1918", t:"Wapenstilstand: einde van de Eerste Wereldoorlog"},
+    {jaar:"1919", t:"Vrede van Versailles met Duitsland"},
+    {jaar:"1920", t:"Het Amerikaanse Congres besluit dat de VS geen lid worden van de Volkenbond"},
+    {jaar:"1922", t:"Kemal trekt met zijn leger Smyrna binnen"},
+    {jaar:"1923", t:"De republiek Turkije wordt uitgeroepen"}
+  ];
+  TL.p21tl = [
+    {jaar:"1904", t:"Henry Ford rijdt 147 km per uur op een bevroren meer"},
+    {jaar:"1908", t:"De eerste T-Ford, voor 850 dollar"},
+    {jaar:"1913", t:"Ford voert de lopende band in"},
+    {jaar:"1924", t:"De T-Ford kost nog maar 290 dollar"},
+    {jaar:"1928", t:"Hoover wordt gekozen tot president"},
+    {jaar:"1929", t:"Zwarte donderdag: beurskrach op Wall Street"},
+    {jaar:"1932", t:"Roosevelt wint de verkiezingen; twaalf miljoen werklozen"},
+    {jaar:"1933", t:"Begin van de New Deal"},
+    {jaar:"1938", t:"Nog steeds negen miljoen werklozen in de VS"}
+  ];
+
+  /* ================= OPEN VRAGEN ================= */
+  function k(label, woorden){ return {label: label, woorden: woorden}; }
+  var OPEN = {};
+  OPEN.p14open = [
+    {vraag:"Leg uit waarom de Vrede van Versailles een zware straf was voor Duitsland. Noem minstens drie maatregelen.",
+     model:"Duitsland werd als (hoofd)schuldige aan de oorlog gezien. Het moest tientallen jaren herstelbetalingen doen aan België en Frankrijk, Elzas-Lotharingen teruggeven aan Frankrijk, delen van Pruisen aan Polen afstaan en al zijn koloniën opgeven. Het leger mocht niet groter zijn dan 100.000 man met alleen lichte wapens.",
+     kern:[k("schuldig", ["schuld"]), k("herstelbetalingen", ["herstelbetaling", "betalen", "schade"]), k("Elzas-Lotharingen", ["elzas", "lotharingen"]), k("koloniën", ["kolonie", "kolonien"]), k("leger 100.000 man", ["100000", "100 000", "100.000", "leger", "wapens"])]},
+    {vraag:"Wat is het zelfbeschikkingsrecht, en welk gevolg had het voor de kaart van Europa?",
+     model:"Zelfbeschikkingsrecht is het recht van elk volk om zelf te bepalen bij welke staat zijn gebied hoort en hoe die staat bestuurd wordt. Daardoor (en door het nationalisme) vielen multi-etnische staten uiteen en ontstonden nieuwe staten, zoals Polen, Tsjecho-Slowakije en Joegoslavië.",
+     kern:[k("volk bepaalt zelf", ["volk", "zelf"]), k("bij welke staat / hoe bestuurd", ["staat", "bestuur"]), k("multi-etnische staten vallen uiteen", ["uiteen", "multi"]), k("nieuwe staten", ["nieuwe staten", "nieuwe staat", "polen", "tsjecho", "joegoslavie", "finland"])]},
+    {vraag:"Leg uit waarom het Habsburgse rijk (Oostenrijk-Hongarije) na de oorlog uiteenviel.",
+     model:"Het Habsburgse rijk was een multi-etnische staat. Alleen de Hongaarse en Duitstalige soldaten vochten met overtuiging; volken met een andere etniciteit voelden zich niet verbonden met het rijk. Door het nationalisme maakten zij zich los en vormden ze eigen staten, zoals Tsjecho-Slowakije en Joegoslavië.",
+     kern:[k("multi-etnisch / veel volken", ["multi", "etnisch", "volken"]), k("niet verbonden met het rijk", ["verbonden", "overtuiging"]), k("nationalisme", ["nationalis"]), k("eigen staten", ["eigen sta", "los", "tsjecho", "joegoslavie", "hongarije"])]},
+    {vraag:"Hoe ontstond de republiek Turkije? Beschrijf de belangrijkste stappen.",
+     model:"Het Ottomaanse rijk viel uiteen. In een vredesverdrag uit 1920 zou de sultan maar een deel van Anatolië houden en kreeg Griekenland het gebied rond Smyrna. Turkse nationalisten onder Mustafa Kemal weigerden dat, vormden in Ankara een parlement en een leger en verdreven de Grieken. Na het afzetten van de sultan riepen ze in 1923 de republiek Turkije uit, met Kemal (Atatürk) als president.",
+     kern:[k("Ottomaanse rijk viel uiteen", ["ottomaans"]), k("Smyrna naar Griekenland", ["smyrna", "griek"]), k("nationalisten / Kemal", ["kemal", "ataturk", "nationalis"]), k("sultan afgezet", ["sultan"]), k("1923", ["1923"])]},
+    {vraag:"Leg uit waardoor de nieuwe kaart van Europa toch nieuwe spanningen veroorzaakte. Geef een voorbeeld.",
+     model:"Het zelfbeschikkingsrecht werd niet overal toegepast. In de nieuwe staten woonden weer etnische minderheden: zo werden drie miljoen Duitstaligen tegen hun wil inwoner van Tsjecho-Slowakije. Ook verboden de geallieerden de aansluiting van Oostenrijk bij Duitsland en kwamen er geen onafhankelijke Arabische staten.",
+     kern:[k("zelfbeschikkingsrecht niet overal toegepast", ["niet overal", "zelfbeschikking"]), k("etnische minderheden", ["minderhe"]), k("voorbeeld (Tsjecho-Slowakije / Oostenrijk / Arabisch)", ["tsjecho", "duitstalig", "oostenrijk", "arabisch"])]},
+    {vraag:"Waarom was de Volkenbond vanaf het begin niet sterk? Gebruik de leden in je antwoord.",
+     model:"Belangrijke landen waren geen lid: Duitsland mocht geen lid worden, de Sovjet-Unie werd geen lid en ook de VS werden geen lid (besluit van het Congres in 1920), hoewel president Wilson de grootste voorstander was.",
+     kern:[k("Duitsland geen lid", ["duitsland"]), k("Sovjet-Unie geen lid", ["sovjet", "rusland"]), k("VS geen lid", ["vs", "amerika", "verenigde staten", "congres"])]}
+  ];
+  OPEN.p21open = [
+    {vraag:"Leg uit hoe de lopende band bijdroeg aan het ontstaan van een consumptiemaatschappij.",
+     model:"Met de lopende band werd sneller en goedkoper geproduceerd. Daardoor konden de lonen omhoog en de prijzen omlaag. Mensen konden dus meer kopen, zoals auto’s en elektrische apparaten. Zo ontstond een samenleving waarin veel consumptiegoederen worden gekocht: een consumptiemaatschappij.",
+     kern:[k("sneller / goedkoper produceren", ["sneller", "goedkoper", "efficient"]), k("lonen omhoog", ["loon", "lonen"]), k("prijzen omlaag", ["prijs", "prijzen", "goedkoop"]), k("meer kopen / consumptiegoederen", ["kopen", "koop", "consumptie"])]},
+    {vraag:"Noem de directe en de indirecte oorzaak van de economische wereldcrisis.",
+     model:"De directe oorzaak was de beurskrach in New York (24 oktober 1929). De indirecte oorzaak was overproductie in de VS: er waren landbouwoverschotten en overschotten in de auto-industrie, want de markt was verzadigd.",
+     kern:[k("direct: beurskrach", ["beurskrach", "beurs", "krach", "wall street"]), k("indirect: overproductie", ["overproductie", "overschot", "verzadigd"])]},
+    {vraag:"Waarom werd de crisis erger doordat veel Amerikanen op krediet hadden gekocht?",
+     model:"Veel Amerikanen hadden geld geleend om aandelen, auto’s en andere spullen te kopen. Toen het crisis werd, kregen ze lagere lonen of werden ze werkloos. Daardoor konden ze de rente niet meer betalen, en kwamen ook banken in de problemen.",
+     kern:[k("geld geleend", ["geleend", "lenen", "lening", "krediet"]), k("lagere lonen / werkloos", ["werkloos", "loon", "lonen"]), k("rente niet betalen", ["rente", "terugbetalen", "niet betalen"])]},
+    {vraag:"Leg uit waarom de crisis in de VS uitgroeide tot een wereldcrisis.",
+     model:"Door de handelscontacten in de wereldeconomie verspreidde de crisis zich over Europa en de koloniën. Overal gingen banken en bedrijven failliet en steeg de werkloosheid. De wereldhandel daalde tot een derde van wat hij in 1928 was.",
+     kern:[k("handelscontacten / wereldeconomie", ["handel", "wereldeconomie"]), k("Europa en koloniën", ["europa", "kolonie", "kolonien", "wereld"]), k("faillissementen / werkloosheid", ["failliet", "werkloos"])]},
+    {vraag:"Vergelijk de aanpak van de crisis door Hoover en door Roosevelt.",
+     model:"Hoover vond dat de crisis vanzelf voorbij zou gaan en dat de overheid niet moest ingrijpen. Roosevelt koos met de New Deal voor een nieuwe aanpak: de overheid bemoeide zich intensief met de economie en gaf meer geld uit dan ze binnenkreeg, bijvoorbeeld voor openbare werken, subsidie aan boeren en toezicht op de banken.",
+     kern:[k("Hoover: niet ingrijpen", ["niet ingrijpen", "vanzelf", "niets doen", "niet bemoeien"]), k("Roosevelt: New Deal", ["new deal"]), k("overheid bemoeit zich / geeft geld uit", ["overheid", "bemoei", "geld uit", "ingrijpen"]), k("voorbeeld maatregel", ["openbare werken", "wegen", "subsidie", "toezicht", "banken", "stuwdam"])]},
+    {vraag:"Leg uit waarom zwarte donderdag (24 oktober 1929) een keerpunt was.",
+     model:"Een keerpunt is een belangrijke, snelle verandering. Op zwarte donderdag stortten de koersen op Wall Street in. Daarmee kwam er plotseling een einde aan de welvaart van de jaren 1920 en begon een lange economische crisis: de Grote Depressie.",
+     kern:[k("belangrijke, snelle verandering", ["snel", "verandering", "plotseling", "ineens"]), k("welvaart voorbij", ["welvaart", "groei", "roaring"]), k("begin crisis / Grote Depressie", ["crisis", "depressie"])]}
+  ];
+
+  /* ================= INIT ================= */
+  document.querySelectorAll('.w-fc').forEach(renderFC);
+  document.querySelectorAll('.w-mc').forEach(renderMC);
+  document.querySelectorAll('.w-kop').forEach(renderKOP);
+  document.querySelectorAll('.w-tl').forEach(renderTL);
+  document.querySelectorAll('.w-typ').forEach(renderTYP);
+  document.querySelectorAll('.w-open').forEach(renderOPEN);
+
+  Object.keys(FC).forEach(function(id){ W[id] = maakFC(id, FC[id]); });
+  W.sofc = maakFC('sofc', FC.p14fc.concat(FC.p21fc));
+  Object.keys(MC).forEach(function(id){ W[id] = maakMC(id, MC[id]); });
+  W.somc = maakMC('somc', MC.p14mc.concat(MC.p21mc, MC.p14wie, MC.p21wie), 20);
+  Object.keys(KOP).forEach(function(id){ W[id] = maakKOP(id, KOP[id], 5); });
+  W.p14tl = maakTL('p14tl', TL.p14tl, 5);
+  W.p21tl = maakTL('p21tl', TL.p21tl, 5);
+  W.sotl = maakTL('sotl', TL.p14tl.concat(TL.p21tl), 6);
+  W.p14typ = maakTYP('p14typ', TL.p14tl);
+  W.p21typ = maakTYP('p21typ', TL.p21tl);
+  W.sotyp = maakTYP('sotyp', TL.p14tl.concat(TL.p21tl));
+  Object.keys(OPEN).forEach(function(id){ W[id] = maakOPEN(id, OPEN[id]); });
+  W.soopen = maakOPEN('soopen', OPEN.p14open.concat(OPEN.p21open));
+  Object.keys(W).forEach(function(id){ W[id].start(); });
 </script>
 </body>
 </html>
