@@ -147,6 +147,10 @@
     .kern-lijst li { padding:.25rem .65rem; border-radius:999px; font-size:.85rem; font-weight:700; }
     .kern-lijst li.ja { background:#dcfce7; color:#166534; }
     .kern-lijst li.nee { background:#f1f5f9; color:#64748b; }
+    .bl-tabel { width:100%; border-collapse:collapse; font-size:.95rem; }
+    .bl-tabel td { overflow-wrap:anywhere; hyphens:auto; padding:.5rem .6rem; border-bottom:1px solid #e2e8f0; vertical-align:top; line-height:1.45; }
+    .bl-tabel td:first-child { font-weight:800; color:var(--bruin-d); width:38%; }
+    .bl-tip { font-size:.85rem; color:#475569; margin-top:.6rem; }
     footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: .85rem; }
     @media (max-width: 520px) {
       .tab-content { padding: 1rem .75rem; }
@@ -315,7 +319,11 @@
     </div>
   </div>
 
-  <div id="sub-p14-flashcards" class="sub-tab-content"><div class="w-fc" data-id="p14fc" data-titel="Begrippen §1.4"></div></div>
+  <div id="sub-p14-flashcards" class="sub-tab-content">
+    <div class="w-bl" data-id="p14" data-titel="📋 Begrippenlijst §1.4 (uit het boek)"></div>
+    <div class="w-mc" data-id="p14bl" data-titel="Begrippenlijst oefenen" data-intro="Welk begrip hoort bij de omschrijving, of wat betekent het begrip? Dit zijn de omschrijvingen uit het boek."></div>
+    <div class="w-fc" data-id="p14fc" data-titel="Flashcards: alle begrippen §1.4 (begrippenlijst + extra)"></div>
+  </div>
 
   <div id="sub-p14-oefenen" class="sub-tab-content">
     <div class="w-mc" data-id="p14mc" data-titel="Meerkeuze §1.4" data-intro="Kies het juiste antwoord."></div>
@@ -444,7 +452,11 @@
     </div>
   </div>
 
-  <div id="sub-p21-flashcards" class="sub-tab-content"><div class="w-fc" data-id="p21fc" data-titel="Begrippen §2.1"></div></div>
+  <div id="sub-p21-flashcards" class="sub-tab-content">
+    <div class="w-bl" data-id="p21" data-titel="📋 Begrippenlijst §2.1 (uit het boek)"></div>
+    <div class="w-mc" data-id="p21bl" data-titel="Begrippenlijst oefenen" data-intro="Welk begrip hoort bij de omschrijving, of wat betekent het begrip? Dit zijn de omschrijvingen uit het boek."></div>
+    <div class="w-fc" data-id="p21fc" data-titel="Flashcards: alle begrippen §2.1 (begrippenlijst + extra)"></div>
+  </div>
 
   <div id="sub-p21-oefenen" class="sub-tab-content">
     <div class="w-mc" data-id="p21mc" data-titel="Meerkeuze §2.1" data-intro="Kies het juiste antwoord."></div>
@@ -477,7 +489,10 @@
     <div class="w-tl" data-id="sotl" data-titel="Tijdlijn 1904–1938" data-intro="Gebeurtenissen uit beide paragrafen door elkaar. Tik ze aan van vroeg naar laat."></div>
     <div class="w-typ" data-id="sotyp" data-titel="Welk jaar?" data-intro="Typ het jaartal en druk op Enter."></div>
   </div>
-  <div id="sub-so-begrippen" class="sub-tab-content"><div class="w-fc" data-id="sofc" data-titel="Alle begrippen §1.4 + §2.1"></div></div>
+  <div id="sub-so-begrippen" class="sub-tab-content">
+    <div class="w-mc" data-id="sobl" data-titel="Begrippenlijst §1.4 + §2.1" data-intro="Alle 14 begrippen uit de begrippenlijst van het boek, in beide richtingen."></div>
+    <div class="w-fc" data-id="sofc" data-titel="Flashcards: alle begrippen §1.4 + §2.1"></div>
+  </div>
 </div>
 
 <footer>Gemaakt voor Sam &middot; 3 HAVO</footer>
@@ -877,8 +892,56 @@
     {voor:"Kenmerkend aspect van §2.1", achter:"De economische wereldcrisis"}
   ];
 
+  /* ================= BEGRIPPENLIJST (letterlijk uit het boek) ================= */
+  var BL = {};
+  BL.p14 = [
+    {b:"Etnische zuivering", d:"Acties om etnische groepen in een gebied in aantal te verminderen"},
+    {b:"Mandaatgebied", d:"Gebied dat in opdracht van de Volkenbond door een geallieerde staat werd bestuurd"},
+    {b:"Volkenbond", d:"In 1919 opgerichte volkerenorganisatie"},
+    {b:"Vrede van Versailles", d:"Vredesverdrag tussen geallieerden en Duitsland (1919)"},
+    {b:"Zelfbeschikkingsrecht", d:"Recht van een volk om zelf te bepalen bij welke staat zijn gebied hoort en hoe deze staat bestuurd wordt"}
+  ];
+  BL.p21 = [
+    {b:"Beurs", d:"Gebouw waar in aandelen wordt gehandeld"},
+    {b:"Beurskrach", d:"Sterke en snelle daling van de aandelenkoersen op de beurs"},
+    {b:"Consumptiemaatschappij", d:"Samenleving waarin veel consumptiegoederen worden gekocht"},
+    {b:"Economische crisis (depressie)", d:"Lange tijd van economische achteruitgang en werkloosheid"},
+    {b:"Interbellum", d:"Periode tussen de twee wereldoorlogen"},
+    {b:"Keerpunt", d:"Belangrijke snelle verandering"},
+    {b:"Krediet", d:"Lening"},
+    {b:"Lopende band", d:"Productiesysteem waarbij werknemers werken aan voorbijkomende producten"},
+    {b:"Subsidie", d:"Financiële steun van de overheid"}
+  ];
+  /* Flashcards: begrippen uit de lijst krijgen de boekomschrijving (met ⭐), ontbrekende worden vooraan toegevoegd */
+  function pasBLtoe(fc, bl){
+    bl.slice().reverse().forEach(function(x){
+      var k = fc.filter(function(c){ return c.voor.replace('⭐ ', '') === x.b; })[0];
+      if (k){ fc.splice(fc.indexOf(k), 1); }
+      fc.unshift({voor: '⭐ ' + x.b, achter: x.d});
+    });
+  }
+  pasBLtoe(FC.p14fc, BL.p14);
+  pasBLtoe(FC.p21fc, BL.p21);
+  function blVragen(bl){
+    var out = [];
+    bl.forEach(function(x){
+      var andere = fisherYates(bl.filter(function(y){ return y !== x; })).slice(0, 3);
+      out.push(q("Welk begrip hoort bij: ‘" + x.d + "’?", x.b, andere.map(function(y){ return y.b; })));
+      out.push(q("Wat betekent ‘" + x.b + "’?", x.d, andere.map(function(y){ return y.d; })));
+    });
+    return out;
+  }
+  function renderBL(el){
+    var bl = BL[el.dataset.id];
+    el.innerHTML = '<div class="uitleg-card"><h2>' + esc(el.dataset.titel) + '</h2><table class="bl-tabel">' +
+      bl.map(function(x){ return '<tr><td>' + esc(x.b) + '</td><td>' + esc(x.d) + '</td></tr>'; }).join('') +
+      '</table><p class="bl-tip">Leer deze omschrijvingen precies zo; ze komen uit de begrippenlijst van het boek. In de flashcards staan ze met een ⭐.</p></div>';
+  }
+
   /* ================= MEERKEUZE ================= */
   var MC = {};
+  MC.p14bl = blVragen(BL.p14);
+  MC.p21bl = blVragen(BL.p21);
   MC.p14mc = [
     q("In welke stad werd in 1919 de vredesconferentie gehouden?", "Parijs", ["Berlijn", "Londen", "Wenen"]),
     q("In welke maand en welk jaar werd de Vrede van Versailles gesloten?", "Juni 1919", ["November 1918", "Juni 1920", "Januari 1923"]),
@@ -1064,6 +1127,7 @@
   ];
 
   /* ================= INIT ================= */
+  document.querySelectorAll('.w-bl').forEach(renderBL);
   document.querySelectorAll('.w-fc').forEach(renderFC);
   document.querySelectorAll('.w-mc').forEach(renderMC);
   document.querySelectorAll('.w-kop').forEach(renderKOP);
@@ -1074,7 +1138,8 @@
   Object.keys(FC).forEach(function(id){ W[id] = maakFC(id, FC[id]); });
   W.sofc = maakFC('sofc', FC.p14fc.concat(FC.p21fc));
   Object.keys(MC).forEach(function(id){ W[id] = maakMC(id, MC[id]); });
-  W.somc = maakMC('somc', MC.p14mc.concat(MC.p21mc, MC.p14wie, MC.p21wie), 20);
+  W.somc = maakMC('somc', MC.p14mc.concat(MC.p21mc, MC.p14wie, MC.p21wie, MC.p14bl, MC.p21bl), 20);
+  W.sobl = maakMC('sobl', blVragen(BL.p14.concat(BL.p21)));
   Object.keys(KOP).forEach(function(id){ W[id] = maakKOP(id, KOP[id], 5); });
   W.p14tl = maakTL('p14tl', TL.p14tl, 5);
   W.p21tl = maakTL('p21tl', TL.p21tl, 5);
