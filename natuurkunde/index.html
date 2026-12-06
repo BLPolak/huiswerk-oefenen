@@ -105,6 +105,28 @@
     .osc-item { background: #faf5ff; border-radius: 8px; padding: .5rem; text-align: center; }
     .osc-item-label { font-size: .95rem; font-weight: 900; color: #5b21b6; margin-top: .3rem; }
     .audiogram-wrap { background: #faf5ff; border-radius: 8px; padding: .8rem .6rem .4rem; margin: .6rem 0 1rem; }
+    .hfst-nav { display:flex; gap:.5rem; padding:.8rem 1.5rem 0; background:#fff; }
+    .tab-groep { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .hfst-btn { flex:1; max-width:240px; padding:.6rem 1rem; border:2px solid #7c3aed; border-radius:10px; background:#fff; color:#7c3aed; font-family:Nunito, sans-serif; font-size:1rem; font-weight:800; cursor:pointer; }
+    .hfst-btn.active { background:#7c3aed; color:#fff; }
+    .video-lijst { display:flex; flex-direction:column; gap:.6rem; margin-top:.6rem; }
+    .video-kaart { display:flex; gap:.8rem; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:.5rem; transition:border-color .15s, background .15s; }
+    .video-kaart:hover { border-color:#7c3aed; background:#ede9fe; }
+    .video-kaart img { width:120px; height:68px; object-fit:cover; border-radius:6px; flex-shrink:0; background:#e2e8f0; }
+    .video-kaart strong { display:block; font-size:.95rem; line-height:1.3; }
+    .video-kaart small { color:#6b7280; font-weight:600; display:block; margin-top:.15rem; line-height:1.35; }
+    .mini-uitleg { font-size:.88rem; color:#6b7280; margin-bottom:.6rem; line-height:1.45; }
+    .invoer-rij { display:flex; align-items:center; gap:.6rem; }
+    .invoer-rij .open-input { flex:1; }
+    .eenheid-label { font-weight:800; color:#5b21b6; min-width:2.5rem; }
+    .uitwerking { background:#f5f3ff; border-left:4px solid #7c3aed; border-radius:8px; padding:.8rem 1rem; margin:.5rem 0; line-height:1.7; font-size:.95rem; }
+    .formule-tabel td:last-child { text-align:left; }
+    .toets-voortgang { height:6px; background:#ede9fe; border-radius:3px; margin:.4rem 0 .6rem; overflow:hidden; }
+    .toets-voortgang div { height:100%; background:#7c3aed; transition:width .3s; }
+    .toets-eind { text-align:center; padding:1rem 0; line-height:1.6; }
+    .toets-cijfer { font-size:3.5rem; font-weight:900; }
+    .uitleg-card p { line-height:1.55; }
+    @media (max-width:500px){ .video-kaart img { width:96px; height:54px; } .tab-content { padding:1rem; } }
     footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: .85rem; }
   </style>
 </head>
@@ -112,19 +134,35 @@
 
 <header>
   <h1>&#9889; Natuurkunde</h1>
-  <p>3 HAVO</p>
+  <p>3 HAVO &middot; Proefwerk H2 Kracht en beweging: maandag 7 december</p>
   <a href="../">&larr; Terug naar overzicht</a>
 </header>
 
+<div class="hfst-nav">
+  <button class="hfst-btn" onclick="showHfst('h1',this)">H1 Geluid</button>
+  <button class="hfst-btn active" onclick="showHfst('h2',this)">H2 Kracht en beweging</button>
+</div>
+
 <nav class="tab-nav">
-  <button class="tab-btn active" onclick="showTab('p1',this)">&sect;1.1 Geluidstrillingen</button>
-  <button class="tab-btn" onclick="showTab('p2',this)">&sect;1.2 Eigenschappen</button>
-  <button class="tab-btn" onclick="showTab('p3',this)">&sect;1.3 Resonantie</button>
-  <button class="tab-btn" onclick="showTab('p4',this)">&sect;1.4 Geluidssterkte</button>
-  <button class="tab-btn" onclick="showTab('p5',this)">&sect;1.5 Het gehoor</button>
+  <div class="tab-groep" id="groep-h1" style="display:none">
+    <button class="tab-btn" onclick="showTab('p1',this)">&sect;1.1 Geluidstrillingen</button>
+    <button class="tab-btn" onclick="showTab('p2',this)">&sect;1.2 Eigenschappen</button>
+    <button class="tab-btn" onclick="showTab('p3',this)">&sect;1.3 Resonantie</button>
+    <button class="tab-btn" onclick="showTab('p4',this)">&sect;1.4 Geluidssterkte</button>
+    <button class="tab-btn" onclick="showTab('p5',this)">&sect;1.5 Het gehoor</button>
+  </div>
+  <div class="tab-groep" id="groep-h2">
+    <button class="tab-btn active" onclick="showTab('p6',this)">&sect;2.1 Soorten krachten</button>
+    <button class="tab-btn" onclick="showTab('p7',this)">&sect;2.2 Krachten meten</button>
+    <button class="tab-btn" onclick="showTab('p8',this)">&sect;2.3 Resulterende kracht</button>
+    <button class="tab-btn" onclick="showTab('p9',this)">&sect;2.4 Kracht en versnelling</button>
+    <button class="tab-btn" onclick="showTab('p10',this)">&sect;2.5 Veiligheid</button>
+    <button class="tab-btn" onclick="showTab('p11',this)">&#128221; Formules</button>
+    <button class="tab-btn" onclick="showTab('p12',this)">&#127919; Oefentoets</button>
+  </div>
 </nav>
 
-<div id="tab-p1" class="tab-content active">
+<div id="tab-p1" class="tab-content">
   <nav class="sub-tab-nav">
     <button class="sub-tab-btn active" onclick="showSubTab('p1','uitleg',this)">&#128214; Uitleg</button>
     <button class="sub-tab-btn" onclick="showSubTab('p1','flashcards',this)">&#127183; Flashcards</button>
@@ -739,11 +777,356 @@
   </div>
 </div>
 
+<!-- ===================== H2 KRACHT EN BEWEGING ===================== -->
+
+<!-- §2.1 SOORTEN KRACHTEN -->
+<div id="tab-p6" class="tab-content active">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p6','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p6','flashcards',this)">&#127183; Flashcards</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p6','oefenen',this)">&#9999;&#65039; Oefenen</button>
+  </nav>
+  <div id="sub-p6-uitleg" class="sub-tab-content active">
+    <div class="uitleg-card">
+      <h2>Gevolgen van een kracht</h2>
+      <p>Een kracht kun je niet zien, wel wat hij doet. Een kracht kan:</p>
+      <div class="stappen">
+        <div class="stap">1. de <u>vorm</u> van een voorwerp veranderen (racket deukt de bal in)</div>
+        <div class="stap">2. de <u>snelheid</u> van een voorwerp veranderen (bal gaat sneller of langzamer)</div>
+        <div class="stap">3. de <u>richting</u> van een voorwerp veranderen (bal gaat terug)</div>
+      </div>
+      <div class="regel-blok blauw"><p>Kracht is een grootheid. Symbool: <b>F</b>. Eenheid: <b>newton (N)</b>.</p></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Soorten krachten (tabel 2.2)</h2>
+      <table class="snelheden-tabel">
+        <tr><th>Kracht</th><th>Symbool</th><th>Voorbeeld</th></tr>
+        <tr><td>spierkracht</td><td>F<sub>spier</sub></td><td>je tilt een tas op</td></tr>
+        <tr><td>veerkracht</td><td>F<sub>v</sub></td><td>elastiekje schiet een steen weg</td></tr>
+        <tr><td>zwaartekracht</td><td>F<sub>z</sub></td><td>aarde trekt een appel naar beneden</td></tr>
+        <tr><td>magnetische kracht</td><td>F<sub>m</sub></td><td>magneet op de koelkastdeur</td></tr>
+        <tr><td>wrijvingskracht</td><td>F<sub>w</sub></td><td>vloer remt een kast die je verschuift</td></tr>
+      </table>
+    </div>
+    <div class="uitleg-card">
+      <h2>Zwaartekracht</h2>
+      <p>Alle voorwerpen trekken elkaar aan. Dat merk je pas als de massa heel groot is, zoals bij de aarde. De kracht waarmee de aarde aan een voorwerp trekt, heet de <b>zwaartekracht F<sub>z</sub></b>.</p>
+      <div class="regel-blok groen"><p><b>F<sub>z</sub> = m &times; 9,8</b></p><p>Op aarde is de zwaartekracht op 1 kg gelijk aan 9,8 N.</p></div>
+      <div class="voorbeeld-blok"><b>Voorbeeld:</b> m = 2 kg &rarr; F<sub>z</sub> = 2 &times; 9,8 = 19,6 N<br><b>Let op:</b> massa altijd eerst in <b>kg</b> zetten! 500 g = 0,5 kg &middot; 1 ton = 1000 kg</div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Een kracht tekenen</h2>
+      <p>Een kracht heeft een <b>aangrijpingspunt</b>, een <b>grootte</b> en een <b>richting</b>. Je tekent hem als een pijl:</p>
+      <div class="stappen">
+        <div class="stap">&bull; Het aangrijpingspunt is waar de kracht op het voorwerp werkt: daar <u>begint</u> de pijl.</div>
+        <div class="stap">&bull; De richting van de pijl = de richting van de kracht.</div>
+        <div class="stap">&bull; De lengte van de pijl = de grootte van de kracht.</div>
+      </div>
+      <h3>Krachtenschaal</h3>
+      <p>Bijvoorbeeld <b>1 cm &#8793; 10 N</b> (spreek uit: 1 cm komt overeen met 10 N).</p>
+      <div class="voorbeeld-blok">Pijl van 5 cm bij 1 cm &#8793; 10 N &rarr; 5 &times; 10 = <b>50 N</b><br>Kracht van 80 N bij 1 cm &#8793; 20 N &rarr; 80 : 20 = <b>4 cm</b></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Zwaartepunt</h2>
+      <p>De zwaartekracht grijpt aan in het <b>zwaartepunt</b> van een voorwerp. Daar begint de pijl van F<sub>z</sub>, en die wijst altijd recht naar beneden.</p>
+      <div class="regel-blok blauw"><p><b>Regelmatig voorwerp</b> (bal, blok): zwaartepunt precies in het midden.</p></div>
+      <div class="regel-blok oranje"><p><b>Onregelmatig voorwerp:</b> hang het voorwerp draaibaar op aan twee verschillende punten. Trek vanuit elk ophangpunt een lijn recht naar beneden. Het <b>snijpunt</b> van de twee lijnen is het zwaartepunt.</p></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>&#127916; Uitlegfilmpjes</h2>
+      <p>Tik op een filmpje om het op YouTube te openen.</p>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=Pja9NlMStr8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Pja9NlMStr8/mqdefault.jpg" alt="" loading="lazy"><span><strong>Soorten krachten</strong><small>Effecten van krachten en krachten tekenen &middot; 3 havo/vwo</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=dT5aPU5qObA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/dT5aPU5qObA/mqdefault.jpg" alt="" loading="lazy"><span><strong>Het zwaartepunt</strong><small>Waar grijpt de zwaartekracht aan?</small></span></a>
+      </div>
+    </div>
+  </div>
+  <div id="sub-p6-flashcards" class="sub-tab-content"><div class="oefening-kaart"><h3>Begrippen &sect;2.1</h3><div data-fc="fc21"></div></div></div>
+  <div id="sub-p6-oefenen" class="sub-tab-content">
+    <div class="oefening-kaart"><h3>&#129518; Rekenen</h3><p class="mini-uitleg">Zwaartekracht en krachtenschaal. Elke vraag heeft nieuwe getallen.</p><div data-calc="c21"></div></div>
+    <div class="oefening-kaart"><h3>&#129504; Begrip</h3><div data-mc="m21"></div></div>
+  </div>
+</div>
+
+<!-- §2.2 KRACHTEN METEN -->
+<div id="tab-p7" class="tab-content">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p7','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p7','flashcards',this)">&#127183; Flashcards</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p7','oefenen',this)">&#9999;&#65039; Oefenen</button>
+  </nav>
+  <div id="sub-p7-uitleg" class="sub-tab-content active">
+    <div class="uitleg-card">
+      <h2>Krachtmeter</h2>
+      <p>Met een <b>krachtmeter</b> (veerunster) meet je de grootte van een kracht. Er zit een veer in die uitrekt als je aan de haak trekt.</p>
+      <div class="regel-blok blauw"><p><b>Bereik:</b> de grootste kracht die je ermee kunt meten (bijv. 1,0 N of 10 N).</p></div>
+      <div class="regel-blok blauw"><p><b>Nauwkeurigheid:</b> de kleinste afstand tussen de maatstreepjes (bijv. 0,01 N of 0,1 N).</p></div>
+      <div class="regel-blok oranje"><p>Hoe <b>groter het bereik</b>, hoe <b>kleiner de nauwkeurigheid</b>. Kies daarom een krachtmeter met een <u>passend bereik</u> (net groot genoeg) en een zo groot mogelijke nauwkeurigheid.</p></div>
+      <div class="voorbeeld-blok">Een kracht van 0,87 N meet je beter met de meter van 1 N (op 0,01 N nauwkeurig) dan met die van 10 N (maar op 0,1 N nauwkeurig).</div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Veerkracht</h2>
+      <p>Hoe groter de kracht, hoe verder de veer uitrekt. De <b>uitrekking u</b> is het lengteverschil tussen de uitgerekte en de niet-uitgerekte veer.</p>
+      <div class="regel-blok groen"><p><b>F<sub>v</sub> = C &times; u</b></p><p>F<sub>v</sub> = veerkracht in N &middot; C = veerconstante in N/m &middot; u = uitrekking in <b>m</b></p></div>
+      <p>De <b>veerconstante C</b> is de kracht die nodig is om de veer 1 m uit te rekken. Hoe groter C, hoe <b>stugger</b> de veer. Een slappe veer heeft een kleine C.</p>
+      <div class="regel-blok oranje"><p><b>Let op de eenheden!</b> u in cm &rarr; delen door 100 om meters te krijgen (5 cm = 0,05 m).</p><p>C in N/cm &rarr; keer 100 voor N/m (3 N/cm = 300 N/m). Werk je met N/cm, dan moet u in cm.</p></div>
+      <div class="voorbeeld-blok"><b>Gegeven:</b> C = 150 N/m, u = 2 cm = 0,02 m<br><b>Gevraagd:</b> F<sub>v</sub> in N<br><b>Berekening:</b> F<sub>v</sub> = C &times; u = 150 &times; 0,02 = 3 N<br><b>Antwoord:</b> F<sub>v</sub> = 3 N</div>
+      <div class="voorbeeld-blok"><b>Hangend gewichtje:</b> hangt er een massa aan de veer en hangt die stil, dan is de veerkracht even groot als de zwaartekracht: F<sub>v</sub> = F<sub>z</sub> = m &times; 9,8.</div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Recht evenredig</h2>
+      <p>Zet je F<sub>v</sub> uit tegen u, dan krijg je een rechte lijn door de oorsprong. De kracht is <b>recht evenredig</b> met de uitrekking. Een recht evenredig verband herken je zo:</p>
+      <div class="stappen">
+        <div class="stap">&bull; Wordt de ene grootheid 2&times; zo groot, dan wordt de andere ook 2&times; zo groot.</div>
+        <div class="stap">&bull; De grafiek is een rechte lijn door de oorsprong (0,0).</div>
+      </div>
+      <p>Formule in de vorm y = a &times; x. De <b>a</b> heet de <b>evenredigheidsconstante</b>. Bij F<sub>v</sub> = C &times; u is dat C. (Bij F<sub>z</sub> = m &times; 9,8 is het 9,8.)</p>
+      <div class="voorbeeld-blok"><b>Voorbeeld 1 (C uit diagram):</b> bij F<sub>v</sub> = 75 N hoort u = 0,30 m.<br>75 = C &times; 0,30 &rarr; C = 75 : 0,30 = <b>250 N/m</b></div>
+      <div class="regel-blok rood-blok"><p>Gaat de lijn <u>niet</u> door de oorsprong? Dan is het verband niet recht evenredig. Vaak is er bij de meting een fout gemaakt, bijv. de beginlengte van de veer verkeerd gemeten.</p></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Trampoline &amp; bungeejump</h2>
+      <p>Sta je stil op een trampoline, dan is de veerkracht omhoog even groot als de zwaartekracht. Bij een sprong zakt het zeil veel verder in: de veren moeten je dan ook <b>afremmen</b>. Die extra veerkracht zorgt dat je in het laagste punt weer omhoog gaat.</p>
+      <p>Bij een bungeejump is het laagste punt daarom ook lager dan het punt waarop je uiteindelijk stil blijft hangen.</p>
+    </div>
+    <div class="uitleg-card">
+      <h2>&#127916; Uitlegfilmpjes</h2>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=cWyNK96iZkY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/cWyNK96iZkY/mqdefault.jpg" alt="" loading="lazy"><span><strong>De veerconstante</strong><small>Rekenen met F = C &times; u &middot; 3 havo/vwo</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=oHV6ws_OMII" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/oHV6ws_OMII/mqdefault.jpg" alt="" loading="lazy"><span><strong>N/cm omrekenen naar N/m</strong><small>Kort filmpje over de eenheid van C</small></span></a>
+      </div>
+    </div>
+  </div>
+  <div id="sub-p7-flashcards" class="sub-tab-content"><div class="oefening-kaart"><h3>Begrippen &sect;2.2</h3><div data-fc="fc22"></div></div></div>
+  <div id="sub-p7-oefenen" class="sub-tab-content">
+    <div class="oefening-kaart"><h3>&#129518; Rekenen</h3><p class="mini-uitleg">Veerkracht, veerconstante, uitrekking en recht evenredig.</p><div data-calc="c22"></div></div>
+    <div class="oefening-kaart"><h3>&#129504; Begrip</h3><div data-mc="m22"></div></div>
+  </div>
+</div>
+
+<!-- §2.3 RESULTERENDE KRACHT -->
+<div id="tab-p8" class="tab-content">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p8','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p8','flashcards',this)">&#127183; Flashcards</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p8','oefenen',this)">&#9999;&#65039; Oefenen</button>
+  </nav>
+  <div id="sub-p8-uitleg" class="sub-tab-content active">
+    <div class="uitleg-card">
+      <h2>Resulterende kracht</h2>
+      <p>Werken er meerdere krachten op een voorwerp, dan is de <b>resulterende kracht F<sub>res</sub></b> de som van die krachten.</p>
+      <div class="regel-blok groen"><p>Krachten in <b>dezelfde</b> richting: <b>optellen</b>.</p><p>Krachten in <b>tegengestelde</b> richting: <b>van elkaar aftrekken</b>.</p></div>
+      <div class="voorbeeld-blok"><b>Tweemansbob:</b> 2 &times; 250 N spierkracht naar voren, 70 N wrijvingskracht naar achteren.<br>F<sub>res</sub> = 250 + 250 &minus; 70 = <b>430 N naar voren</b></div>
+      <div class="regel-blok blauw"><p>Is er een resulterende kracht? Dan <b>verandert de snelheid</b>.</p><p>Is F<sub>res</sub> = 0? Dan blijft de snelheid <b>constant</b> (dat kan ook 0 m/s zijn: stilstaan).</p></div>
+      <div class="voorbeeld-blok"><b>Voorbeeld 2 (terugrekenen):</b> viermansbob, F<sub>w</sub> = 100 N, F<sub>res</sub> = 800 N. Spierkracht per persoon?<br>F<sub>res</sub> = 4 &times; F<sub>spier</sub> &minus; F<sub>w</sub> &rarr; 800 = 4 &times; F<sub>spier</sub> &minus; 100<br>4 &times; F<sub>spier</sub> = 900 &rarr; F<sub>spier</sub> = 900 : 4 = <b>225 N</b></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Krachten in evenwicht</h2>
+      <p>Op elk voorwerp werkt de zwaartekracht. Een boek op tafel valt toch niet, want de tafel duwt terug met de <b>normaalkracht F<sub>N</sub></b>: even groot als F<sub>z</sub>, maar omhoog gericht.</p>
+      <p>Hangt een voorwerp stil aan een touw, dan werkt de <b>spankracht F<sub>s</sub></b> van het touw omhoog, even groot als F<sub>z</sub>.</p>
+      <div class="regel-blok groen"><p>Krachten zijn in <b>evenwicht</b> als ze elkaar opheffen: F<sub>res</sub> = 0 N.</p><p>Een voorwerp dat stilstaat, blijft stilstaan. Een voorwerp dat beweegt, houdt dezelfde snelheid.</p></div>
+      <div class="regel-blok oranje"><p>Ook als een kraan iets met <b>constante snelheid</b> omhoog takelt, is F<sub>res</sub> = 0 en dus F<sub>s</sub> = F<sub>z</sub>.</p></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Zwaartekracht en gewicht</h2>
+      <p>Een boek van 0,5 kg op tafel: F<sub>z</sub> = 0,5 &times; 9,8 = 4,9 N. Het boek drukt dan met 4,9 N op de tafel.</p>
+      <div class="regel-blok blauw"><p><b>Gewicht</b> = de kracht die een voorwerp op de <u>ondergrond</u> (of het ophangpunt) uitoefent. Gewicht is een kracht &rarr; eenheid <b>newton</b>, niet kg!</p></div>
+      <div class="regel-blok oranje"><p><b>Gewichtloos:</b> een voorwerp dat valt, heeft geen ondergrond waar het op drukt. Het gewicht is dan 0 N. De <b>massa</b> blijft gewoon hetzelfde (0,5 kg)!</p></div>
+      <table class="snelheden-tabel">
+        <tr><th>Kracht</th><th>Werkt op</th><th>Aangrijpingspunt</th></tr>
+        <tr><td>zwaartekracht F<sub>z</sub></td><td>het boek</td><td>zwaartepunt boek</td></tr>
+        <tr><td>normaalkracht F<sub>N</sub></td><td>het boek</td><td>contactvlak</td></tr>
+        <tr><td>gewicht</td><td>de tafel</td><td>contactvlak</td></tr>
+      </table>
+    </div>
+    <div class="uitleg-card">
+      <h2>Labiel en stabiel evenwicht</h2>
+      <div class="regel-blok rood-blok"><p><b>Labiel evenwicht:</b> bij een kleine verplaatsing gaat het zwaartepunt <b>omlaag</b>. Het voorwerp valt om/rolt weg (bal bovenop een heuvel, koorddanser).</p></div>
+      <div class="regel-blok groen"><p><b>Stabiel evenwicht:</b> bij een kleine verplaatsing gaat het zwaartepunt <b>omhoog</b>. Het voorwerp gaat terug naar de beginpositie (bal in een kuil).</p></div>
+      <p>Een evenwicht wordt stabieler als het zwaartepunt <b>lager</b> ligt of het steunvlak <b>breder</b> is. Een brede kast duw je moeilijker om dan een smalle: het zwaartepunt moet dan verder omhoog. Een koorddanser met een lange gebogen stok brengt zijn zwaartepunt omlaag.</p>
+    </div>
+    <div class="uitleg-card">
+      <h2>&#127916; Uitlegfilmpjes</h2>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=5Rmj92c1wHE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/5Rmj92c1wHE/mqdefault.jpg" alt="" loading="lazy"><span><strong>Resulterende kracht (&eacute;&eacute;n richting)</strong><small>Krachten optellen en aftrekken op &eacute;&eacute;n lijn</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=9sl4NCz9_eU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9sl4NCz9_eU/mqdefault.jpg" alt="" loading="lazy"><span><strong>Krachten 3: Resulterende kracht</strong><small>Wat is F<sub>res</sub> en hoe bereken je hem?</small></span></a>
+      </div>
+    </div>
+  </div>
+  <div id="sub-p8-flashcards" class="sub-tab-content"><div class="oefening-kaart"><h3>Begrippen &sect;2.3</h3><div data-fc="fc23"></div></div></div>
+  <div id="sub-p8-oefenen" class="sub-tab-content">
+    <div class="oefening-kaart"><h3>&#129518; Rekenen</h3><p class="mini-uitleg">Resulterende kracht, normaalkracht, spankracht en gewicht.</p><div data-calc="c23"></div></div>
+    <div class="oefening-kaart"><h3>&#129504; Begrip</h3><div data-mc="m23"></div></div>
+  </div>
+</div>
+
+<!-- §2.4 KRACHT EN VERSNELLING -->
+<div id="tab-p9" class="tab-content">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p9','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p9','flashcards',this)">&#127183; Flashcards</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p9','oefenen',this)">&#9999;&#65039; Oefenen</button>
+  </nav>
+  <div id="sub-p9-uitleg" class="sub-tab-content active">
+    <div class="uitleg-card">
+      <h2>Versnelling</h2>
+      <p>Neemt de snelheid toe, dan is er een <b>versnelling a</b>. Neemt de snelheid elke seconde met evenveel toe, dan heet dat een <b>eenparige versnelling</b>.</p>
+      <div class="regel-blok groen"><p><b>a = &Delta;v / &Delta;t</b></p><p>a = versnelling in m/s&sup2; &middot; &Delta;v = v<sub>eind</sub> &minus; v<sub>begin</sub> in m/s &middot; &Delta;t = tijdsduur in s</p><p>&Delta; (delta) betekent &lsquo;verschil&rsquo;.</p></div>
+      <div class="regel-blok oranje"><p><b>Eerst km/h omrekenen naar m/s: delen door 3,6!</b> (36 km/h = 10 m/s; 72 km/h = 20 m/s; 100 km/h = 27,8 m/s)</p></div>
+      <div class="regel-blok rood-blok"><p>Is v<sub>eind</sub> kleiner dan v<sub>begin</sub>? Dan is de beweging <b>vertraagd</b> en is a <b>negatief</b>.</p></div>
+      <div class="voorbeeld-blok"><b>Voorbeeld:</b> fiets van 15 km/h naar 25 km/h in 6 s.<br>&Delta;v = 25 &minus; 15 = 10 km/h = 10 : 3,6 = 2,78 m/s<br>a = 2,78 : 6 = <b>0,46 m/s&sup2;</b></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Kracht en versnelling</h2>
+      <div class="stappen">
+        <div class="stap">Motorkracht &gt; wrijvingskracht &rarr; F<sub>res</sub> naar voren &rarr; trein <b>versnelt</b></div>
+        <div class="stap">Motorkracht = wrijvingskracht &rarr; F<sub>res</sub> = 0 &rarr; <b>constante snelheid</b></div>
+        <div class="stap">Remkracht + wrijving tegen de beweging in &rarr; F<sub>res</sub> naar achteren &rarr; trein <b>vertraagt</b></div>
+      </div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Rekenen met kracht en versnelling</h2>
+      <p>De versnelling is <b>recht evenredig</b> met de resulterende kracht, maar <b>omgekeerd evenredig</b> met de massa: 2&times; zo grote massa &rarr; &frac12; zo grote versnelling.</p>
+      <div class="regel-blok groen"><p><b>F<sub>res</sub> = m &times; a</b></p><p>F<sub>res</sub> in N &middot; m in kg &middot; a in m/s&sup2;</p></div>
+      <div class="voorbeeld-blok"><b>Voorbeeld 3:</b> je fietst 20 km/h en versnelt. F<sub>rol</sub> = 15 N, F<sub>spier</sub> = 60 N, m = 75 kg.<br>1. Uit diagram bij 20 km/h: F<sub>lucht</sub> = 12 N<br>2. F<sub>res</sub> = 60 &minus; 15 &minus; 12 = 33 N<br>3. 33 = 75 &times; a &rarr; a = 33 : 75 = <b>0,44 m/s&sup2;</b></div>
+      <div class="regel-blok blauw"><p><b>Vrije val:</b> alleen de zwaartekracht werkt. F<sub>z</sub> = m &times; 9,8 en F<sub>res</sub> = m &times; a &rarr; <b>a = 9,8 m/s&sup2;</b> voor elk voorwerp. Na t seconden vallen: v = 9,8 &times; t.</p></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Rol-, lucht- en schuifweerstand</h2>
+      <p>Drie soorten wrijvingskracht:</p>
+      <div class="regel-blok blauw"><p><b>Rolweerstand F<sub>rol</sub>:</b> bij wielen. Hoe harder de ondergrond en de banden, hoe kleiner de rolweerstand.</p></div>
+      <div class="regel-blok blauw"><p><b>Luchtweerstand F<sub>lucht</sub>:</b> de kracht van de lucht op een bewegend voorwerp. Hangt af van de <b>stroomlijn</b> en de <b>snelheid</b>; neemt steeds sneller toe als de snelheid groter wordt.</p></div>
+      <div class="regel-blok blauw"><p><b>Schuifweerstand:</b> wrijving tussen twee oppervlakken (kast over de vloer). Zonder schuifweerstand kun je niet lopen: je voeten duwen naar achteren tegen de grond en de grond duwt even hard naar voren terug (<b>derde wet van Newton</b>). Op glad ijs is de schuifweerstand te klein.</p></div>
+      <p>Om met constante snelheid te fietsen moet je spierkracht precies even groot zijn als alle wrijvingskrachten samen.</p>
+    </div>
+    <div class="uitleg-card">
+      <h2>&#127916; Uitlegfilmpjes</h2>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=nzoprNnPdp4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/nzoprNnPdp4/mqdefault.jpg" alt="" loading="lazy"><span><strong>De tweede wet van Newton</strong><small>Rekenen met F = m &times; a</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=71OpOzh3yc0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/71OpOzh3yc0/mqdefault.jpg" alt="" loading="lazy"><span><strong>Reactie-, rem- en stopafstand</strong><small>Remmen en vertraging &middot; 3 havo/vwo</small></span></a>
+      </div>
+    </div>
+  </div>
+  <div id="sub-p9-flashcards" class="sub-tab-content"><div class="oefening-kaart"><h3>Begrippen &sect;2.4</h3><div data-fc="fc24"></div></div></div>
+  <div id="sub-p9-oefenen" class="sub-tab-content">
+    <div class="oefening-kaart"><h3>&#129518; Rekenen</h3><p class="mini-uitleg">km/h &harr; m/s, a = &Delta;v/&Delta;t en F<sub>res</sub> = m &times; a.</p><div data-calc="c24"></div></div>
+    <div class="oefening-kaart"><h3>&#129504; Begrip</h3><div data-mc="m24"></div></div>
+  </div>
+</div>
+
+<!-- §2.5 VEILIGHEID IN HET VERKEER -->
+<div id="tab-p10" class="tab-content">
+  <nav class="sub-tab-nav">
+    <button class="sub-tab-btn active" onclick="showSubTab('p10','uitleg',this)">&#128214; Uitleg</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p10','flashcards',this)">&#127183; Flashcards</button>
+    <button class="sub-tab-btn" onclick="showSubTab('p10','oefenen',this)">&#9999;&#65039; Oefenen</button>
+  </nav>
+  <div id="sub-p10-uitleg" class="sub-tab-content active">
+    <div class="uitleg-card">
+      <h2>Krachten bij een botsing</h2>
+      <p>Het schadelijke effect van de krachten bij een botsing kun je op drie manieren beperken:</p>
+      <div class="stappen">
+        <div class="stap">1. De snelheid verlagen</div>
+        <div class="stap">2. De botsingstijd vergroten</div>
+        <div class="stap">3. De kracht over een groter oppervlak verdelen</div>
+      </div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Kracht, snelheid en botsingstijd</h2>
+      <p>Combineer F<sub>res</sub> = m &times; a met a = &Delta;v/&Delta;t:</p>
+      <div class="regel-blok groen"><p><b>F<sub>res</sub> = m &times; &Delta;v / &Delta;t</b></p></div>
+      <p>Grote snelheidsverandering + korte <b>botsingstijd</b> = grote kracht. Botsingstijd 2&times; zo groot &rarr; kracht 2&times; zo klein. Voorzieningen die de botsingstijd vergroten:</p>
+      <div class="regel-blok blauw"><p><b>Veiligheidsgordel:</b> rekt iets uit, waardoor jouw botsingstijd veel groter is dan die van de rest van de auto.</p></div>
+      <div class="regel-blok blauw"><p><b>Airbag:</b> wordt in een fractie van een seconde gevuld en loopt weer leeg als je ertegenaan komt &rarr; grotere botsingstijd.</p></div>
+      <div class="regel-blok blauw"><p><b>Kreukelzone:</b> voor- en achterkant van de auto deuken in &rarr; grotere botsingstijd. Een <b>kooiconstructie</b> zorgt dat de ruimte van de inzittenden niet vervormt.</p></div>
+      <div class="voorbeeld-blok"><b>Voorbeeld:</b> auto van 900 kg botst met 18 km/h tegen een paaltje, botsing duurt 0,5 s.<br>&Delta;v = 18 : 3,6 = 5 m/s &rarr; a = 5 : 0,5 = 10 m/s&sup2;<br>F = 900 &times; 10 = <b>9000 N</b></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>Kracht, druk en oppervlakte</h2>
+      <p>Het effect van een kracht is kleiner als het oppervlak groter is. De kracht per m&sup2; heet de <b>druk</b>.</p>
+      <div class="regel-blok groen"><p><b>p = F / A</b></p><p>p = druk in N/m&sup2; = <b>Pa (pascal)</b> &middot; F = kracht in N &middot; A = oppervlakte in <b>m&sup2;</b></p></div>
+      <div class="regel-blok oranje"><p><b>cm&sup2; &rarr; m&sup2;: delen door 10 000!</b> (1 cm&sup2; = 0,0001 m&sup2;; 5,5 cm&sup2; = 0,00055 m&sup2;)</p></div>
+      <div class="regel-blok blauw"><p><b>Helm:</b> harde buitenkant verdeelt de kracht over een groter oppervlak (kleinere druk); de botsing-absorberende binnenkant deukt in en vergroot de botsingstijd. Na een ongeluk is die binnenkant kapot &rarr; nieuwe helm!</p></div>
+      <div class="regel-blok blauw"><p><b>Airbag:</b> vergroot de botsingstijd &eacute;n zorgt dat je niet op &eacute;&eacute;n plek het dashboard raakt &rarr; groot oppervlak, kleine druk.</p></div>
+      <p><b>Botsproeven:</b> auto&rsquo;s worden met meetapparatuur en crash test dummies tegen elkaar of tegen muren gebotst om de veiligheid te testen.</p>
+    </div>
+    <div class="uitleg-card">
+      <h2>Actieve veiligheidsvoorzieningen</h2>
+      <div class="regel-blok groen"><p><b>Passief</b> = beperkt de schade tijdens een botsing: airbag, gordel, kreukelzone, helm.</p></div>
+      <div class="regel-blok groen"><p><b>Actief</b> = voorkomt dat de botsing gebeurt: precollision-systeem, afstandssensoren, rijstrookassistent.</p></div>
+      <p>Een <b>precollision-systeem</b> herkent met radar en camera een overstekende voetganger en remt binnen een fractie van een seconde: veel sneller dan een mens kan reageren (de reactietijd wordt bijna 0).</p>
+      <div class="regel-blok blauw"><p>Stopafstand = reactieafstand + remweg</p></div>
+    </div>
+    <div class="uitleg-card">
+      <h2>&#127916; Uitlegfilmpjes</h2>
+      <div class="video-lijst">
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=BJ3pKk4mAnY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/BJ3pKk4mAnY/mqdefault.jpg" alt="" loading="lazy"><span><strong>Veiligheid in het verkeer</strong><small>Polaris uitlegvideo: hoe veiligheidsvoorzieningen schade beperken</small></span></a>
+        <a class="video-kaart" href="https://www.youtube.com/watch?v=-zJCZgWbevY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-zJCZgWbevY/mqdefault.jpg" alt="" loading="lazy"><span><strong>Natuurkunde uitleg: veiligheid in het verkeer</strong><small>Botsingstijd, gordel, airbag, kreukelzone</small></span></a>
+      </div>
+    </div>
+  </div>
+  <div id="sub-p10-flashcards" class="sub-tab-content"><div class="oefening-kaart"><h3>Begrippen &sect;2.5</h3><div data-fc="fc25"></div></div></div>
+  <div id="sub-p10-oefenen" class="sub-tab-content">
+    <div class="oefening-kaart"><h3>&#129518; Rekenen</h3><p class="mini-uitleg">Botsingen (F = m &times; &Delta;v/&Delta;t) en druk (p = F/A).</p><div data-calc="c25"></div></div>
+    <div class="oefening-kaart"><h3>&#129504; Begrip</h3><div data-mc="m25"></div></div>
+  </div>
+</div>
+
+<!-- FORMULES -->
+<div id="tab-p11" class="tab-content">
+  <div class="uitleg-card">
+    <h2>&#128221; Alle formules van H2</h2>
+    <table class="snelheden-tabel formule-tabel">
+      <tr><th>Formule</th><th>Betekenis en eenheden</th></tr>
+      <tr><td><b>F<sub>z</sub> = m &times; 9,8</b></td><td>zwaartekracht (N), massa (kg)</td></tr>
+      <tr><td><b>F<sub>v</sub> = C &times; u</b></td><td>veerkracht (N), veerconstante (N/m), uitrekking (m)</td></tr>
+      <tr><td><b>F<sub>res</sub></b></td><td>zelfde richting optellen, tegengesteld aftrekken</td></tr>
+      <tr><td><b>a = &Delta;v / &Delta;t</b></td><td>versnelling (m/s&sup2;), snelheidsverandering (m/s), tijd (s)</td></tr>
+      <tr><td><b>F<sub>res</sub> = m &times; a</b></td><td>resulterende kracht (N), massa (kg), versnelling (m/s&sup2;)</td></tr>
+      <tr><td><b>F<sub>res</sub> = m &times; &Delta;v / &Delta;t</b></td><td>kracht bij een botsing; &Delta;t = botsingstijd (s)</td></tr>
+      <tr><td><b>p = F / A</b></td><td>druk (Pa = N/m&sup2;), kracht (N), oppervlakte (m&sup2;)</td></tr>
+    </table>
+  </div>
+  <div class="uitleg-card">
+    <h2>&#128260; Omrekenen</h2>
+    <table class="snelheden-tabel formule-tabel">
+      <tr><td>km/h &rarr; m/s</td><td><b>: 3,6</b></td></tr>
+      <tr><td>m/s &rarr; km/h</td><td><b>&times; 3,6</b></td></tr>
+      <tr><td>g &rarr; kg</td><td><b>: 1000</b></td></tr>
+      <tr><td>ton &rarr; kg</td><td><b>&times; 1000</b></td></tr>
+      <tr><td>cm &rarr; m</td><td><b>: 100</b></td></tr>
+      <tr><td>cm&sup2; &rarr; m&sup2;</td><td><b>: 10 000</b></td></tr>
+      <tr><td>N/cm &rarr; N/m</td><td><b>&times; 100</b></td></tr>
+    </table>
+    <div class="regel-blok oranje"><p>Schrijf bij elke rekensom op: <b>Gegeven &ndash; Gevraagd &ndash; Formule &ndash; Berekening &ndash; Antwoord (met eenheid)</b>.</p></div>
+  </div>
+  <div class="oefening-kaart"><h3>&#128290; Omrekenen oefenen</h3><div data-calc="cconv"></div></div>
+  <div class="oefening-kaart"><h3>&#128288; Symbolen en eenheden</h3><p class="mini-uitleg">Vraag 1 van de toetsvoorbereiding: naam en eenheid bij elk symbool.</p><div data-mc="msym"></div></div>
+</div>
+
+<!-- OEFENTOETS -->
+<div id="tab-p12" class="tab-content">
+  <div class="oefening-kaart">
+    <h3>&#128221; Oefentoets H2 Kracht en beweging</h3>
+    <p class="mini-uitleg">12 vragen uit alle paragrafen, in de stijl van de toetsvoorbereiding (blz. 72&ndash;73). Rekenvragen: typ alleen het getal (komma mag). Na elke vraag zie je de uitwerking. Elke keer andere vragen en getallen.</p>
+    <div id="k2toets"></div>
+  </div>
+</div>
+
 <footer>Gemaakt voor Sam &middot; 3 HAVO</footer>
 
 <script>
   function showTab(id,btn){document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
   function showSubTab(para,sub,btn){var container=document.getElementById('tab-'+para);container.querySelectorAll('.sub-tab-content').forEach(function(t){t.classList.remove('active');});container.querySelectorAll('.sub-tab-btn').forEach(function(b){b.classList.remove('active');});document.getElementById('sub-'+para+'-'+sub).classList.add('active');btn.classList.add('active');}
+  function showHfst(h, btn){
+    document.querySelectorAll('.hfst-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('groep-h1').style.display = h === 'h1' ? '' : 'none';
+    document.getElementById('groep-h2').style.display = h === 'h2' ? '' : 'none';
+    var eerste = document.querySelector('#groep-' + h + ' .tab-btn');
+    var id = eerste.getAttribute('onclick').match(/showTab\('(p\d+)'/)[1];
+    showTab(id, eerste);
+  }
   function fisherYates(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
   function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
@@ -1664,6 +2047,663 @@
   fisherYates(p5AudBank);
   p5AudToon();
   p5FlNieuweVraag();
+
+  /* ===================== H2 KRACHT EN BEWEGING ===================== */
+  var K2 = (function(){
+    /* ---------- helpers ---------- */
+    function r(min, max, dec){ var f = Math.pow(10, dec||0); return Math.round((min + Math.random()*(max-min))*f)/f; }
+    function ri(min, max, stap){ stap = stap||1; var n = Math.floor((max-min)/stap); return min + stap*Math.floor(Math.random()*(n+1)); }
+    function f(x, sig){
+      if (!isFinite(x)) return String(x);
+      sig = sig || 3;
+      var a = Math.abs(x);
+      var dec = a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : a === 0 ? 0 : Math.ceil(-Math.log10(a)) + 2;
+      if (sig === 'exact') dec = 6;
+      var s = Number(x.toFixed(dec)).toString();
+      return s.replace('.', ',');
+    }
+    function leesGetal(s){
+      s = String(s).trim().replace(/\s/g,'').replace(/[^0-9,.\-eE]/g,'');
+      if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g,'');
+      s = s.replace(',', '.');
+      if (s === '' || s === '-' ) return NaN;
+      return parseFloat(s);
+    }
+    function klopt(waarde, juist, tol){
+      tol = tol || 0.03;
+      if (juist === 0) return Math.abs(waarde) < 1e-9;
+      return Math.abs(waarde - juist) <= Math.abs(juist)*tol;
+    }
+    function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+    function schud(arr){ return fisherYates(arr.slice()); }
+
+    /* ---------- FLASHCARDS ---------- */
+    function flashcards(container, data){
+      container.innerHTML =
+        '<div class="fc-topbar"><div class="score-balk" style="margin-bottom:0">Score: <span class="k-goed">0</span> / <span class="k-tot">0</span></div><div class="fc-teller"></div></div>' +
+        '<div class="flip-wrapper"><div class="flip-card"><div class="flip-face flip-front"><div class="flip-label">Vraag</div><div class="flip-tekst k-voor"></div><div class="flip-hint">Tik om om te draaien</div></div>' +
+        '<div class="flip-face flip-back"><div class="flip-label">Antwoord</div><div class="flip-tekst k-achter"></div></div></div></div>' +
+        '<div class="knoppen-rij k-oordeel" style="display:none"><button class="k-ok" style="background:#059669">&#10003; Wist ik</button><button class="k-nok" style="background:#dc2626">&#10007; Nog niet</button></div>' +
+        '<div class="knoppen-rij"><button class="k-vorige">&larr; Vorige</button><button class="k-volgende">Volgende &rarr;</button><button class="k-schud">&#128256; Shuffle</button><button class="k-opnieuw">&#8635; Opnieuw</button></div>';
+      var q = function(c){ return container.querySelector(c); };
+      var kaarten = schud(data), i = 0, goed = 0, tot = 0, om = false;
+      function toon(){
+        var k = kaarten[i];
+        q('.k-voor').innerHTML = k[0]; q('.k-achter').innerHTML = k[1];
+        q('.flip-card').classList.remove('flipped'); om = false;
+        q('.k-oordeel').style.display = 'none';
+        q('.fc-teller').textContent = (i+1) + ' / ' + kaarten.length;
+        q('.k-goed').textContent = goed; q('.k-tot').textContent = tot;
+      }
+      q('.flip-wrapper').onclick = function(){ om = !om; q('.flip-card').classList.toggle('flipped', om); q('.k-oordeel').style.display = om ? 'flex' : 'none'; };
+      function volgende(){ i = (i < kaarten.length-1) ? i+1 : 0; toon(); }
+      q('.k-ok').onclick = function(){ goed++; tot++; volgende(); };
+      q('.k-nok').onclick = function(){ tot++; volgende(); };
+      q('.k-vorige').onclick = function(){ if (i>0){ i--; toon(); } };
+      q('.k-volgende').onclick = volgende;
+      q('.k-schud').onclick = function(){ kaarten = schud(kaarten); i = 0; toon(); };
+      q('.k-opnieuw').onclick = function(){ goed = 0; tot = 0; kaarten = schud(data); i = 0; toon(); };
+      toon();
+    }
+
+    /* ---------- REKENEN (gerandomiseerd) ---------- */
+    function rekenen(container, gens){
+      container.innerHTML =
+        '<div class="score-balk">Score: <span class="k-goed">0</span> / <span class="k-tot">0</span></div>' +
+        '<div class="vraag-tekst k-vraag"></div>' +
+        '<div class="invoer-rij"><input type="text" inputmode="decimal" autocomplete="off" class="open-input k-input" placeholder="Jouw antwoord&hellip;"><span class="eenheid-label k-eenheid"></span></div>' +
+        '<div class="feedback k-fb"></div><div class="uitwerking k-uitw" style="display:none"></div>' +
+        '<div class="knoppen-rij"><button class="k-check">Controleer</button><button class="k-next" style="display:none">Volgende &rarr;</button><button class="k-tip" style="background:#94a3b8">&#128161; Uitwerking</button><button class="k-opnieuw">&#8635; Opnieuw</button></div>';
+      var q = function(c){ return container.querySelector(c); };
+      var goed = 0, tot = 0, h = null, klaar = false, laatste = -1;
+      function nieuw(){
+        var idx; do { idx = Math.floor(Math.random()*gens.length); } while (gens.length > 1 && idx === laatste);
+        laatste = idx; h = gens[idx]();
+        q('.k-vraag').innerHTML = h.vraag;
+        q('.k-eenheid').innerHTML = h.eenheid;
+        var inp = q('.k-input'); inp.value = ''; inp.disabled = false;
+        inp.setAttribute('inputmode', h.neg ? 'text' : 'decimal');
+        q('.k-fb').className = 'feedback k-fb'; q('.k-fb').textContent = '';
+        q('.k-uitw').style.display = 'none';
+        q('.k-check').style.display = ''; q('.k-next').style.display = 'none';
+        klaar = false;
+        q('.k-goed').textContent = goed; q('.k-tot').textContent = tot;
+      }
+      function toonUitwerking(){ q('.k-uitw').innerHTML = h.uitleg.join('<br>'); q('.k-uitw').style.display = ''; }
+      function check(){
+        if (klaar) { nieuw(); return; }
+        var w = leesGetal(q('.k-input').value);
+        if (isNaN(w)) { q('.k-fb').className = 'feedback k-fb fout'; q('.k-fb').textContent = 'Typ een getal (komma mag).'; return; }
+        klaar = true; tot++;
+        var ok = klopt(w, h.antwoord, h.tol);
+        if (ok) goed++;
+        var fb = q('.k-fb');
+        if (ok) { fb.className = 'feedback k-fb goed'; fb.innerHTML = '&#10003; Goed! ' + f(h.antwoord) + ' ' + h.eenheid; }
+        else {
+          var extra = (Math.abs(w) > 0 && klopt(-w, h.antwoord, h.tol)) ? ' (Let op het minteken!)' : '';
+          fb.className = 'feedback k-fb fout'; fb.innerHTML = '&#10007; Juiste antwoord: ' + f(h.antwoord) + ' ' + h.eenheid + extra;
+        }
+        q('.k-input').disabled = true;
+        toonUitwerking();
+        q('.k-goed').textContent = goed; q('.k-tot').textContent = tot;
+        q('.k-check').style.display = 'none'; q('.k-next').style.display = '';
+      }
+      q('.k-check').onclick = check;
+      q('.k-next').onclick = nieuw;
+      q('.k-input').onkeydown = function(e){ if (e.key === 'Enter') check(); };
+      q('.k-tip').onclick = toonUitwerking;
+      q('.k-opnieuw').onclick = function(){ goed = 0; tot = 0; nieuw(); };
+      nieuw();
+    }
+
+    /* ---------- MEERKEUZE ---------- */
+    function meerkeuze(container, bank){
+      container.innerHTML =
+        '<div class="fc-topbar"><div class="score-balk" style="margin-bottom:0">Score: <span class="k-goed">0</span> / <span class="k-tot">0</span></div><div class="fc-teller"></div></div>' +
+        '<div class="vraag-tekst k-vraag"></div><div class="mc-grid k-opties"></div><div class="feedback k-fb"></div><div class="uitwerking k-uitw" style="display:none"></div>' +
+        '<div class="knoppen-rij"><button class="k-next" style="display:none">Volgende &rarr;</button><button class="k-schud">&#128256; Shuffle</button><button class="k-opnieuw">&#8635; Opnieuw</button></div>';
+      var q = function(c){ return container.querySelector(c); };
+      var lijst = schud(bank), i = 0, goed = 0, tot = 0;
+      function toon(){
+        if (i >= lijst.length){
+          q('.k-vraag').innerHTML = '&#127881; Klaar! Je had er ' + goed + ' van de ' + tot + ' goed.';
+          q('.k-opties').innerHTML = ''; q('.k-fb').textContent = ''; q('.k-uitw').style.display = 'none';
+          q('.k-next').style.display = 'none'; q('.fc-teller').textContent = '';
+          return;
+        }
+        var v = lijst[i];
+        q('.fc-teller').textContent = (i+1) + ' / ' + lijst.length;
+        q('.k-vraag').innerHTML = v.v;
+        q('.k-fb').className = 'feedback k-fb'; q('.k-fb').textContent = '';
+        q('.k-uitw').style.display = 'none'; q('.k-next').style.display = 'none';
+        var opts = v.o.map(function(t, j){ return {t:t, ok:j === 0}; });
+        opts = schud(opts);
+        var box = q('.k-opties'); box.innerHTML = '';
+        opts.forEach(function(o){
+          var b = el('button', 'mc-btn', o.t);
+          b.onclick = function(){
+            if (box.dataset.klaar === '1') return;
+            box.dataset.klaar = '1'; tot++;
+            if (o.ok) goed++;
+            Array.prototype.forEach.call(box.children, function(c, k){
+              if (opts[k].ok) { c.style.borderColor = '#059669'; c.style.background = '#d1fae5'; }
+            });
+            if (!o.ok) { b.style.borderColor = '#dc2626'; b.style.background = '#fee2e2'; }
+            q('.k-fb').className = 'feedback k-fb ' + (o.ok ? 'goed' : 'fout');
+            q('.k-fb').innerHTML = o.ok ? '&#10003; Goed!' : '&#10007; Helaas.';
+            if (v.u){ q('.k-uitw').innerHTML = v.u; q('.k-uitw').style.display = ''; }
+            q('.k-goed').textContent = goed; q('.k-tot').textContent = tot;
+            q('.k-next').style.display = '';
+            if (o.ok && !v.u) setTimeout(function(){ if (lijst[i] === v){ i++; toon(); } }, 1300);
+          };
+          box.appendChild(b);
+        });
+        box.dataset.klaar = '0';
+        q('.k-goed').textContent = goed; q('.k-tot').textContent = tot;
+      }
+      q('.k-next').onclick = function(){ i++; toon(); };
+      q('.k-schud').onclick = function(){
+        if (i >= lijst.length){ goed = 0; tot = 0; }
+        lijst = schud(bank); i = 0; toon();
+      };
+      q('.k-opnieuw').onclick = function(){ goed = 0; tot = 0; lijst = schud(bank); i = 0; toon(); };
+      toon();
+    }
+
+    /* ===================== GENERATOREN ===================== */
+    var G = {};
+    var FZ = 'F<sub>z</sub>', FV = 'F<sub>v</sub>', FRES = 'F<sub>res</sub>';
+    function uitw(geg, gevr, ber, antw){ return ['<b>Gegeven:</b> ' + geg, '<b>Gevraagd:</b> ' + gevr].concat(ber.map(function(b,i){ return (i===0 ? '<b>Berekening:</b> ' : '&nbsp;&nbsp;&nbsp;&nbsp;') + b; })).concat(['<b>Antwoord:</b> ' + antw]); }
+
+    /* §2.1 */
+    var voorwerpen = [
+      {n:'een appel', min:0.1, max:0.25, e:'g'}, {n:'een smartphone', min:0.15, max:0.22, e:'g'}, {n:'een schoolboek', min:0.4, max:0.95, e:'g'},
+      {n:'een schooltas', min:3, max:9, e:'kg'}, {n:'een hond', min:8, max:40, e:'kg'}, {n:'een leerling', min:45, max:80, e:'kg'},
+      {n:'een fiets', min:12, max:22, e:'kg'}, {n:'een auto', min:0.9, max:1.6, e:'ton'}, {n:'een olifant', min:3, max:6, e:'ton'}, {n:'een bus', min:12, max:18, e:'ton'}
+    ];
+    function massaTekst(m_kg, e){ return e === 'g' ? f(m_kg*1000) + ' g' : e === 'ton' ? f(m_kg/1000) + ' ton' : f(m_kg) + ' kg'; }
+    function massaOmreken(m_kg, e){ return e === 'g' ? f(m_kg*1000) + ' g = ' + f(m_kg) + ' kg' : e === 'ton' ? f(m_kg/1000) + ' ton = ' + f(m_kg) + ' kg' : f(m_kg) + ' kg'; }
+    G.zwM2F = function(){
+      var o = pick(voorwerpen), m = o.e === 'g' ? ri(Math.round(o.min*1000), Math.round(o.max*1000), 10)/1000 : o.e === 'ton' ? r(o.min, o.max, 1)*1000 : r(o.min, o.max, 1);
+      var F = m*9.8;
+      return {vraag:'Bereken de zwaartekracht op ' + o.n + ' met een massa van ' + massaTekst(m, o.e) + '.', antwoord:F, eenheid:'N',
+        uitleg:uitw('m = ' + massaOmreken(m, o.e), FZ + ' in N', [FZ + ' = m &times; 9,8 = ' + f(m) + ' &times; 9,8 = ' + f(F) + ' N'], FZ + ' = ' + f(F) + ' N')};
+    };
+    G.zwF2m = function(){
+      var m = r(0.5, 90, 1), F = Math.round(m*9.8*10)/10, mm = F/9.8;
+      return {vraag:'Op een voorwerp werkt een zwaartekracht van ' + f(F) + ' N. Bereken de massa in kg.', antwoord:mm, eenheid:'kg',
+        uitleg:uitw(FZ + ' = ' + f(F) + ' N', 'm in kg', [FZ + ' = m &times; 9,8 &rarr; ' + f(F) + ' = m &times; 9,8', 'm = ' + f(F) + ' : 9,8 = ' + f(mm) + ' kg'], 'm = ' + f(mm) + ' kg')};
+    };
+    var schalen = [5, 10, 20, 25, 50, 100, 200, 500, 1000];
+    G.schaalL2F = function(){
+      var s = pick(schalen), l = r(1, 8, 1), F = s*l;
+      return {vraag:'De krachtenschaal is 1 cm &#8793; ' + s + ' N. Een krachtpijl is ' + f(l) + ' cm lang. Hoe groot is de kracht?', antwoord:F, eenheid:'N',
+        uitleg:['1 cm &#8793; ' + s + ' N', f(l) + ' cm &rarr; ' + f(l) + ' &times; ' + s + ' = <b>' + f(F) + ' N</b>']};
+    };
+    G.schaalF2L = function(){
+      var s = pick(schalen), l = ri(2, 16)/2, F = s*l;
+      return {vraag:'Je tekent een kracht van ' + f(F) + ' N met krachtenschaal 1 cm &#8793; ' + s + ' N. Hoe lang wordt de pijl?', antwoord:l, eenheid:'cm',
+        uitleg:['1 cm &#8793; ' + s + ' N', f(F) + ' : ' + s + ' = <b>' + f(l) + ' cm</b>']};
+    };
+
+    /* §2.2 */
+    G.veerF = function(){
+      var C = ri(50, 800, 10), u = r(1, 20, 1), F = C*u/100;
+      return {vraag:'Een veer heeft een veerconstante van ' + C + ' N/m. Je rekt de veer ' + f(u) + ' cm uit. Bereken de veerkracht.', antwoord:F, eenheid:'N',
+        uitleg:uitw('C = ' + C + ' N/m, u = ' + f(u) + ' cm = ' + f(u/100) + ' m', FV + ' in N', [FV + ' = C &times; u = ' + C + ' &times; ' + f(u/100) + ' = ' + f(F) + ' N'], FV + ' = ' + f(F) + ' N')};
+    };
+    G.veerC = function(){
+      var F = r(2, 80, 0), u = r(1, 25, 1), C = F/(u/100);
+      return {vraag:'Een veer rekt ' + f(u) + ' cm uit bij een kracht van ' + f(F) + ' N. Bereken de veerconstante in N/m.', antwoord:C, eenheid:'N/m',
+        uitleg:uitw(FV + ' = ' + f(F) + ' N, u = ' + f(u) + ' cm = ' + f(u/100) + ' m', 'C in N/m', [FV + ' = C &times; u &rarr; ' + f(F) + ' = C &times; ' + f(u/100), 'C = ' + f(F) + ' : ' + f(u/100) + ' = ' + f(C) + ' N/m'], 'C = ' + f(C) + ' N/m')};
+    };
+    G.veerU = function(){
+      var C = ri(100, 1000, 50), F = r(2, 60, 0), u = F/C*100;
+      return {vraag:'Aan een veer met C = ' + C + ' N/m trek je met een kracht van ' + f(F) + ' N. Hoeveel cm rekt de veer uit?', antwoord:u, eenheid:'cm',
+        uitleg:uitw('C = ' + C + ' N/m, ' + FV + ' = ' + f(F) + ' N', 'u in cm', [FV + ' = C &times; u &rarr; ' + f(F) + ' = ' + C + ' &times; u', 'u = ' + f(F) + ' : ' + C + ' = ' + f(F/C) + ' m = ' + f(u) + ' cm'], 'u = ' + f(u) + ' cm')};
+    };
+    G.veerMassa = function(){
+      var mg = ri(100, 1000, 50), u = r(2, 15, 1), F = mg/1000*9.8, C = F/(u/100);
+      return {vraag:'Je hangt een blokje van ' + mg + ' g aan een veer. De veer rekt ' + f(u) + ' cm uit. Bereken de veerconstante in N/m.', antwoord:C, eenheid:'N/m',
+        uitleg:uitw('m = ' + mg + ' g = ' + f(mg/1000) + ' kg, u = ' + f(u) + ' cm = ' + f(u/100) + ' m', 'C in N/m', ['Blokje hangt stil: ' + FV + ' = ' + FZ + ' = ' + f(mg/1000) + ' &times; 9,8 = ' + f(F) + ' N', 'C = ' + FV + ' : u = ' + f(F) + ' : ' + f(u/100) + ' = ' + f(C) + ' N/m'], 'C = ' + f(C) + ' N/m')};
+    };
+    G.veerConv = function(){
+      if (Math.random() < 0.5){ var c = r(0.5, 15, 1); return {vraag:'Een veer heeft C = ' + f(c) + ' N/cm. Hoeveel is dat in N/m?', antwoord:c*100, eenheid:'N/m', uitleg:['1 m = 100 cm, dus 100&times; zoveel kracht voor 1 m', f(c) + ' &times; 100 = <b>' + f(c*100) + ' N/m</b>']}; }
+      var C = ri(50, 1500, 50); return {vraag:'Een veer heeft C = ' + C + ' N/m. Hoeveel is dat in N/cm?', antwoord:C/100, eenheid:'N/cm', uitleg:['1 cm = 0,01 m, dus 100&times; zo weinig kracht voor 1 cm', C + ' : 100 = <b>' + f(C/100) + ' N/cm</b>']};
+    };
+    G.evenredig = function(){
+      var F1 = ri(10, 50, 5), u1 = r(1, 6, 1), k = pick([2, 3, 4, 1.5, 2.5, 0.5]), F2 = F1*k, u2 = u1*k;
+      return {vraag:'Bij een kracht van ' + F1 + ' N rekt een veer ' + f(u1) + ' cm uit. De kracht is recht evenredig met de uitrekking. Hoeveel cm rekt de veer uit bij ' + f(F2) + ' N?', antwoord:u2, eenheid:'cm',
+        uitleg:['Recht evenredig: kracht ' + f(F2) + ' : ' + F1 + ' = ' + f(k) + '&times; zo groot', 'dus uitrekking ook ' + f(k) + '&times; zo groot: ' + f(u1) + ' &times; ' + f(k) + ' = <b>' + f(u2) + ' cm</b>']};
+    };
+    G.motor = function(){
+      var m = ri(60, 100, 5), u = r(1.5, 3, 1), Fz = m*9.8, Fper = Fz/4, C = Fper/(u/100);
+      return {vraag:'Een motorrijder van ' + m + ' kg stapt op een motor met 4 veren. Elke veer draagt een kwart van zijn gewicht. De motor zakt ' + f(u) + ' cm in. Bereken de veerconstante van elke veer in N/m.', antwoord:C, eenheid:'N/m',
+        uitleg:uitw('m = ' + m + ' kg, 4 veren, u = ' + f(u) + ' cm = ' + f(u/100) + ' m', 'C in N/m', [FZ + ' = ' + m + ' &times; 9,8 = ' + f(Fz) + ' N', 'per veer: ' + f(Fz) + ' : 4 = ' + f(Fper) + ' N', 'C = ' + f(Fper) + ' : ' + f(u/100) + ' = ' + f(C) + ' N/m'], 'C = ' + f(C) + ' N/m')};
+    };
+    G.trampoline = function(){
+      var C = ri(20, 60, 5), u = ri(8, 20), F = C*u, m = F/9.8;
+      return {vraag:'Het zeil van een trampoline heeft samen met de veren een veerconstante van ' + C + ' N per cm. Als iemand stil op het zeil staat, zakt het ' + u + ' cm in. Bereken de massa van die persoon.', antwoord:m, eenheid:'kg',
+        uitleg:uitw('C = ' + C + ' N/cm, u = ' + u + ' cm (C in N/cm, dus u in cm laten!)', 'm in kg', [FV + ' = C &times; u = ' + C + ' &times; ' + u + ' = ' + F + ' N', 'stilstaan: ' + FZ + ' = ' + FV + ' = ' + F + ' N', 'm = ' + F + ' : 9,8 = ' + f(m) + ' kg'], 'm = ' + f(m) + ' kg')};
+    };
+    G.flipper = function(){
+      var C = ri(50, 300, 25), u = ri(3, 12);
+      return {vraag:'In een flipperkast duw je een veer met C = ' + C + ' N/m ' + u + ' cm in. Hoe groot is de veerkracht?', antwoord:C*u/100, eenheid:'N',
+        uitleg:uitw('C = ' + C + ' N/m, u = ' + u + ' cm = ' + f(u/100) + ' m', FV, [FV + ' = ' + C + ' &times; ' + f(u/100) + ' = ' + f(C*u/100) + ' N'], FV + ' = ' + f(C*u/100) + ' N')};
+    };
+
+    /* §2.3 */
+    G.bob = function(){
+      var n = pick([2, 4]), Fs = ri(200, 300, 5), Fw = ri(40, 120, 5), R = n*Fs - Fw;
+      return {vraag:'Bij de start van een ' + (n===2?'tweemans':'viermans') + 'bob duwt elke bobsleeër met ' + Fs + ' N. De wrijvingskracht is ' + Fw + ' N. Bereken de resulterende kracht.', antwoord:R, eenheid:'N',
+        uitleg:uitw('F<sub>spier</sub> = ' + Fs + ' N (' + n + '&times;), F<sub>w</sub> = ' + Fw + ' N', FRES, ['spierkrachten vooruit optellen, wrijving tegengesteld aftrekken', FRES + ' = ' + n + ' &times; ' + Fs + ' &minus; ' + Fw + ' = ' + R + ' N'], FRES + ' = ' + R + ' N (naar voren)')};
+    };
+    G.bobSpier = function(){
+      var n = pick([2, 4]), Fs = ri(200, 300, 5), Fw = ri(40, 120, 10), R = n*Fs - Fw;
+      return {vraag:'Een ' + (n===2?'tweemans':'viermans') + 'bob ondervindt bij de start een wrijvingskracht van ' + Fw + ' N. De resulterende kracht is ' + R + ' N. Bereken de spierkracht van elke bobsleeër (ze duwen allemaal even hard).', antwoord:Fs, eenheid:'N',
+        uitleg:uitw('F<sub>w</sub> = ' + Fw + ' N, ' + FRES + ' = ' + R + ' N', 'F<sub>spier</sub> per persoon', [FRES + ' = ' + n + ' &times; F<sub>spier</sub> &minus; F<sub>w</sub> &rarr; ' + R + ' = ' + n + ' &times; F<sub>spier</sub> &minus; ' + Fw, n + ' &times; F<sub>spier</sub> = ' + (R+Fw) + ' &rarr; F<sub>spier</sub> = ' + (R+Fw) + ' : ' + n + ' = ' + Fs + ' N'], Fs + ' N per bobsleeër')};
+    };
+    G.bobWrijving = function(){
+      var Fs = ri(220, 300, 10), Fw = ri(30, 120, 10), R = 2*Fs - Fw;
+      return {vraag:'Twee bobsleeërs duwen elk met ' + Fs + ' N tegen de bobslee. De resulterende kracht is ' + R + ' N. Bereken de wrijvingskracht.', antwoord:Fw, eenheid:'N',
+        uitleg:uitw('2 &times; ' + Fs + ' N, ' + FRES + ' = ' + R + ' N', 'F<sub>w</sub>', ['vooruit: 2 &times; ' + Fs + ' = ' + (2*Fs) + ' N', 'F<sub>w</sub> = ' + (2*Fs) + ' &minus; ' + R + ' = ' + Fw + ' N'], 'F<sub>w</sub> = ' + Fw + ' N')};
+    };
+    G.tafel = function(){
+      var m = r(0.3, 12, 1), F = m*9.8, wat = pick(['de zwaartekracht op', 'de normaalkracht op', 'het gewicht van']);
+      var uit = wat.indexOf('zwaarte') >= 0 ? FZ + ' = m &times; 9,8 = ' + f(m) + ' &times; 9,8 = ' + f(F) + ' N'
+        : wat.indexOf('normaal') >= 0 ? 'Evenwicht: F<sub>N</sub> = ' + FZ + ' = ' + f(m) + ' &times; 9,8 = ' + f(F) + ' N (omhoog)'
+        : 'Gewicht = kracht op de tafel = ' + FZ + ' = ' + f(m) + ' &times; 9,8 = ' + f(F) + ' N';
+      return {vraag:'Een vaas van ' + f(m) + ' kg staat stil op tafel. Bereken ' + wat + ' de vaas.', antwoord:F, eenheid:'N', uitleg:['Zwaartekracht, normaalkracht en gewicht zijn hier alle drie even groot!', uit]};
+    };
+    G.touw = function(){
+      var keuze = pick([{n:'een lamp', m:r(1, 8, 1)}, {n:'een auto (aan een kraan, constante snelheid omhoog)', m:ri(800, 1500, 50)}, {n:'een betonnen balk (aan een kraan, constante snelheid omhoog)', m:ri(150, 600, 10)}, {n:'een boksbal', m:ri(15, 45)}]);
+      var F = keuze.m*9.8;
+      return {vraag:'Aan een kabel hangt ' + keuze.n + ' met een massa van ' + f(keuze.m) + ' kg. Bereken de spankracht in de kabel.', antwoord:F, eenheid:'N',
+        uitleg:['Stilhangen of constante snelheid &rarr; ' + FRES + ' = 0 &rarr; F<sub>s</sub> = ' + FZ, 'F<sub>s</sub> = ' + f(keuze.m) + ' &times; 9,8 = <b>' + f(F) + ' N</b>']};
+    };
+    G.slee = function(){
+      var m = ri(20, 60), FN = m*9.8, Fw = 0.1*FN;
+      return {vraag:'Een kind op een slee heeft samen een massa van ' + m + ' kg. Voor de wrijvingskracht geldt F<sub>w</sub> = 0,1 &times; F<sub>N</sub>. De slee wordt met constante snelheid getrokken. Met welke kracht wordt er getrokken?', antwoord:Fw, eenheid:'N',
+        uitleg:[FZ + ' = ' + m + ' &times; 9,8 = ' + f(FN) + ' N = F<sub>N</sub>', 'F<sub>w</sub> = 0,1 &times; ' + f(FN) + ' = ' + f(Fw) + ' N', 'Constante snelheid &rarr; ' + FRES + ' = 0 &rarr; trekkracht = F<sub>w</sub> = <b>' + f(Fw) + ' N</b>']};
+    };
+    G.tweeKrachten = function(){
+      var a = ri(10, 90, 5)*pick([1, 10]), b = ri(10, 90, 5)*pick([1, 10]), zelfde = Math.random() < 0.4;
+      if (!zelfde && a === b) b += 15;
+      var R = zelfde ? a + b : Math.abs(a - b);
+      return {vraag:'Op een blok werken twee krachten: ' + a + ' N naar links en ' + b + ' N naar ' + (zelfde ? 'links' : 'rechts') + '. Hoe groot is de resulterende kracht?', antwoord:R, eenheid:'N',
+        uitleg:[zelfde ? 'Zelfde richting: optellen: ' + a + ' + ' + b + ' = <b>' + R + ' N</b> naar links' : 'Tegengesteld: aftrekken: ' + Math.max(a,b) + ' &minus; ' + Math.min(a,b) + ' = <b>' + R + ' N</b> naar ' + (a > b ? 'links' : 'rechts')]};
+    };
+
+    /* §2.4 */
+    G.kmh2ms = function(){
+      var v = pick([18, 36, 45, 54, 72, 90, 100, 120, 130, 25, 50, 80, 15]);
+      return {vraag:'Reken ' + v + ' km/h om naar m/s.', antwoord:v/3.6, eenheid:'m/s', uitleg:['km/h &rarr; m/s: delen door 3,6', v + ' : 3,6 = <b>' + f(v/3.6) + ' m/s</b>']};
+    };
+    G.ms2kmh = function(){
+      var v = pick([5, 10, 12, 15, 20, 25, 30, 8, 3, 29.4]);
+      return {vraag:'Reken ' + f(v) + ' m/s om naar km/h.', antwoord:v*3.6, eenheid:'km/h', uitleg:['m/s &rarr; km/h: keer 3,6', f(v) + ' &times; 3,6 = <b>' + f(v*3.6) + ' km/h</b>']};
+    };
+    G.versnelling = function(){
+      var soort = pick(['fiets', 'auto', 'trein', 'rem']);
+      var vb, ve, t, wie;
+      if (soort === 'fiets'){ vb = ri(5, 20); ve = vb + ri(5, 15); t = ri(3, 10); wie = 'Je fietst ' + vb + ' km/h en versnelt eenparig in ' + t + ' s naar ' + ve + ' km/h.'; }
+      else if (soort === 'auto'){ vb = 0; ve = pick([50, 80, 100]); t = r(2.5, 12, 1); wie = 'Een auto trekt eenparig op van 0 tot ' + ve + ' km/h in ' + f(t) + ' s.'; }
+      else if (soort === 'trein'){ vb = 0; ve = pick([80, 100, 120, 140]); t = ri(40, 90, 5); wie = 'Een trein trekt eenparig op van 0 tot ' + ve + ' km/h in ' + t + ' s.'; }
+      else { vb = pick([30, 36, 50, 54, 72]); ve = 0; t = r(2, 6, 1); wie = 'Je rijdt ' + vb + ' km/h en remt. Na ' + f(t) + ' s sta je stil.'; }
+      var dv = (ve - vb)/3.6, a = dv/t;
+      var h = {vraag:wie + ' Bereken de versnelling.' + (soort === 'rem' ? ' (Let op het teken!)' : ''), antwoord:a, eenheid:'m/s&sup2;', neg:soort === 'rem',
+        uitleg:uitw('v<sub>begin</sub> = ' + vb + ' km/h, v<sub>eind</sub> = ' + ve + ' km/h, &Delta;t = ' + f(t) + ' s', 'a in m/s&sup2;', ['&Delta;v = ' + ve + ' &minus; ' + vb + ' = ' + (ve-vb) + ' km/h = ' + (ve-vb) + ' : 3,6 = ' + f(dv) + ' m/s', 'a = &Delta;v / &Delta;t = ' + f(dv) + ' : ' + f(t) + ' = ' + f(a) + ' m/s&sup2;'], 'a = ' + f(a) + ' m/s&sup2;' + (a < 0 ? ' (negatief: vertraging)' : ''))};
+      return h;
+    };
+    G.Fma = function(){
+      var o = pick([{n:'een auto', m:[900, 1600, 50], a:[1, 5]}, {n:'een fietser met fiets', m:[60, 95, 5], a:[0.2, 1.5]}, {n:'een scooter met bestuurder', m:[150, 200, 5], a:[1, 3]}, {n:'een raceauto', m:[700, 1000, 50], a:[8, 12]}]);
+      var m = ri(o.m[0], o.m[1], o.m[2]), a = r(o.a[0], o.a[1], 1), F = m*a;
+      return {vraag:'Bereken de resulterende kracht op ' + o.n + ' (m = ' + m + ' kg) die versnelt met ' + f(a) + ' m/s&sup2;.', antwoord:F, eenheid:'N',
+        uitleg:uitw('m = ' + m + ' kg, a = ' + f(a) + ' m/s&sup2;', FRES, [FRES + ' = m &times; a = ' + m + ' &times; ' + f(a) + ' = ' + f(F) + ' N'], FRES + ' = ' + f(F) + ' N')};
+    };
+    G.aUitF = function(){
+      var m = ri(50, 1500, 10), F = ri(50, 5000, 10), a = F/m;
+      return {vraag:'Op een voorwerp van ' + m + ' kg werkt een resulterende kracht van ' + F + ' N. Bereken de versnelling.', antwoord:a, eenheid:'m/s&sup2;',
+        uitleg:uitw('m = ' + m + ' kg, ' + FRES + ' = ' + F + ' N', 'a', [FRES + ' = m &times; a &rarr; ' + F + ' = ' + m + ' &times; a', 'a = ' + F + ' : ' + m + ' = ' + f(a) + ' m/s&sup2;'], 'a = ' + f(a) + ' m/s&sup2;')};
+    };
+    G.mUitF = function(){
+      var a = r(0.5, 6, 1), m = ri(50, 1200, 10), F = Math.round(m*a);
+      var mm = F/a;
+      return {vraag:'Een resulterende kracht van ' + F + ' N geeft een voorwerp een versnelling van ' + f(a) + ' m/s&sup2;. Bereken de massa.', antwoord:mm, eenheid:'kg',
+        uitleg:uitw(FRES + ' = ' + F + ' N, a = ' + f(a) + ' m/s&sup2;', 'm', [F + ' = m &times; ' + f(a), 'm = ' + F + ' : ' + f(a) + ' = ' + f(mm) + ' kg'], 'm = ' + f(mm) + ' kg')};
+    };
+    G.trein = function(){
+      var ton = ri(100, 400, 10), v = pick([80, 100, 120]), t = ri(40, 90, 5), m = ton*1000, a = v/3.6/t, F = m*a;
+      return {vraag:'Een trein van ' + ton + ' ton trekt in ' + t + ' s eenparig op van 0 tot ' + v + ' km/h. Bereken de resulterende kracht op de trein.', antwoord:F, eenheid:'N',
+        uitleg:uitw('m = ' + ton + ' ton = ' + m + ' kg, &Delta;v = ' + v + ' km/h = ' + f(v/3.6) + ' m/s, &Delta;t = ' + t + ' s', FRES, ['a = ' + f(v/3.6) + ' : ' + t + ' = ' + f(a) + ' m/s&sup2;', FRES + ' = m &times; a = ' + m + ' &times; ' + f(a) + ' = ' + f(F) + ' N'], FRES + ' = ' + f(F) + ' N')};
+    };
+    G.fietser = function(){
+      var Fs = ri(50, 100, 5), Fr = ri(10, 20), Fl = ri(5, 25), m = ri(60, 95, 5), R = Fs - Fr - Fl, a = R/m;
+      return {vraag:'Je spierkracht is ' + Fs + ' N, de rolweerstand ' + Fr + ' N en de luchtweerstand ' + Fl + ' N. Jij en je fiets hebben samen een massa van ' + m + ' kg. Bereken je versnelling.', antwoord:a, eenheid:'m/s&sup2;',
+        uitleg:uitw('F<sub>spier</sub> = ' + Fs + ' N, F<sub>rol</sub> = ' + Fr + ' N, F<sub>lucht</sub> = ' + Fl + ' N, m = ' + m + ' kg', 'a', [FRES + ' = ' + Fs + ' &minus; ' + Fr + ' &minus; ' + Fl + ' = ' + R + ' N', 'a = ' + R + ' : ' + m + ' = ' + f(a) + ' m/s&sup2;'], 'a = ' + f(a) + ' m/s&sup2;')};
+    };
+    G.val = function(){
+      if (Math.random() < 0.5){ var t = r(1, 5, 1), v = 9.8*t; return {vraag:'Je laat een knikker vallen (vrije val, verwaarloos luchtweerstand). Hoe groot is de snelheid na ' + f(t) + ' s?', antwoord:v, eenheid:'m/s', uitleg:['Vrije val: a = 9,8 m/s&sup2;', 'v = a &times; t = 9,8 &times; ' + f(t) + ' = <b>' + f(v) + ' m/s</b>']}; }
+      var tt = ri(1, 5), vv = Math.round(9.8*tt*10)/10;
+      return {vraag:'Een knikker valt van een toren (vrije val). Beneden is de snelheid ' + f(vv) + ' m/s. Bereken de valtijd.', antwoord:vv/9.8, eenheid:'s', uitleg:['a = &Delta;v / &Delta;t &rarr; 9,8 = ' + f(vv) + ' / &Delta;t', '&Delta;t = ' + f(vv) + ' : 9,8 = <b>' + f(vv/9.8) + ' s</b>']};
+    };
+
+    /* §2.5 */
+    G.botsing = function(){
+      var o = pick([{n:'Een auto', m:[800, 1500, 50], v:[18, 36, 50, 72], t:[0.05, 0.6]}, {n:'Een scooter met bestuurder', m:[120, 200, 10], v:[25, 30, 45], t:[0.05, 0.3]}, {n:'Een fietser (met fiets)', m:[60, 95, 5], v:[15, 18, 20, 25], t:[0.05, 0.3]}]);
+      var m = ri(o.m[0], o.m[1], o.m[2]), v = pick(o.v), t = r(o.t[0], o.t[1], 2), dv = v/3.6, F = m*dv/t;
+      return {vraag:o.n + ' (m = ' + m + ' kg) botst met ' + v + ' km/h tegen een muur en staat stil. De botsing duurt ' + f(t) + ' s. Bereken de (gemiddelde) kracht tijdens de botsing.', antwoord:F, eenheid:'N',
+        uitleg:uitw('m = ' + m + ' kg, &Delta;v = ' + v + ' km/h = ' + f(dv) + ' m/s, &Delta;t = ' + f(t) + ' s', 'F in N', ['a = &Delta;v / &Delta;t = ' + f(dv) + ' : ' + f(t) + ' = ' + f(dv/t) + ' m/s&sup2; (vertraging)', 'F = m &times; a = ' + m + ' &times; ' + f(dv/t) + ' = ' + f(F) + ' N'], 'F = ' + f(F) + ' N')};
+    };
+    G.helm = function(){
+      var m = r(5, 7, 1), v = ri(3, 8), t = pick([0.01, 0.02, 0.05, 0.1]), F = m*v/t;
+      return {vraag:'Je valt van je scooter. Je hoofd met helm (' + f(m) + ' kg) raakt met ' + v + ' m/s de stoeprand. De botsingstijd is ' + f(t) + ' s. Bereken de kracht op je helm.', antwoord:F, eenheid:'N',
+        uitleg:uitw('m = ' + f(m) + ' kg, &Delta;v = ' + v + ' m/s, &Delta;t = ' + f(t) + ' s', 'F', ['F = m &times; &Delta;v / &Delta;t = ' + f(m) + ' &times; ' + v + ' : ' + f(t) + ' = ' + f(F) + ' N'], 'F = ' + f(F) + ' N')};
+    };
+    G.factor = function(){
+      var F = ri(2, 60)*1000, k = pick([2, 4, 5, 10, 50]);
+      return {vraag:'Bij een botsing werkt een kracht van ' + f(F) + ' N. Een kreukelzone maakt de botsingstijd ' + k + '&times; zo groot (zelfde snelheid en massa). Hoe groot wordt de kracht?', antwoord:F/k, eenheid:'N',
+        uitleg:['F = m &times; &Delta;v / &Delta;t: &Delta;t staat onder de deelstreep', 'botsingstijd ' + k + '&times; zo groot &rarr; kracht ' + k + '&times; zo klein', f(F) + ' : ' + k + ' = <b>' + f(F/k) + ' N</b>']};
+    };
+    G.druk = function(){
+      var F = ri(50, 3000, 10), A = r(1, 50, 1), p = F/(A/10000);
+      return {vraag:'Een kracht van ' + F + ' N werkt op een oppervlak van ' + f(A) + ' cm&sup2;. Bereken de druk in Pa.', antwoord:p, eenheid:'Pa',
+        uitleg:uitw('F = ' + F + ' N, A = ' + f(A) + ' cm&sup2; = ' + f(A/10000, 'exact') + ' m&sup2;', 'p in Pa', ['p = F / A = ' + F + ' : ' + f(A/10000, 'exact') + ' = ' + f(p) + ' Pa'], 'p = ' + f(p) + ' Pa')};
+    };
+    G.drukMassa = function(){
+      var o = pick([{n:'Een ballerina', m:[45, 65], A:[4, 8], w:'op de neus van één balletschoen'}, {n:'Een olifant', m:[3000, 6000], A:[1500, 2500], w:'op vier poten (totaal oppervlak)'}, {n:'Een vrouw', m:[50, 80], A:[1, 2], w:'op één naaldhak'}]);
+      var m = ri(o.m[0], o.m[1], o.m[0] >= 1000 ? 100 : 1), A = r(o.A[0], o.A[1], 1), F = m*9.8, p = F/(A/10000);
+      return {vraag:o.n + ' van ' + m + ' kg staat stil ' + o.w + '. Het contactoppervlak is ' + f(A) + ' cm&sup2;. Bereken de druk op de vloer in Pa.', antwoord:p, eenheid:'Pa',
+        uitleg:uitw('m = ' + m + ' kg, A = ' + f(A) + ' cm&sup2; = ' + f(A/10000, 'exact') + ' m&sup2;', 'p in Pa', ['F = ' + FZ + ' = ' + m + ' &times; 9,8 = ' + f(F) + ' N', 'p = F / A = ' + f(F) + ' : ' + f(A/10000, 'exact') + ' = ' + f(p) + ' Pa'], 'p = ' + f(p) + ' Pa')};
+    };
+    G.vertraging = function(){
+      var v = pick([18, 36, 40, 54, 72]), t = r(0.1, 1, 2), a = v/3.6/t;
+      return {vraag:'Een trapezeartiest valt met ' + v + ' km/h in een vangnet en staat na ' + f(t) + ' s stil. Bereken de grootte van de vertraging (positief getal).', antwoord:a, eenheid:'m/s&sup2;',
+        uitleg:['&Delta;v = ' + v + ' : 3,6 = ' + f(v/3.6) + ' m/s', 'vertraging = ' + f(v/3.6) + ' : ' + f(t) + ' = <b>' + f(a) + ' m/s&sup2;</b>']};
+    };
+    G.cm2m2 = function(){
+      var A = r(0.5, 80, 1);
+      return {vraag:'Reken ' + f(A) + ' cm&sup2; om naar m&sup2;.', antwoord:A/10000, eenheid:'m&sup2;', tol:0.01, uitleg:['1 m&sup2; = 100 &times; 100 = 10 000 cm&sup2;', f(A) + ' : 10 000 = <b>' + f(A/10000, 'exact') + ' m&sup2;</b>']};
+    };
+    G.gram = function(){
+      if (Math.random() < 0.5){ var g = ri(20, 2500, 10); return {vraag:'Reken ' + g + ' g om naar kg.', antwoord:g/1000, eenheid:'kg', uitleg:[g + ' : 1000 = <b>' + f(g/1000, 'exact') + ' kg</b>']}; }
+      var t = r(0.5, 30, 1); return {vraag:'Reken ' + f(t) + ' ton om naar kg.', antwoord:t*1000, eenheid:'kg', uitleg:[f(t) + ' &times; 1000 = <b>' + f(t*1000) + ' kg</b>']};
+    };
+    G.cm2m = function(){
+      var c = r(0.5, 40, 1); return {vraag:'Reken ' + f(c) + ' cm om naar m.', antwoord:c/100, eenheid:'m', uitleg:[f(c) + ' : 100 = <b>' + f(c/100, 'exact') + ' m</b>']};
+    };
+
+    var CALC = {
+      c21:[G.zwM2F, G.zwM2F, G.zwF2m, G.schaalL2F, G.schaalF2L],
+      c22:[G.veerF, G.veerC, G.veerU, G.veerMassa, G.veerConv, G.evenredig, G.motor, G.trampoline, G.flipper],
+      c23:[G.bob, G.bobSpier, G.bobWrijving, G.tafel, G.touw, G.slee, G.tweeKrachten],
+      c24:[G.kmh2ms, G.versnelling, G.versnelling, G.Fma, G.aUitF, G.mUitF, G.trein, G.fietser, G.val],
+      c25:[G.botsing, G.botsing, G.helm, G.factor, G.druk, G.drukMassa, G.vertraging],
+      cconv:[G.kmh2ms, G.ms2kmh, G.cm2m2, G.gram, G.cm2m, G.veerConv]
+    };
+
+    /* ===================== FLASHCARDS DATA ===================== */
+    var FC = {
+      fc21:[
+        ['Wat zijn de drie gevolgen die een kracht kan hebben?', 'Vorm veranderen, snelheid veranderen, richting veranderen'],
+        ['Symbool en eenheid van kracht?', 'F, eenheid newton (N)'],
+        ['Spierkracht', 'F<sub>spier</sub>: de kracht die je met je spieren uitoefent (tas optillen)'],
+        ['Veerkracht', 'F<sub>v</sub>: kracht van een uitgerekt of ingedrukt elastisch voorwerp (veer, elastiekje)'],
+        ['Zwaartekracht', 'F<sub>z</sub>: de kracht waarmee de aarde aan een voorwerp trekt; altijd recht naar beneden'],
+        ['Magnetische kracht', 'F<sub>m</sub>: kracht van een magneet (magneet op de koelkast)'],
+        ['Wrijvingskracht', 'F<sub>w</sub>: kracht die een beweging tegenwerkt (vloer op een verschuivende kast)'],
+        ['Formule zwaartekracht', 'F<sub>z</sub> = m &times; 9,8 (m in kg, F<sub>z</sub> in N)'],
+        ['Hoe groot is de zwaartekracht op 1 kg op aarde?', '9,8 N'],
+        ['Aangrijpingspunt', 'Het punt waar de kracht op het voorwerp werkt; daar begint de pijl'],
+        ['Wat geeft de lengte van een krachtpijl aan?', 'De grootte van de kracht'],
+        ['Krachtenschaal', 'Afspraak hoeveel N één cm pijl voorstelt, bijv. 1 cm &#8793; 10 N'],
+        ['Zwaartepunt', 'Het aangrijpingspunt van de zwaartekracht'],
+        ['Hoe vind je het zwaartepunt van een onregelmatig voorwerp?', 'Ophangen aan twee punten, telkens een lijn recht naar beneden trekken; het snijpunt is het zwaartepunt']
+      ],
+      fc22:[
+        ['Krachtmeter', 'Meter met een veer waarmee je een kracht meet (veerunster)'],
+        ['Bereik van een krachtmeter', 'De grootste kracht die je ermee kunt meten'],
+        ['Nauwkeurigheid van een krachtmeter', 'De kleinste afstand tussen twee maatstreepjes'],
+        ['Hoe groter het bereik, hoe ... de nauwkeurigheid', 'kleiner'],
+        ['Uitrekking u', 'Het lengteverschil tussen de uitgerekte en de niet-uitgerekte veer'],
+        ['Formule veerkracht', 'F<sub>v</sub> = C &times; u'],
+        ['Veerconstante C', 'De kracht die nodig is om de veer 1 m uit te rekken (eenheid N/m)'],
+        ['Grote veerconstante betekent...', 'Een stugge (stijve) veer'],
+        ['Kleine veerconstante betekent...', 'Een slappe veer'],
+        ['Recht evenredig', 'De ene grootheid 2&times; zo groot &rarr; de andere ook 2&times;; grafiek is een rechte lijn door de oorsprong'],
+        ['Evenredigheidsconstante', 'De a in y = a &times; x; bij F<sub>v</sub> = C &times; u is dat C'],
+        ['N/cm omrekenen naar N/m', 'Keer 100'],
+        ['Hangt een blokje stil aan een veer, dan geldt...', 'F<sub>v</sub> = F<sub>z</sub>']
+      ],
+      fc23:[
+        ['Resulterende kracht', 'De som van alle krachten op een voorwerp (F<sub>res</sub>)'],
+        ['Krachten in dezelfde richting...', 'tel je bij elkaar op'],
+        ['Krachten in tegengestelde richting...', 'trek je van elkaar af'],
+        ['Wat gebeurt er als F<sub>res</sub> niet 0 is?', 'De snelheid verandert'],
+        ['Wat gebeurt er als F<sub>res</sub> = 0?', 'De snelheid blijft constant (of het voorwerp blijft stilstaan)'],
+        ['Normaalkracht F<sub>N</sub>', 'Kracht van de ondergrond op een voorwerp, loodrecht op de ondergrond (omhoog bij een tafel)'],
+        ['Spankracht F<sub>s</sub>', 'Kracht van een touw of kabel op een voorwerp'],
+        ['Evenwicht', 'De krachten heffen elkaar op: F<sub>res</sub> = 0 N'],
+        ['Gewicht', 'De kracht die een voorwerp op de ondergrond (of ophangpunt) uitoefent, in newton'],
+        ['Gewichtloos', 'Het voorwerp oefent geen kracht uit op een ondergrond, bijv. tijdens vallen; massa blijft gelijk'],
+        ['Labiel evenwicht', 'Bij kleine verplaatsing gaat het zwaartepunt omlaag &rarr; voorwerp valt/rolt weg'],
+        ['Stabiel evenwicht', 'Bij kleine verplaatsing gaat het zwaartepunt omhoog &rarr; voorwerp gaat terug'],
+        ['Hoe maak je een evenwicht stabieler?', 'Zwaartepunt lager leggen of het steunvlak breder maken']
+      ],
+      fc24:[
+        ['Versnelling a', 'De snelheidsverandering per seconde, in m/s&sup2;'],
+        ['Formule versnelling', 'a = &Delta;v / &Delta;t'],
+        ['Wat betekent &Delta; (delta)?', 'Verschil (&Delta;v = v<sub>eind</sub> &minus; v<sub>begin</sub>)'],
+        ['Eenparig versneld', 'De snelheid neemt elke seconde met evenveel toe'],
+        ['Negatieve versnelling', 'Vertraging: de snelheid neemt af'],
+        ['km/h omrekenen naar m/s', 'Delen door 3,6'],
+        ['Formule kracht en versnelling', 'F<sub>res</sub> = m &times; a'],
+        ['a en F<sub>res</sub> zijn ... evenredig', 'recht evenredig'],
+        ['a en massa zijn ... evenredig', 'omgekeerd evenredig (2&times; zo zwaar &rarr; &frac12; zo grote a)'],
+        ['Rolweerstand', 'Wrijving bij rollende wielen; kleiner bij harde banden en harde ondergrond'],
+        ['Luchtweerstand', 'Kracht van de lucht op een bewegend voorwerp; hangt af van stroomlijn en snelheid'],
+        ['Schuifweerstand', 'Wrijving tussen twee oppervlakken die langs elkaar (willen) schuiven; nodig om te kunnen lopen'],
+        ['Derde wet van Newton', 'Oefen je een kracht uit op iets, dan oefent dat een even grote, tegengestelde kracht op jou uit'],
+        ['Versnelling bij vrije val', '9,8 m/s&sup2;']
+      ],
+      fc25:[
+        ['Drie manieren om schade bij een botsing te beperken', 'Snelheid verlagen, botsingstijd vergroten, kracht over groter oppervlak verdelen'],
+        ['Botsingstijd', 'De tijd waarin een voorwerp bij een botsing tot stilstand komt'],
+        ['Formule kracht bij botsing', 'F<sub>res</sub> = m &times; &Delta;v / &Delta;t'],
+        ['Botsingstijd 2&times; zo groot &rarr; kracht ...', '2&times; zo klein'],
+        ['Veiligheidsgordel', 'Rekt iets uit &rarr; vergroot jouw botsingstijd'],
+        ['Airbag', 'Vergroot de botsingstijd &eacute;n verdeelt de kracht over een groot oppervlak'],
+        ['Kreukelzone', 'Voor- en achterkant van de auto deuken in &rarr; grotere botsingstijd'],
+        ['Kooiconstructie', 'Zorgt dat de ruimte van de inzittenden niet vervormt'],
+        ['Druk', 'De kracht per vierkante meter: p = F / A'],
+        ['Eenheid van druk', 'N/m&sup2; = Pa (pascal)'],
+        ['cm&sup2; omrekenen naar m&sup2;', 'Delen door 10 000'],
+        ['Helm', 'Harde buitenkant: groter oppervlak, kleinere druk; zachte binnenkant: grotere botsingstijd'],
+        ['Passieve veiligheidsvoorziening', 'Beperkt de schade tijdens een botsing (gordel, airbag, kreukelzone)'],
+        ['Actieve veiligheidsvoorziening', 'Voorkomt een botsing (precollision-systeem, afstandssensoren)'],
+        ['Stopafstand', 'Reactieafstand + remweg']
+      ]
+    };
+
+    /* ===================== MEERKEUZE DATA (eerste optie = goed) ===================== */
+    var MC = {
+      m21:[
+        {v:'Een tennisracket raakt een bal die daardoor terugvliegt. Welke gevolgen heeft de kracht van het racket?', o:['De vorm, de snelheid en de richting veranderen', 'Alleen de snelheid verandert', 'Alleen de richting verandert', 'De massa van de bal verandert']},
+        {v:'Welk symbool hoort bij de veerkracht?', o:['F<sub>v</sub>', 'F<sub>w</sub>', 'F<sub>z</sub>', 'F<sub>m</sub>']},
+        {v:'Welk symbool hoort bij de wrijvingskracht?', o:['F<sub>w</sub>', 'F<sub>v</sub>', 'F<sub>spier</sub>', 'F<sub>N</sub>']},
+        {v:'Een magneet houdt een briefje op de koelkastdeur. Welke kracht oefent de magneet uit op de deur?', o:['Magnetische kracht', 'Veerkracht', 'Spierkracht', 'Zwaartekracht']},
+        {v:'Je schiet met een elastiekje een propje weg. Welke kracht werkt er op het propje tijdens het wegschieten?', o:['Veerkracht', 'Spierkracht', 'Magnetische kracht', 'Normaalkracht']},
+        {v:'Waar begint de pijl als je een kracht tekent?', o:['In het aangrijpingspunt', 'Altijd in het midden van het voorwerp', 'Bij de punt van de pijl', 'Maakt niet uit']},
+        {v:'Wat geeft de lengte van een krachtpijl aan?', o:['De grootte van de kracht', 'De richting van de kracht', 'Het aangrijpingspunt', 'De massa van het voorwerp']},
+        {v:'Waar ligt het zwaartepunt van een bal?', o:['Precies in het midden', 'Onderaan, waar de bal de grond raakt', 'Bovenaan', 'Een bal heeft geen zwaartepunt']},
+        {v:'Hoe bepaal je het zwaartepunt van een onregelmatig gevormd plaatje?', o:['Ophangen aan twee punten, telkens een lijn recht naar beneden; het snijpunt is het zwaartepunt', 'Het midden opmeten met een liniaal', 'Het plaatje wegen', 'Het plaatje op een veer leggen']},
+        {v:'Waarom merk je niets van de aantrekkingskracht tussen jou en je tafel?', o:['De aantrekkingskracht is pas merkbaar bij een heel grote massa, zoals de aarde', 'Tafels trekken niet aan', 'Alleen metalen trekken elkaar aan', 'Omdat de tafel stilstaat']},
+        {v:'In welke richting werkt de zwaartekracht altijd?', o:['Recht naar beneden (naar het midden van de aarde)', 'In de bewegingsrichting', 'Omhoog', 'Dat hangt van de massa af']},
+        {v:'De krachtenschaal is 1 cm &#8793; 50 N. Hoe lang is de pijl van een kracht van 200 N?', o:['4 cm', '2 cm', '10 cm', '250 cm']}
+      ],
+      m22:[
+        {v:'Je meet een kracht van 0,87 N. Welke krachtmeter kies je?', o:['Bereik 1 N, nauwkeurigheid 0,01 N', 'Bereik 10 N, nauwkeurigheid 0,1 N', 'Bereik 100 N, nauwkeurigheid 1 N', 'Maakt niet uit']},
+        {v:'Wat betekent &lsquo;een bereik van 1 N&rsquo;?', o:['Je kunt krachten tot maximaal 1 N meten', 'De meter is op 1 N nauwkeurig', 'De veer rekt 1 cm uit per N', 'De kleinste kracht is 1 N']},
+        {v:'Hoe groter het bereik van een krachtmeter, hoe ... de nauwkeurigheid.', o:['kleiner', 'groter', 'hetzelfde', 'negatiever']},
+        {v:'Hoe slapper de veer, hoe ... de veerconstante.', o:['kleiner', 'groter', 'het blijft gelijk', 'negatiever']},
+        {v:'De veerkracht is recht evenredig met de...', o:['uitrekking', 'veerconstante', 'massa van de veer', 'lengte van de niet-uitgerekte veer']},
+        {v:'Welke grafiek hoort bij een recht evenredig verband?', o:['Een rechte lijn door de oorsprong', 'Een rechte lijn die niet door de oorsprong gaat', 'Een kromme lijn door de oorsprong', 'Een horizontale lijn']},
+        {v:'Bij jouw meting gaat de rechte lijn niet door de oorsprong. Wat is de meest waarschijnlijke oorzaak?', o:['De beginlengte van de veer is verkeerd gemeten', 'De veer is te stug', 'De zwaartekracht was te groot', 'Er werd te nauwkeurig gemeten']},
+        {v:'Wat is de eenheid van de veerconstante C in de formule F<sub>v</sub> = C &times; u?', o:['N/m', 'N', 'm/N', 'kg']},
+        {v:'Een veer rekt bij 50 N 1 cm uit. Een andere veer met C = 150 N/m rekt bij 3 N 2 cm uit. Welke veer is stugger?', o:['De eerste (5000 N/m)', 'De tweede (150 N/m)', 'Ze zijn even stug', 'Dat kun je niet zeggen']},
+        {v:'Waarom zakt een trampoline bij een sprong veel verder in dan als je er stil op staat?', o:['Het zeil moet je niet alleen dragen, maar ook afremmen', 'Je massa wordt groter tijdens de sprong', 'De veerconstante wordt kleiner', 'De zwaartekracht wordt groter']},
+        {v:'Bungeejumpen: waarom ligt het laagste punt lager dan het punt waar je uiteindelijk stil hangt?', o:['Het elastiek moet je eerst afremmen; daarvoor is extra veerkracht nodig', 'Het elastiek wordt langer door de warmte', 'In het laagste punt is er geen zwaartekracht', 'Omdat je massa toeneemt']},
+        {v:'Waarom moet het stelschroefje van een krachtmeter anders staan als je hem horizontaal gebruikt?', o:['Verticaal trekt de zwaartekracht al aan de veer en de haak; horizontaal niet', 'Horizontaal is de veer stugger', 'Horizontaal werkt er geen veerkracht', 'Dat hoeft niet']}
+      ],
+      m23:[
+        {v:'Een boek ligt stil op tafel. Welke twee krachten zijn in evenwicht?', o:['Zwaartekracht en normaalkracht', 'Zwaartekracht en gewicht', 'Normaalkracht en spankracht', 'Veerkracht en wrijvingskracht']},
+        {v:'Welke kracht werkt altijd op een voorwerp in evenwicht (op aarde)?', o:['Zwaartekracht', 'Normaalkracht', 'Spankracht', 'Veerkracht']},
+        {v:'Een fietser rijdt met constante snelheid. Hoe groot is de resulterende kracht?', o:['0 N', 'Gelijk aan de spierkracht', 'Gelijk aan de zwaartekracht', 'Groter dan 0 N, anders zou hij stoppen']},
+        {v:'Wat gebeurt er met een voorwerp als de resulterende kracht 0 N is?', o:['De snelheid blijft gelijk (stilstaan blijft stilstaan)', 'Het voorwerp remt altijd af', 'Het voorwerp versnelt', 'Het voorwerp valt']},
+        {v:'Een vaas van 2,5 kg staat op tafel. Wat is het gewicht van de vaas?', o:['24,5 N', '2,5 kg', '2,5 N', '0 N']},
+        {v:'Waarop werkt het gewicht van een boek dat op tafel ligt?', o:['Op de tafel', 'Op het boek', 'Op de aarde', 'Nergens op']},
+        {v:'Een boek van 0,5 kg valt van tafel. Wat klopt er tijdens het vallen?', o:['Het boek is gewichtloos, maar heeft nog steeds een massa van 0,5 kg', 'Het boek heeft geen massa meer', 'Het gewicht is 4,9 N', 'Er werkt geen zwaartekracht meer']},
+        {v:'Astronauten op weg naar de maan (motoren uit) waren gewichtloos. Waarom?', o:['Ze vielen samen met de capsule; ze drukten nergens op', 'Er is geen zwaartekracht in de ruimte', 'Hun massa was 0 kg', 'De capsule had geen lucht']},
+        {v:'Een kraan tilt een auto met constante snelheid omhoog. Hoe groot is de spankracht in de kabel?', o:['Even groot als de zwaartekracht op de auto', 'Groter dan de zwaartekracht', 'Kleiner dan de zwaartekracht', '0 N']},
+        {v:'Een bal ligt bovenop een heuvel. Wat voor evenwicht is dat?', o:['Labiel evenwicht', 'Stabiel evenwicht', 'Geen evenwicht', 'Normaal evenwicht']},
+        {v:'Bij stabiel evenwicht gaat het zwaartepunt bij een kleine verplaatsing...', o:['omhoog', 'omlaag', 'nergens heen', 'opzij']},
+        {v:'Waarom kun je een smalle kast makkelijker omduwen dan een brede?', o:['Het zwaartepunt hoeft minder ver omhoog voordat de kast omvalt', 'Een smalle kast is altijd lichter', 'Een smalle kast heeft geen zwaartepunt', 'De wrijvingskracht is groter bij een smalle kast']},
+        {v:'Waarom gebruikt een koorddanser een lange, gebogen stok?', o:['Het zwaartepunt komt lager te liggen, het evenwicht wordt stabieler', 'De stok maakt hem lichter', 'Om de wrijving met het koord te vergroten', 'Om de spankracht in het koord te verkleinen']},
+        {v:'Bungeejumper tussen het moment dat het koord begint uit te rekken en het punt waar hij later stil hangt. Welke kant op is F<sub>res</sub>?', o:['Naar beneden: de zwaartekracht is nog groter dan de veerkracht', 'Naar boven', 'F<sub>res</sub> is 0', 'Opzij']},
+        {v:'Een bungeejumper valt en het koord is nog slap. Hoeveel krachten werken er op hem (zonder luchtweerstand)?', o:['Eén: alleen de zwaartekracht', 'Twee: zwaartekracht en veerkracht', 'Drie', 'Geen']}
+      ],
+      m24:[
+        {v:'Met welke formule bereken je de versnelling?', o:['a = &Delta;v / &Delta;t', 'a = &Delta;t / &Delta;v', 'a = F &times; m', 'a = v &times; t']},
+        {v:'Wat betekent een negatieve versnelling?', o:['De snelheid neemt af (vertraging)', 'Je rijdt achteruit', 'De snelheid neemt toe', 'Er werkt geen kracht']},
+        {v:'Een trein rijdt met constante snelheid. Wat weet je van de motorkracht?', o:['Die is even groot als de wrijvingskracht', 'Die is groter dan de wrijvingskracht', 'Die is 0 N', 'Die is kleiner dan de wrijvingskracht']},
+        {v:'Je maakt de massa 2&times; zo groot bij dezelfde resulterende kracht. Wat gebeurt er met de versnelling?', o:['Die wordt 2&times; zo klein', 'Die wordt 2&times; zo groot', 'Die blijft gelijk', 'Die wordt 4&times; zo groot']},
+        {v:'De versnelling is ... met de massa.', o:['omgekeerd evenredig', 'recht evenredig', 'gelijk', 'niet afhankelijk']},
+        {v:'Hoe kun je de rolweerstand van je fiets verkleinen?', o:['Banden harder oppompen', 'Banden zachter maken', 'Rechtop gaan zitten', 'Sneller fietsen']},
+        {v:'Waarvan hangt de luchtweerstand af?', o:['Stroomlijn en snelheid', 'Alleen de massa', 'Alleen de banden', 'De zwaartekracht']},
+        {v:'Wat gebeurt er met de luchtweerstand als je sneller gaat?', o:['Die neemt steeds sterker toe', 'Die blijft gelijk', 'Die neemt af', 'Die neemt precies evenredig toe']},
+        {v:'Waarom heeft een ligfiets veel minder luchtweerstand?', o:['Betere stroomlijn: kleiner frontoppervlak en gladde vorm', 'Hij is lichter', 'Hij heeft hardere banden', 'Hij gaat langzamer']},
+        {v:'Wat is de versnelling van een voorwerp in vrije val (zonder luchtweerstand)?', o:['9,8 m/s&sup2;, voor elke massa', 'Groter voor zware voorwerpen', '0 m/s&sup2;', '3,6 m/s&sup2;']},
+        {v:'Waarom kun je op glad ijs moeilijk lopen?', o:['De schuifweerstand is te klein; je kunt je niet afzetten', 'De zwaartekracht is kleiner', 'De luchtweerstand is te groot', 'IJs heeft geen normaalkracht']},
+        {v:'Als je loopt, duw je met je voet naar achteren tegen de grond. Wat doet de grond?', o:['Duwt even hard naar voren terug (derde wet van Newton)', 'Niets', 'Duwt harder naar achteren', 'Trekt je omlaag']},
+        {v:'De maan draait met constante snelheid om de aarde. Is de resulterende kracht op de maan 0?', o:['Nee: de zwaartekracht van de aarde verandert steeds de richting van de maan', 'Ja, want de snelheid is constant', 'Ja, want er is geen lucht', 'Nee, de maan versnelt steeds']},
+        {v:'Een parachutist valt met een constante (hoge) snelheid. Wat geldt?', o:['Luchtweerstand = zwaartekracht', 'Luchtweerstand is 0', 'Zwaartekracht is 0', 'Luchtweerstand is groter dan zwaartekracht']},
+        {v:'Welke wrijvingskracht speelt de belangrijkste rol bij het afzetten van een sprinter uit de startblokken?', o:['Schuifweerstand', 'Rolweerstand', 'Luchtweerstand', 'Veerkracht']}
+      ],
+      m25:[
+        {v:'Welke formule geeft het verband tussen botsingstijd en kracht?', o:['F<sub>res</sub> = m &times; &Delta;v / &Delta;t', 'p = F / A', 'F<sub>v</sub> = C &times; u', 'F<sub>z</sub> = m &times; 9,8']},
+        {v:'Waarom moet de botsingstijd zo groot mogelijk zijn?', o:['Dan is de kracht op het lichaam kleiner', 'Dan is de snelheid groter', 'Dan is de druk groter', 'Dan is de massa kleiner']},
+        {v:'Welke drie voorzieningen in een auto vergroten de botsingstijd?', o:['Gordel, airbag, kreukelzone', 'Helm, ABS, spiegel', 'Kooiconstructie, ruitenwisser, gordel', 'Precollision, radar, camera']},
+        {v:'Wat is de eenheid van druk?', o:['Pa (= N/m&sup2;)', 'N', 'N/m', 'kg/m&sup2;']},
+        {v:'Wat doet de harde buitenkant van een helm?', o:['Verdeelt de kracht over een groter oppervlak, de druk wordt kleiner', 'Vergroot de botsingstijd', 'Maakt de helm lichter', 'Vergroot de druk']},
+        {v:'Wat doet de zachte binnenkant (schuim) van een helm?', o:['Deukt in en vergroot de botsingstijd', 'Verkleint het oppervlak', 'Maakt de kracht groter', 'Niets, alleen comfort']},
+        {v:'Waarom mag je een helm na een ongeluk niet meer gebruiken?', o:['De binnenkant is ingedeukt en kan de botsing niet meer opvangen', 'Hij is te zwaar geworden', 'De druk is te hoog', 'Het mag wel']},
+        {v:'Waarom mag een veiligheidsgordel niet te smal zijn?', o:['Dan is het oppervlak klein en de druk op je lichaam groot', 'Dan rekt hij te veel uit', 'Dan is de botsingstijd te groot', 'Dan past de gesp niet']},
+        {v:'Waarom is een vangnet onder een trapeze niet strak gespannen?', o:['Het net moet meegeven, zodat de botsingstijd groot is', 'Anders is het net te zwaar', 'Zodat de artiest hoger terugstuitert', 'Om de druk te verhogen']},
+        {v:'Welke van deze is een actieve veiligheidsvoorziening?', o:['Precollision-systeem', 'Airbag', 'Kreukelzone', 'Veiligheidsgordel']},
+        {v:'Wat is het verschil tussen actieve en passieve veiligheidsvoorzieningen?', o:['Actief voorkomt een botsing, passief beperkt de schade tijdens een botsing', 'Actief werkt alleen overdag', 'Passief werkt met radar', 'Er is geen verschil']},
+        {v:'Welke grootheid wordt bijna 0 door een precollision-systeem?', o:['De reactietijd (en dus de reactieafstand)', 'De remweg', 'De massa van de auto', 'De botsingstijd']},
+        {v:'Waardoor loop je op een fiets of scooter meer risico op letsel dan in de auto?', o:['Geen kreukelzone, gordel of airbag: kleine botsingstijd en kleine contactoppervlakken', 'Fietsen zijn sneller', 'Je massa is groter', 'Er is meer luchtweerstand']},
+        {v:'Een rimob (rimpelbuisobstakelbeveiliger) langs de snelweg verlengt de botsingstijd 50&times;. De kracht wordt dan...', o:['50&times; zo klein', '50&times; zo groot', 'gelijk', '2500&times; zo klein']},
+        {v:'Wat doet een kooiconstructie?', o:['Zorgt dat de ruimte van de inzittenden niet vervormt', 'Vergroot de botsingstijd', 'Verkleint de massa', 'Vult zich met lucht']},
+        {v:'De stopafstand is...', o:['reactieafstand + remweg', 'remweg &minus; reactieafstand', 'alleen de remweg', 'snelheid &times; remtijd']}
+      ],
+      msym:[
+        {v:'Wat is de naam en eenheid van <b>&Delta;v</b>?', o:['Snelheidsverandering, m/s', 'Versnelling, m/s&sup2;', 'Snelheid, km', 'Verplaatsing, m']},
+        {v:'Wat is de naam en eenheid van <b>F<sub>z</sub></b>?', o:['Zwaartekracht, N', 'Zwaartepunt, m', 'Zwaartekracht, kg', 'Gewicht, kg']},
+        {v:'Wat is de naam en eenheid van <b>a</b>?', o:['Versnelling, m/s&sup2;', 'Oppervlakte, m&sup2;', 'Versnelling, m/s', 'Afstand, m']},
+        {v:'Wat is de naam en eenheid van <b>m</b>?', o:['Massa, kg', 'Meter, m', 'Massa, N', 'Moment, Nm']},
+        {v:'Wat is de naam en eenheid van <b>C</b>?', o:['Veerconstante, N/m', 'Veerkracht, N', 'Uitrekking, m', 'Constante, m/s']},
+        {v:'Wat is de naam en eenheid van <b>u</b>?', o:['Uitrekking, m', 'Snelheid, m/s', 'Uitrekking, N', 'Tijd, s']},
+        {v:'Wat is de naam en eenheid van <b>p</b>?', o:['Druk, Pa', 'Kracht, N', 'Druk, N', 'Vermogen, W']},
+        {v:'Wat is de naam en eenheid van <b>A</b>?', o:['Oppervlakte, m&sup2;', 'Versnelling, m/s&sup2;', 'Afstand, m', 'Ampère, A']},
+        {v:'Wat is de naam en eenheid van <b>&Delta;t</b>?', o:['Tijdsduur, s', 'Temperatuurverschil, &deg;C', 'Snelheidsverandering, m/s', 'Tijd, h']},
+        {v:'Wat is de naam en eenheid van <b>F<sub>res</sub></b>?', o:['Resulterende kracht, N', 'Rolweerstand, N', 'Resulterende kracht, kg', 'Reactiekracht, m/s']},
+        {v:'Wat is de naam en eenheid van <b>F<sub>N</sub></b>?', o:['Normaalkracht, N', 'Newton, kg', 'Nettokracht, m', 'Normaalkracht, Pa']},
+        {v:'Wat is de naam en eenheid van <b>F<sub>v</sub></b>?', o:['Veerkracht, N', 'Versnelling, m/s&sup2;', 'Veerconstante, N/m', 'Snelheid, m/s']}
+      ]
+    };
+
+    /* ===================== OEFENTOETS ===================== */
+    function toets(container){
+      var plan = [
+        {t:'mc', b:'msym'}, {t:'calc', g:[G.zwM2F, G.schaalF2L]}, {t:'calc', g:[G.veerF, G.flipper, G.veerC]}, {t:'calc', g:[G.veerMassa, G.trampoline, G.motor]},
+        {t:'mc', b:'m21m22'}, {t:'calc', g:[G.bob, G.bobSpier, G.touw, G.tafel]}, {t:'mc', b:'m23'}, {t:'calc', g:[G.versnelling, G.trein]},
+        {t:'calc', g:[G.Fma, G.fietser, G.aUitF, G.val]}, {t:'mc', b:'m24'}, {t:'calc', g:[G.botsing, G.helm, G.factor]}, {t:'calc', g:[G.drukMassa, G.druk]}, {t:'mc', b:'m25'}
+      ];
+      var vragen, i, punten, scores;
+      function bouw(){
+        var gebruikt = {};
+        vragen = plan.map(function(p){
+          if (p.t === 'calc') return {t:'calc', h:pick(p.g)()};
+          var bank = p.b === 'm21m22' ? MC.m21.concat(MC.m22) : MC[p.b], v;
+          do { v = pick(bank); } while (gebruikt[v.v]);
+          gebruikt[v.v] = 1;
+          return {t:'mc', v:v};
+        });
+        vragen = vragen.slice(0, 1).concat(schud(vragen.slice(1))).slice(0, 12);
+        i = 0; punten = 0; scores = [];
+        toon();
+      }
+      function toon(){
+        if (i >= vragen.length){ eind(); return; }
+        var vr = vragen[i];
+        var kop = '<div class="fc-topbar"><div class="score-balk" style="margin-bottom:0">Vraag ' + (i+1) + ' van ' + vragen.length + '</div><div class="fc-teller">' + punten + ' goed</div></div><div class="toets-voortgang"><div style="width:' + (i/vragen.length*100) + '%"></div></div>';
+        if (vr.t === 'calc'){
+          container.innerHTML = kop + '<div class="vraag-tekst">' + vr.h.vraag + '</div><div class="invoer-rij"><input type="text" inputmode="' + (vr.h.neg ? 'text' : 'decimal') + '" autocomplete="off" class="open-input k-input" placeholder="Jouw antwoord&hellip;"><span class="eenheid-label">' + vr.h.eenheid + '</span></div><div class="feedback k-fb"></div><div class="uitwerking k-uitw" style="display:none"></div><div class="knoppen-rij"><button class="k-check">Controleer</button><button class="k-next" style="display:none">Volgende &rarr;</button></div>';
+          var inp = container.querySelector('.k-input'), done = false;
+          var check = function(){
+            if (done){ i++; toon(); return; }
+            var w = leesGetal(inp.value);
+            if (isNaN(w)){ container.querySelector('.k-fb').className = 'feedback k-fb fout'; container.querySelector('.k-fb').textContent = 'Typ een getal (komma mag).'; return; }
+            done = true; inp.disabled = true;
+            var ok = klopt(w, vr.h.antwoord, vr.h.tol); if (ok) punten++; scores.push(ok);
+            var fb = container.querySelector('.k-fb');
+            fb.className = 'feedback k-fb ' + (ok ? 'goed' : 'fout');
+            fb.innerHTML = ok ? '&#10003; Goed!' : '&#10007; Juiste antwoord: ' + f(vr.h.antwoord) + ' ' + vr.h.eenheid;
+            var u = container.querySelector('.k-uitw'); u.innerHTML = vr.h.uitleg.join('<br>'); u.style.display = '';
+            container.querySelector('.k-check').style.display = 'none'; container.querySelector('.k-next').style.display = '';
+            container.querySelector('.fc-teller').textContent = punten + ' goed';
+          };
+          container.querySelector('.k-check').onclick = check;
+          container.querySelector('.k-next').onclick = function(){ i++; toon(); };
+          inp.onkeydown = function(e){ if (e.key === 'Enter') check(); };
+        } else {
+          container.innerHTML = kop + '<div class="vraag-tekst">' + vr.v.v + '</div><div class="mc-grid"></div><div class="feedback k-fb"></div><div class="knoppen-rij"><button class="k-next" style="display:none">Volgende &rarr;</button></div>';
+          var box = container.querySelector('.mc-grid'), opts = schud(vr.v.o.map(function(t, j){ return {t:t, ok:j === 0}; })), klaar = false;
+          opts.forEach(function(o){
+            var b = el('button', 'mc-btn', o.t);
+            b.onclick = function(){
+              if (klaar) return; klaar = true;
+              if (o.ok) punten++; scores.push(o.ok);
+              Array.prototype.forEach.call(box.children, function(c, k){ if (opts[k].ok){ c.style.borderColor = '#059669'; c.style.background = '#d1fae5'; } });
+              if (!o.ok){ b.style.borderColor = '#dc2626'; b.style.background = '#fee2e2'; }
+              var fb = container.querySelector('.k-fb'); fb.className = 'feedback k-fb ' + (o.ok ? 'goed' : 'fout'); fb.innerHTML = o.ok ? '&#10003; Goed!' : '&#10007; Helaas.';
+              container.querySelector('.k-next').style.display = '';
+              container.querySelector('.fc-teller').textContent = punten + ' goed';
+            };
+            box.appendChild(b);
+          });
+          container.querySelector('.k-next').onclick = function(){ i++; toon(); };
+        }
+      }
+      function eind(){
+        var cijfer = Math.round((1 + 9*punten/vragen.length)*10)/10;
+        var kleur = cijfer >= 5.5 ? '#059669' : '#dc2626';
+        container.innerHTML = '<div class="toets-eind"><div class="toets-cijfer" style="color:' + kleur + '">' + String(cijfer).replace('.', ',') + '</div><p><b>' + punten + ' van de ' + vragen.length + '</b> vragen goed.</p><p>' + (cijfer >= 8 ? '&#127881; Top! Je bent er klaar voor.' : cijfer >= 5.5 ? '&#128077; Voldoende! Oefen de paragrafen waar je fouten maakte nog even.' : '&#128170; Nog even oefenen: kijk de uitleg en de Rekenen-oefeningen per paragraaf nog eens door.') + '</p></div><div class="knoppen-rij"><button class="k-nieuw">&#8635; Nieuwe oefentoets</button></div>';
+        container.querySelector('.k-nieuw').onclick = bouw;
+      }
+      bouw();
+    }
+
+    function init(){
+      document.querySelectorAll('[data-fc]').forEach(function(c){ flashcards(c, FC[c.getAttribute('data-fc')]); });
+      document.querySelectorAll('[data-calc]').forEach(function(c){ rekenen(c, CALC[c.getAttribute('data-calc')]); });
+      document.querySelectorAll('[data-mc]').forEach(function(c){ meerkeuze(c, MC[c.getAttribute('data-mc')]); });
+      var t = document.getElementById('k2toets'); if (t) toets(t);
+    }
+    return {init:init, G:G, CALC:CALC, MC:MC, FC:FC, leesGetal:leesGetal, klopt:klopt, f:f};
+  })();
+  K2.init();
 </script>
 </body>
 </html>
